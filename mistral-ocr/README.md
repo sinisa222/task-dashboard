@@ -3,19 +3,58 @@
 Ein kleines Browser-Tool, das PDF-Dateien mit **Mistral OCR** einliest und in
 eine **Excel-Tabelle (.xlsx)** umwandelt.
 
-- Läuft komplett lokal über einen schlanken Node-Server (keine externen
-  Frameworks außer [SheetJS](https://sheetjs.com) zum Schreiben der Excel-Datei).
-- Der Mistral-API-Key bleibt auf dem Server bzw. wird nur pro Anfrage verwendet
-  und **nicht gespeichert**.
 - Erkannte Tabellen landen jeweils auf einem eigenen Excel-Blatt, der übrige
-  Text kommt zusätzlich auf ein Übersichtsblatt.
+  Text kommt zusätzlich auf ein Übersichtsblatt, plus ein `Info`-Blatt mit
+  Metadaten.
+- Excel-Erzeugung via [SheetJS](https://sheetjs.com).
 
-## Voraussetzungen
+Es gibt zwei Varianten – wähle eine:
+
+| Variante | Datei | Braucht | Für wen |
+| --- | --- | --- | --- |
+| **A – Einzelne HTML-Datei** | `mistral-ocr-excel.html` | nur einen Browser | einfach herunterladen & doppelklicken |
+| **B – Lokaler Server** | `server.mjs` | Node.js | wenn der Browser den direkten API-Aufruf per CORS blockiert |
+
+---
+
+## Variante A: Einzelne HTML-Datei (empfohlen für „einfach lokal öffnen")
+
+Die Datei **`mistral-ocr-excel.html`** ist vollständig eigenständig – die
+Excel-Bibliothek ist eingebettet. Herunterladen, doppelklicken, im Browser
+öffnen. Internet wird nur für den Mistral-OCR-Aufruf gebraucht.
+
+1. Datei öffnen.
+2. Mistral API-Key eintragen (optional im Browser merkbar).
+3. PDF per Drag & Drop wählen und auf **„In Excel umwandeln"** klicken.
+4. Die `.xlsx` wird heruntergeladen.
+
+> Der API-Key und die PDF gehen ausschließlich an `api.mistral.ai` – es gibt
+> keinen Zwischenserver. Falls dein Browser die direkte Anfrage aus einer
+> lokalen Datei blockiert (CORS), nimm Variante B.
+
+Die HTML-Datei wird aus `build-standalone.mjs` erzeugt und kann bei Bedarf neu
+gebaut werden:
+
+```bash
+cd mistral-ocr
+npm install          # holt SheetJS
+node build-standalone.mjs
+```
+
+---
+
+## Variante B: Lokaler Server
+
+- Läuft komplett lokal über einen schlanken Node-Server.
+- Der Mistral-API-Key kann serverseitig hinterlegt werden bzw. wird nur pro
+  Anfrage verwendet und **nicht gespeichert**.
+
+### Voraussetzungen (Variante B)
 
 - Node.js 18 oder neuer (nutzt das eingebaute `fetch`)
 - Ein Mistral-API-Key: https://console.mistral.ai
 
-## Installation & Start
+### Installation & Start
 
 ```bash
 cd mistral-ocr
@@ -35,7 +74,7 @@ npm start
 
 Optional lässt sich der Port über `PORT` ändern (`PORT=8080 npm start`).
 
-## Bedienung
+### Bedienung
 
 1. PDF per Drag & Drop oder Klick auswählen.
 2. Auf **„In Excel umwandeln"** klicken.
