@@ -26,6 +26,8 @@
   .btn-secondary { background: #e2e8f0; color: #1e293b; }
   .btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
   .btn-mini { padding: 5px 10px; font-size: .78rem; }
+  .btn-danger { background: #fee2e2; color: #b91c1c; }
+  .btn-danger:hover:not(:disabled) { background: #fecaca; }
   .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
   @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
   .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
@@ -46,7 +48,9 @@
   .badge.foto { background: #dbeafe; color: #1e40af; }
   .badge.logo { background: #ede9fe; color: #6d28d9; }
   .badge.icon { background: #ccfbf1; color: #0f766e; }
+  .badge.text { background: #fef3c7; color: #92400e; }
   .badge.changed { background: #dcfce7; color: #166534; }
+  .thumb .txt-ico { color: #92400e; font-weight: 800; font-size: 1.4rem; }
   .slot-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
   .preview-frame { width: 100%; height: 620px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; }
   .preview-wrap { position: sticky; top: 20px; }
@@ -71,6 +75,17 @@
   .ctrl input[type=range] { flex: 1; accent-color: #0d9488; }
   .ctrl select { flex: 1; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; font-size: .88rem; }
   .modal-actions { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  /* Element hinzufügen */
+  .add-panel { margin-top: 20px; border-top: 1px dashed #cbd5e1; padding-top: 16px; }
+  .add-panel h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .add-panel .sub { margin: 0 0 12px; font-size: .85rem; color: #64748b; }
+  .add-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  .add-field { display: flex; flex-direction: column; gap: 4px; }
+  .add-field label { font-size: .78rem; font-weight: 600; color: #334155; }
+  .add-field select { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; font-size: .88rem; background: #fff; min-width: 180px; }
+  .add-field.grow { flex: 1; min-width: 200px; }
+  .add-field.grow select { width: 100%; }
+  .textarea { width: 100%; min-height: 150px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; font-size: .95rem; line-height: 1.5; resize: vertical; }
 </style>
 </head>
 <body>
@@ -104,8 +119,10 @@
     <div class="hint-box">
       💡 Tipp: <strong>Fotos</strong> und das <strong>Logo</strong> lassen sich problemlos ersetzen. Die kleinen
       <strong>Icons</strong> sind gestochen scharfe Symbole – ersetzen Sie sie nur, wenn nötig, am besten durch ein
-      quadratisches PNG mit transparentem Hintergrund. Alle Bilder werden fest in die Datei eingebettet
-      (kein separater Upload nötig).
+      quadratisches PNG mit transparentem Hintergrund. Über <strong>„Anpassen"</strong> können Sie bei Fotos den
+      Ausschnitt und jetzt auch die <strong>Form</strong> (z. B. rund für kreisförmige Rahmen) wählen. Mit
+      <strong>„Entfernen"</strong> löschen Sie ein Element, und unten fügen Sie neue <strong>Bild-Felder</strong> oder
+      <strong>Textfelder</strong> hinzu. Alle Bilder werden fest in die Datei eingebettet (kein separater Upload nötig).
     </div>
 
     <div class="layout">
@@ -115,12 +132,39 @@
           <span class="tab" data-filter="foto">Fotos</span>
           <span class="tab" data-filter="logo">Logo</span>
           <span class="tab" data-filter="icon">Icons</span>
+          <span class="tab" data-filter="text">Text</span>
         </div>
         <div id="slotList"></div>
       </div>
       <div class="preview-wrap">
         <div class="slot-meta" style="margin-bottom:6px;">Gesamt-Vorschau (benötigt Internet für Schriften/Icons):</div>
         <iframe class="preview-frame" id="previewFrame" title="Vorschau"></iframe>
+      </div>
+    </div>
+
+    <div class="add-panel">
+      <h3>3. Neues Element hinzufügen</h3>
+      <p class="sub">Ein neues Bild-Feld oder Textfeld in einen Bereich der Seite einfügen. Neue Bild-Felder lassen sich anschließend wie gewohnt „Ersetzen" und „Anpassen".</p>
+      <div class="add-row">
+        <div class="add-field">
+          <label for="addType">Was hinzufügen?</label>
+          <select id="addType">
+            <option value="image">Bild-Feld (Platzhalter)</option>
+            <option value="text">Textfeld</option>
+          </select>
+        </div>
+        <div class="add-field" id="addTextStyleField" style="display:none;">
+          <label for="addTextStyle">Textstil</label>
+          <select id="addTextStyle">
+            <option value="paragraph">Absatz</option>
+            <option value="heading">Überschrift</option>
+          </select>
+        </div>
+        <div class="add-field grow">
+          <label for="addTarget">In welchen Bereich?</label>
+          <select id="addTarget"></select>
+        </div>
+        <button class="btn-primary" id="addBtn">Hinzufügen</button>
       </div>
     </div>
   </div>
@@ -144,6 +188,14 @@
         <option value="contain">Ganzes Bild zeigen</option>
       </select>
     </div>
+    <div class="ctrl"><label for="shapeS">Form</label>
+      <select id="shapeS">
+        <option value="none">Original (eckig)</option>
+        <option value="soft">Abgerundet</option>
+        <option value="round">Stark abgerundet</option>
+        <option value="circle">Kreis / rund</option>
+      </select>
+    </div>
     <div class="modal-actions">
       <button class="btn-secondary btn-mini" id="adjReset">Zurücksetzen</button>
       <span style="flex:1"></span>
@@ -151,6 +203,18 @@
       <button class="btn-primary" id="adjApply">Übernehmen</button>
     </div>
     <p class="hint" style="margin-top:8px;">Tipp: Das Bild lässt sich im Rahmen auch mit der Maus verschieben und mit dem Mausrad zoomen.</p>
+  </div>
+</div>
+
+<div class="modal" id="textModal">
+  <div class="modal-box">
+    <h3>Text bearbeiten</h3>
+    <textarea class="textarea" id="textArea" placeholder="Text eingeben …"></textarea>
+    <div class="modal-actions" style="margin-top:14px;">
+      <span style="flex:1"></span>
+      <button class="btn-secondary" id="textCancel">Abbrechen</button>
+      <button class="btn-primary" id="textSave">Speichern</button>
+    </div>
   </div>
 </div>
 
@@ -171,6 +235,11 @@
     downloadBtn: document.getElementById("downloadBtn"),
     replaceInput: document.getElementById("replaceInput"),
     sizeNote: document.getElementById("sizeNote"),
+    addType: document.getElementById("addType"),
+    addTextStyle: document.getElementById("addTextStyle"),
+    addTextStyleField: document.getElementById("addTextStyleField"),
+    addTarget: document.getElementById("addTarget"),
+    addBtn: document.getElementById("addBtn"),
     toast: document.getElementById("toast")
   };
 
@@ -191,13 +260,19 @@
     var d = doc;
     if (clean) {
       d = doc.cloneNode(true);
-      var marked = d.querySelectorAll("[data-repl-id]");
-      for (var i = 0; i < marked.length; i++) marked[i].removeAttribute("data-repl-id");
+      // data-repl-text bleibt erhalten, damit hinzugefügte Textfelder später
+      // wieder erkannt und bearbeitet werden können; nur interne Marker entfernen.
+      var marked = d.querySelectorAll("[data-repl-id], [data-repl-changed]");
+      for (var i = 0; i < marked.length; i++) {
+        marked[i].removeAttribute("data-repl-id");
+        marked[i].removeAttribute("data-repl-changed");
+      }
     }
     return "<!DOCTYPE html>\n" + d.documentElement.outerHTML;
   }
 
   function typeOf(node) {
+    if (node.hasAttribute && node.hasAttribute("data-repl-text")) return "text";
     var t = node.tagName.toLowerCase();
     if (t === "img") return "foto";
     if (t === "svg") return "logo";
@@ -217,8 +292,16 @@
   function slotTitle(node, type) {
     if (type === "icon") return 'Icon „' + node.getAttribute("data-lucide") + '"';
     if (type === "logo") return "Logo (SVG-Grafik)";
+    if (type === "text") {
+      var s = (node.textContent || "").trim().replace(/\s+/g, " ");
+      return "Text: " + (s ? (s.length > 42 ? s.slice(0, 42) + "…" : s) : "(leer)");
+    }
     var alt = node.getAttribute("alt");
     return "Foto" + (alt ? " – " + alt : "");
+  }
+
+  function typeLabel(type) {
+    return type === "foto" ? "Foto" : type === "logo" ? "Logo" : type === "icon" ? "Icon" : "Text";
   }
 
   // ---------- Bild einlesen (+ optional verkleinern) ----------
@@ -283,6 +366,8 @@
         thumb.appendChild(im);
       } else if (type === "logo") {
         thumb.innerHTML = node.outerHTML; // SVG direkt anzeigen
+      } else if (type === "text") {
+        thumb.innerHTML = '<span class="txt-ico">T</span>';
       } else {
         var holder = document.createElement("span");
         holder.className = "lucide-holder";
@@ -296,7 +381,7 @@
       var hint = sectionHint(node);
       info.innerHTML =
         '<div class="slot-title"><span class="badge ' + type + '">' +
-        (type === "foto" ? "Foto" : type === "logo" ? "Logo" : "Icon") + "</span>" +
+        typeLabel(type) + "</span>" +
         (changed ? '<span class="badge changed">geändert</span>' : "") +
         escapeHtml(slotTitle(node, type)) + "</div>" +
         '<div class="slot-meta">' + (hint ? "Bereich: " + escapeHtml(hint) : "&nbsp;") + "</div>";
@@ -304,23 +389,36 @@
       // Aktionen
       var actions = document.createElement("div");
       actions.className = "slot-actions";
-      var repBtn = document.createElement("button");
-      repBtn.className = "btn-primary btn-mini";
-      repBtn.textContent = "Ersetzen";
-      repBtn.onclick = function () { startReplace(id); };
+      if (type === "text") {
+        var editBtn = document.createElement("button");
+        editBtn.className = "btn-primary btn-mini";
+        editBtn.textContent = "Text bearbeiten";
+        editBtn.onclick = function () { openTextEdit(id); };
+        actions.appendChild(editBtn);
+      } else {
+        var repBtn = document.createElement("button");
+        repBtn.className = "btn-primary btn-mini";
+        repBtn.textContent = "Ersetzen";
+        repBtn.onclick = function () { startReplace(id); };
+        actions.appendChild(repBtn);
+        if (type === "foto") {
+          var adjBtn = document.createElement("button");
+          adjBtn.className = "btn-secondary btn-mini";
+          adjBtn.textContent = "Anpassen";
+          adjBtn.onclick = function () { openAdjust(id); };
+          actions.appendChild(adjBtn);
+        }
+      }
       var showBtn = document.createElement("button");
       showBtn.className = "btn-secondary btn-mini";
       showBtn.textContent = "Anzeigen";
       showBtn.onclick = function () { highlightInPreview(id); };
-      actions.appendChild(repBtn);
-      if (type === "foto") {
-        var adjBtn = document.createElement("button");
-        adjBtn.className = "btn-secondary btn-mini";
-        adjBtn.textContent = "Anpassen";
-        adjBtn.onclick = function () { openAdjust(id); };
-        actions.appendChild(adjBtn);
-      }
       actions.appendChild(showBtn);
+      var delBtn = document.createElement("button");
+      delBtn.className = "btn-danger btn-mini";
+      delBtn.textContent = "Entfernen";
+      delBtn.onclick = function () { removeSlot(id); };
+      actions.appendChild(delBtn);
 
       row.appendChild(thumb);
       row.appendChild(info);
@@ -415,14 +513,133 @@
   // ---------- Laden ----------
   function markAndLoad(htmlText) {
     doc = new DOMParser().parseFromString(htmlText, "text/html");
-    var targets = doc.querySelectorAll("img, svg, [data-lucide]");
+    var targets = doc.querySelectorAll("img, svg, [data-lucide], [data-repl-text]");
     var i = 0;
     targets.forEach(function (t) { t.dataset.replId = i++; });
     el.workCard.classList.remove("disabled-area");
     el.downloadBtn.disabled = false;
+    populateTargets();
     buildSlots();
     updatePreview();
   }
+
+  function nextReplId() {
+    var max = -1;
+    doc.querySelectorAll("[data-repl-id]").forEach(function (n) {
+      var v = +n.dataset.replId; if (v > max) max = v;
+    });
+    return max + 1;
+  }
+
+  // ---------- Element entfernen ----------
+  function removeSlot(id) {
+    var node = doc.querySelector('[data-repl-id="' + id + '"]');
+    if (!node) return;
+    var type = typeOf(node);
+    var what = type === "text" ? "dieses Textfeld" : type === "icon" ? "dieses Icon" : type === "logo" ? "das Logo" : "dieses Bild";
+    if (!window.confirm("Möchten Sie " + what + " wirklich von der Seite entfernen?")) return;
+    if (node.parentNode) node.parentNode.removeChild(node);
+    buildSlots();
+    updatePreview();
+    toast("Entfernt ✓");
+  }
+
+  // ---------- Element hinzufügen ----------
+  var PLACEHOLDER_IMG = "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400">' +
+    '<rect width="800" height="400" fill="#e2e8f0"/>' +
+    '<rect x="10" y="10" width="780" height="380" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="14 12"/>' +
+    '<text x="400" y="208" font-family="Arial, sans-serif" font-size="30" fill="#64748b" text-anchor="middle">Neues Bild &#8211; bitte &#8222;Ersetzen&#8220; w&#228;hlen</text>' +
+    '</svg>');
+
+  function populateTargets() {
+    var sel = el.addTarget;
+    sel.innerHTML = "";
+    var endOpt = document.createElement("option");
+    endOpt.value = "__end__";
+    endOpt.textContent = "Ende der Seite";
+    sel.appendChild(endOpt);
+    if (!doc.body) return;
+    var withId = doc.body.querySelectorAll("[id]");
+    Array.prototype.forEach.call(withId, function (node) {
+      var tag = node.tagName.toLowerCase();
+      if (["script", "style", "link", "meta", "noscript"].indexOf(tag) >= 0) return;
+      var label = "#" + node.id;
+      var h = node.querySelector("h1, h2, h3");
+      if (h && h.textContent.trim()) label += " – " + h.textContent.trim().slice(0, 34);
+      var o = document.createElement("option");
+      o.value = node.id;
+      o.textContent = label;
+      sel.appendChild(o);
+    });
+  }
+
+  el.addType.addEventListener("change", function () {
+    el.addTextStyleField.style.display = el.addType.value === "text" ? "flex" : "none";
+  });
+
+  el.addBtn.addEventListener("click", function () {
+    if (!doc) { toast("Bitte zuerst eine Datei laden.", true); return; }
+    var kind = el.addType.value;
+    var targetVal = el.addTarget.value;
+    var container = targetVal === "__end__" ? doc.body : doc.getElementById(targetVal);
+    if (!container) container = doc.body;
+
+    var node;
+    if (kind === "image") {
+      node = doc.createElement("img");
+      node.setAttribute("src", PLACEHOLDER_IMG);
+      node.setAttribute("alt", "Neues Bild");
+      node.setAttribute("style", "display:block;max-width:100%;height:auto;margin:1.5rem auto;border-radius:0.75rem;");
+    } else {
+      var style = el.addTextStyle.value;
+      node = doc.createElement(style === "heading" ? "h2" : "p");
+      node.setAttribute("data-repl-text", "1");
+      node.textContent = style === "heading" ? "Neue Überschrift" : "Neuer Textabschnitt – bitte bearbeiten.";
+      node.setAttribute("style", style === "heading"
+        ? "margin:1.5rem auto;max-width:48rem;font-size:1.5rem;font-weight:700;text-align:center;color:#1e293b;"
+        : "margin:1rem auto;max-width:48rem;font-size:1rem;line-height:1.7;color:#334155;");
+    }
+    node.dataset.replId = nextReplId();
+    node.dataset.replChanged = "1";
+    container.appendChild(node);
+
+    buildSlots();
+    updatePreview();
+    var id = node.dataset.replId;
+    toast(kind === "image" ? "Bild-Feld hinzugefügt ✓" : "Textfeld hinzugefügt ✓");
+    if (kind === "text") openTextEdit(id);
+    else highlightInPreview(id);
+  });
+
+  // ---------- Text bearbeiten ----------
+  var txt = {
+    modal: document.getElementById("textModal"),
+    area: document.getElementById("textArea"),
+    save: document.getElementById("textSave"),
+    cancel: document.getElementById("textCancel"),
+    node: null
+  };
+  function openTextEdit(id) {
+    var node = doc.querySelector('[data-repl-id="' + id + '"]');
+    if (!node) return;
+    txt.node = node;
+    txt.area.value = node.textContent || "";
+    txt.modal.classList.add("show");
+    setTimeout(function () { txt.area.focus(); }, 30);
+  }
+  function closeTextEdit() { txt.modal.classList.remove("show"); txt.node = null; }
+  txt.save.addEventListener("click", function () {
+    if (!txt.node) return;
+    txt.node.textContent = txt.area.value;
+    txt.node.dataset.replChanged = "1";
+    closeTextEdit();
+    buildSlots();
+    updatePreview();
+    toast("Text gespeichert ✓");
+  });
+  txt.cancel.addEventListener("click", closeTextEdit);
+  txt.modal.addEventListener("click", function (e) { if (e.target === txt.modal) closeTextEdit(); });
 
   function handleHtml(file) {
     if (!file) return;
@@ -467,11 +684,24 @@
     posX: document.getElementById("posXR"),
     posY: document.getElementById("posYR"),
     fit: document.getElementById("fitS"),
+    shape: document.getElementById("shapeS"),
     reset: document.getElementById("adjReset"),
     cancel: document.getElementById("adjCancel"),
     apply: document.getElementById("adjApply"),
     node: null
   };
+
+  // Form (border-radius) <-> Auswahl
+  var SHAPE_RADIUS = { soft: "0.75rem", round: "1.5rem", circle: "50%" };
+  function shapeToRadius(shape) { return SHAPE_RADIUS[shape] || ""; }
+  function radiusToShape(r) {
+    if (!r) return "none";
+    r = r.trim();
+    if (r === "50%") return "circle";
+    if (r === SHAPE_RADIUS.round) return "round";
+    if (r === SHAPE_RADIUS.soft) return "soft";
+    return "soft"; // ein anderer inline-Wert -> als „abgerundet" behandeln
+  }
 
   function readAdjust(node) {
     var s = node.style;
@@ -484,7 +714,8 @@
       fit: s.objectFit || "cover",
       x: m ? +m[1] : 50,
       y: m ? +m[2] : 50,
-      z: z
+      z: z,
+      shape: radiusToShape(s.borderRadius)
     };
   }
 
@@ -504,6 +735,11 @@
     adj.img.style.objectPosition = st.objectPosition;
     adj.img.style.transform = st.transform;
     adj.img.style.transformOrigin = st.transformOrigin;
+    // Form in der Vorschau abbilden (Rahmen + Bild)
+    var shape = adj.shape.value;
+    var r = shapeToRadius(shape);
+    adj.frame.style.borderRadius = shape === "none" ? "10px" : r;
+    adj.img.style.borderRadius = shape === "none" ? "0" : r;
   }
 
   function openAdjust(id) {
@@ -527,6 +763,7 @@
     adj.posX.value = a.x;
     adj.posY.value = a.y;
     adj.zoom.value = a.z;
+    adj.shape.value = a.shape;
     paintCropImg();
     adj.modal.classList.add("show");
   }
@@ -535,6 +772,7 @@
 
   [adj.zoom, adj.posX, adj.posY].forEach(function (r) { r.addEventListener("input", paintCropImg); });
   adj.fit.addEventListener("change", paintCropImg);
+  adj.shape.addEventListener("change", paintCropImg);
 
   adj.apply.addEventListener("click", function () {
     if (!adj.node) return;
@@ -543,6 +781,11 @@
     adj.node.style.objectPosition = st.objectPosition;
     adj.node.style.transform = st.transform;
     adj.node.style.transformOrigin = st.transformOrigin;
+    // Form anwenden: bei „Original" die Inline-Rundung entfernen,
+    // damit vorhandene CSS-/Tailwind-Rundungen erhalten bleiben.
+    var shape = adj.shape.value;
+    if (shape === "none") adj.node.style.removeProperty("border-radius");
+    else adj.node.style.borderRadius = shapeToRadius(shape);
     adj.node.dataset.replChanged = "1";
     closeAdjust();
     buildSlots();
@@ -552,6 +795,7 @@
 
   adj.reset.addEventListener("click", function () {
     adj.fit.value = "cover"; adj.posX.value = 50; adj.posY.value = 50; adj.zoom.value = 100;
+    adj.shape.value = "none";
     paintCropImg();
   });
 
