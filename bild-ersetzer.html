@@ -56,6 +56,21 @@
   .toast.err { background: #b91c1c; }
   .disabled-area { opacity: .45; pointer-events: none; }
   .hint-box { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 10px 14px; font-size: .82rem; color: #115e59; margin-bottom: 14px; }
+  .hint { font-size: .78rem; color: #64748b; }
+  /* Anpassen-Modal */
+  .modal { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+  .modal.show { display: flex; }
+  .modal-box { background: #fff; border-radius: 14px; padding: 20px; width: 100%; max-width: 420px; max-height: 92vh; overflow-y: auto; }
+  .modal-box h3 { margin: 0 0 14px; font-size: 1.05rem; }
+  .crop-wrap { display: flex; justify-content: center; margin-bottom: 16px; }
+  .crop-frame { width: 340px; max-width: 100%; height: 210px; border-radius: 10px; overflow: hidden; background: #0f172a; position: relative; cursor: grab; touch-action: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.15); }
+  .crop-frame:active { cursor: grabbing; }
+  .crop-frame img { width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+  .ctrl { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .ctrl label { width: 92px; flex-shrink: 0; font-size: .85rem; font-weight: 600; color: #334155; margin: 0; }
+  .ctrl input[type=range] { flex: 1; accent-color: #0d9488; }
+  .ctrl select { flex: 1; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; font-size: .88rem; }
+  .modal-actions { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 </style>
 </head>
 <body>
@@ -113,6 +128,32 @@
 </div>
 
 <input type="file" id="replaceInput" accept="image/*,.svg" hidden>
+
+<div class="modal" id="adjustModal">
+  <div class="modal-box">
+    <h3>Foto anpassen (Ausschnitt)</h3>
+    <div class="crop-wrap">
+      <div class="crop-frame" id="cropFrame"><img id="cropImg" alt=""></div>
+    </div>
+    <div class="ctrl"><label for="zoomR">Zoom</label><input type="range" id="zoomR" min="100" max="300" step="1" value="100"></div>
+    <div class="ctrl"><label for="posXR">Horizontal</label><input type="range" id="posXR" min="0" max="100" step="1" value="50"></div>
+    <div class="ctrl"><label for="posYR">Vertikal</label><input type="range" id="posYR" min="0" max="100" step="1" value="50"></div>
+    <div class="ctrl"><label for="fitS">Darstellung</label>
+      <select id="fitS">
+        <option value="cover">Rahmen füllen (zuschneiden)</option>
+        <option value="contain">Ganzes Bild zeigen</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary btn-mini" id="adjReset">Zurücksetzen</button>
+      <span style="flex:1"></span>
+      <button class="btn-secondary" id="adjCancel">Abbrechen</button>
+      <button class="btn-primary" id="adjApply">Übernehmen</button>
+    </div>
+    <p class="hint" style="margin-top:8px;">Tipp: Das Bild lässt sich im Rahmen auch mit der Maus verschieben und mit dem Mausrad zoomen.</p>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -272,6 +313,13 @@
       showBtn.textContent = "Anzeigen";
       showBtn.onclick = function () { highlightInPreview(id); };
       actions.appendChild(repBtn);
+      if (type === "foto") {
+        var adjBtn = document.createElement("button");
+        adjBtn.className = "btn-secondary btn-mini";
+        adjBtn.textContent = "Anpassen";
+        adjBtn.onclick = function () { openAdjust(id); };
+        actions.appendChild(adjBtn);
+      }
       actions.appendChild(showBtn);
 
       row.appendChild(thumb);
@@ -409,6 +457,130 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     toast("Gespeichert ✓ – Datei bei Ihrem Webhoster hochladen");
   });
+
+  // ---------- Foto anpassen (Zoom & Position) ----------
+  var adj = {
+    modal: document.getElementById("adjustModal"),
+    frame: document.getElementById("cropFrame"),
+    img: document.getElementById("cropImg"),
+    zoom: document.getElementById("zoomR"),
+    posX: document.getElementById("posXR"),
+    posY: document.getElementById("posYR"),
+    fit: document.getElementById("fitS"),
+    reset: document.getElementById("adjReset"),
+    cancel: document.getElementById("adjCancel"),
+    apply: document.getElementById("adjApply"),
+    node: null
+  };
+
+  function readAdjust(node) {
+    var s = node.style;
+    var pos = s.objectPosition || "50% 50%";
+    var m = pos.match(/(-?\d+(?:\.\d+)?)%\s+(-?\d+(?:\.\d+)?)%/);
+    var z = 100;
+    var tm = (s.transform || "").match(/scale\(([\d.]+)\)/);
+    if (tm) z = Math.round(parseFloat(tm[1]) * 100);
+    return {
+      fit: s.objectFit || "cover",
+      x: m ? +m[1] : 50,
+      y: m ? +m[2] : 50,
+      z: z
+    };
+  }
+
+  function styleFor(a) {
+    return {
+      objectFit: a.fit,
+      objectPosition: a.x + "% " + a.y + "%",
+      transform: "scale(" + (a.z / 100) + ")",
+      transformOrigin: a.x + "% " + a.y + "%"
+    };
+  }
+
+  function paintCropImg() {
+    var a = { fit: adj.fit.value, x: +adj.posX.value, y: +adj.posY.value, z: +adj.zoom.value };
+    var st = styleFor(a);
+    adj.img.style.objectFit = st.objectFit;
+    adj.img.style.objectPosition = st.objectPosition;
+    adj.img.style.transform = st.transform;
+    adj.img.style.transformOrigin = st.transformOrigin;
+  }
+
+  function openAdjust(id) {
+    var node = doc.querySelector('[data-repl-id="' + id + '"]');
+    if (!node || node.tagName.toLowerCase() !== "img") { toast("Nur für Fotos möglich.", true); return; }
+    adj.node = node;
+    adj.img.src = node.getAttribute("src") || "";
+
+    // echtes Seitenverhältnis aus der Vorschau übernehmen
+    var ratio = 340 / 210;
+    try {
+      var tEl = el.previewFrame.contentDocument.querySelector('[data-repl-id="' + id + '"]');
+      var r = tEl && tEl.getBoundingClientRect();
+      if (r && r.width > 0 && r.height > 0) ratio = r.width / r.height;
+    } catch (e) {}
+    var w = adj.frame.clientWidth || 340;
+    adj.frame.style.height = Math.round(w / ratio) + "px";
+
+    var a = readAdjust(node);
+    adj.fit.value = a.fit;
+    adj.posX.value = a.x;
+    adj.posY.value = a.y;
+    adj.zoom.value = a.z;
+    paintCropImg();
+    adj.modal.classList.add("show");
+  }
+
+  function closeAdjust() { adj.modal.classList.remove("show"); adj.node = null; }
+
+  [adj.zoom, adj.posX, adj.posY].forEach(function (r) { r.addEventListener("input", paintCropImg); });
+  adj.fit.addEventListener("change", paintCropImg);
+
+  adj.apply.addEventListener("click", function () {
+    if (!adj.node) return;
+    var st = styleFor({ fit: adj.fit.value, x: +adj.posX.value, y: +adj.posY.value, z: +adj.zoom.value });
+    adj.node.style.objectFit = st.objectFit;
+    adj.node.style.objectPosition = st.objectPosition;
+    adj.node.style.transform = st.transform;
+    adj.node.style.transformOrigin = st.transformOrigin;
+    adj.node.dataset.replChanged = "1";
+    closeAdjust();
+    buildSlots();
+    updatePreview();
+    toast("Bildausschnitt übernommen ✓");
+  });
+
+  adj.reset.addEventListener("click", function () {
+    adj.fit.value = "cover"; adj.posX.value = 50; adj.posY.value = 50; adj.zoom.value = 100;
+    paintCropImg();
+  });
+
+  adj.cancel.addEventListener("click", closeAdjust);
+  adj.modal.addEventListener("click", function (e) { if (e.target === adj.modal) closeAdjust(); });
+
+  // Ziehen im Rahmen -> Position; Mausrad -> Zoom
+  var dragging = false, lastX = 0, lastY = 0;
+  adj.frame.addEventListener("pointerdown", function (e) {
+    dragging = true; lastX = e.clientX; lastY = e.clientY; adj.frame.setPointerCapture(e.pointerId);
+  });
+  adj.frame.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    var rect = adj.frame.getBoundingClientRect();
+    var dx = (e.clientX - lastX) / rect.width * 100;
+    var dy = (e.clientY - lastY) / rect.height * 100;
+    lastX = e.clientX; lastY = e.clientY;
+    adj.posX.value = Math.min(100, Math.max(0, +adj.posX.value - dx));
+    adj.posY.value = Math.min(100, Math.max(0, +adj.posY.value - dy));
+    paintCropImg();
+  });
+  function endDrag() { dragging = false; }
+  adj.frame.addEventListener("pointerup", endDrag);
+  adj.frame.addEventListener("pointercancel", endDrag);
+  adj.frame.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    adj.zoom.value = Math.min(300, Math.max(100, +adj.zoom.value - Math.sign(e.deltaY) * 6));
+    paintCropImg();
+  }, { passive: false });
 
 })();
 </script>
