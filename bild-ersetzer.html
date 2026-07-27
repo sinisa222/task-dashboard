@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bild- &amp; Icon-Ersetzer</title>
+<!-- Lucide nur für die Icon-Vorschau in der Liste (optional; funktioniert auch ohne) -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f1f5f9; color: #1e293b; line-height: 1.5; }
+  header { background: #0f766e; color: #fff; padding: 20px 24px; }
+  header h1 { margin: 0 0 4px; font-size: 1.35rem; }
+  header p { margin: 0; font-size: .9rem; opacity: .92; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 20px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+  .card h2 { margin: 0 0 4px; font-size: 1.05rem; }
+  .card .sub { margin: 0 0 14px; font-size: .85rem; color: #64748b; }
+  .file-drop { border: 2px dashed #cbd5e1; border-radius: 10px; padding: 22px; text-align: center; color: #64748b; font-size: .92rem; cursor: pointer; background: #f8fafc; display: block; }
+  .file-drop:hover { border-color: #14b8a6; color: #0f766e; }
+  .file-name { font-size: .85rem; color: #0f766e; font-weight: 600; margin-top: 10px; }
+  button { font: inherit; font-weight: 600; border: none; border-radius: 8px; padding: 10px 16px; cursor: pointer; transition: background .15s, opacity .15s; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-primary { background: #0d9488; color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: #0f766e; }
+  .btn-secondary { background: #e2e8f0; color: #1e293b; }
+  .btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
+  .btn-mini { padding: 5px 10px; font-size: .78rem; }
+  .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+  .toolbar .grow { flex: 1; }
+  .size-note { font-size: .8rem; color: #64748b; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab { padding: 6px 12px; border-radius: 999px; background: #e2e8f0; font-size: .82rem; font-weight: 600; cursor: pointer; border: 1px solid transparent; }
+  .tab.active { background: #0d9488; color: #fff; }
+  .slot { display: flex; gap: 12px; align-items: center; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+  .slot.hidden { display: none; }
+  .thumb { width: 66px; height: 66px; flex-shrink: 0; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%228%22 height=%228%22%3E%3Crect width=%224%22 height=%224%22 fill=%22%23eef2f6%22/%3E%3Crect x=%224%22 y=%224%22 width=%224%22 height=%224%22 fill=%22%23eef2f6%22/%3E%3C/svg%3E'); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .thumb img, .thumb svg { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .thumb .lucide-holder { color: #0f766e; }
+  .slot-info { flex: 1; min-width: 0; }
+  .slot-title { font-weight: 600; font-size: .9rem; }
+  .slot-meta { font-size: .76rem; color: #64748b; }
+  .badge { display: inline-block; font-size: .68rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-right: 6px; vertical-align: middle; }
+  .badge.foto { background: #dbeafe; color: #1e40af; }
+  .badge.logo { background: #ede9fe; color: #6d28d9; }
+  .badge.icon { background: #ccfbf1; color: #0f766e; }
+  .badge.changed { background: #dcfce7; color: #166534; }
+  .slot-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+  .preview-frame { width: 100%; height: 620px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; }
+  .preview-wrap { position: sticky; top: 20px; }
+  .empty { color: #94a3b8; font-size: .9rem; text-align: center; padding: 20px; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(120%); background: #0f172a; color: #fff; padding: 11px 20px; border-radius: 999px; font-size: .9rem; font-weight: 600; transition: transform .25s; z-index: 50; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.err { background: #b91c1c; }
+  .disabled-area { opacity: .45; pointer-events: none; }
+  .hint-box { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 10px 14px; font-size: .82rem; color: #115e59; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Bild- &amp; Icon-Ersetzer</h1>
+  <p>Fotos, Logo und Icons Ihrer Website per Upload austauschen – ganz ohne Code.</p>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>1. Website hochladen</h2>
+    <p class="sub">Die HTML-Datei Ihrer Praxis-Website auswählen.</p>
+    <label class="file-drop" id="dropZone" for="htmlInput">
+      <strong>HTML-Datei auswählen</strong><br>Klicken oder Datei hierher ziehen
+      <input type="file" id="htmlInput" accept=".html,.htm" hidden>
+    </label>
+    <div class="file-name" id="htmlName"></div>
+  </div>
+
+  <div class="card disabled-area" id="workCard">
+    <div class="toolbar">
+      <h2 style="margin:0;">2. Bilder &amp; Icons austauschen</h2>
+      <span class="grow"></span>
+      <span class="size-note" id="sizeNote"></span>
+      <button class="btn-secondary btn-mini" id="refreshPreview">Vorschau aktualisieren</button>
+      <button class="btn-primary" id="downloadBtn" disabled>Website herunterladen</button>
+    </div>
+
+    <div class="hint-box">
+      💡 Tipp: <strong>Fotos</strong> und das <strong>Logo</strong> lassen sich problemlos ersetzen. Die kleinen
+      <strong>Icons</strong> sind gestochen scharfe Symbole – ersetzen Sie sie nur, wenn nötig, am besten durch ein
+      quadratisches PNG mit transparentem Hintergrund. Alle Bilder werden fest in die Datei eingebettet
+      (kein separater Upload nötig).
+    </div>
+
+    <div class="layout">
+      <div>
+        <div class="tabs">
+          <span class="tab active" data-filter="all">Alle</span>
+          <span class="tab" data-filter="foto">Fotos</span>
+          <span class="tab" data-filter="logo">Logo</span>
+          <span class="tab" data-filter="icon">Icons</span>
+        </div>
+        <div id="slotList"></div>
+      </div>
+      <div class="preview-wrap">
+        <div class="slot-meta" style="margin-bottom:6px;">Gesamt-Vorschau (benötigt Internet für Schriften/Icons):</div>
+        <iframe class="preview-frame" id="previewFrame" title="Vorschau"></iframe>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<input type="file" id="replaceInput" accept="image/*,.svg" hidden>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var el = {
+    htmlInput: document.getElementById("htmlInput"),
+    dropZone: document.getElementById("dropZone"),
+    htmlName: document.getElementById("htmlName"),
+    workCard: document.getElementById("workCard"),
+    slotList: document.getElementById("slotList"),
+    previewFrame: document.getElementById("previewFrame"),
+    refreshPreview: document.getElementById("refreshPreview"),
+    downloadBtn: document.getElementById("downloadBtn"),
+    replaceInput: document.getElementById("replaceInput"),
+    sizeNote: document.getElementById("sizeNote"),
+    toast: document.getElementById("toast")
+  };
+
+  var doc = null;              // geparstes Dokument
+  var fileNameStr = "index.html";
+  var activeReplId = null;     // welcher Slot wird gerade ersetzt
+  var currentFilter = "all";
+
+  var toastTimer;
+  function toast(msg, isErr) {
+    el.toast.textContent = msg;
+    el.toast.className = "toast show" + (isErr ? " err" : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.className = "toast"; }, 2600);
+  }
+
+  function serialize(clean) {
+    var d = doc;
+    if (clean) {
+      d = doc.cloneNode(true);
+      var marked = d.querySelectorAll("[data-repl-id]");
+      for (var i = 0; i < marked.length; i++) marked[i].removeAttribute("data-repl-id");
+    }
+    return "<!DOCTYPE html>\n" + d.documentElement.outerHTML;
+  }
+
+  function typeOf(node) {
+    var t = node.tagName.toLowerCase();
+    if (t === "img") return "foto";
+    if (t === "svg") return "logo";
+    if (node.hasAttribute && node.hasAttribute("data-lucide")) return "icon";
+    return "foto";
+  }
+
+  function sectionHint(node) {
+    var n = node;
+    while (n && n !== doc.body && n.nodeType === 1) {
+      if (n.id) return "#" + n.id;
+      n = n.parentElement;
+    }
+    return "";
+  }
+
+  function slotTitle(node, type) {
+    if (type === "icon") return 'Icon „' + node.getAttribute("data-lucide") + '"';
+    if (type === "logo") return "Logo (SVG-Grafik)";
+    var alt = node.getAttribute("alt");
+    return "Foto" + (alt ? " – " + alt : "");
+  }
+
+  // ---------- Bild einlesen (+ optional verkleinern) ----------
+  function fileToDataURL(file) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () { res(r.result); };
+      r.onerror = rej;
+      r.readAsDataURL(file);
+    });
+  }
+  function loadImg(src) {
+    return new Promise(function (res, rej) {
+      var img = new Image();
+      img.onload = function () { res(img); };
+      img.onerror = rej;
+      img.src = src;
+    });
+  }
+  function processImage(file) {
+    return fileToDataURL(file).then(function (raw) {
+      if (file.type === "image/svg+xml" || !/^image\//.test(file.type)) return raw;
+      return loadImg(raw).then(function (img) {
+        var cap = 1600;
+        if (img.naturalWidth <= cap) return raw;
+        var scale = cap / img.naturalWidth;
+        var c = document.createElement("canvas");
+        c.width = Math.round(img.naturalWidth * scale);
+        c.height = Math.round(img.naturalHeight * scale);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        var type = file.type === "image/jpeg" ? "image/jpeg" : "image/png";
+        return c.toDataURL(type, 0.85);
+      }).catch(function () { return raw; });
+    });
+  }
+
+  // ---------- Slot-Liste bauen ----------
+  function buildSlots() {
+    el.slotList.innerHTML = "";
+    var nodes = Array.prototype.slice.call(doc.querySelectorAll("[data-repl-id]"));
+    nodes.sort(function (a, b) { return (+a.dataset.replId) - (+b.dataset.replId); });
+
+    if (!nodes.length) { el.slotList.innerHTML = '<div class="empty">Keine Bilder oder Icons gefunden.</div>'; return; }
+
+    nodes.forEach(function (node) {
+      var type = typeOf(node);
+      var id = node.dataset.replId;
+      var changed = node.dataset.replChanged === "1";
+
+      var row = document.createElement("div");
+      row.className = "slot";
+      row.dataset.type = type;
+
+      // Thumbnail
+      var thumb = document.createElement("div");
+      thumb.className = "thumb";
+      if (type === "foto") {
+        var im = document.createElement("img");
+        im.src = node.getAttribute("src") || "";
+        im.alt = "";
+        im.onerror = function () { thumb.innerHTML = "🖼️"; };
+        thumb.appendChild(im);
+      } else if (type === "logo") {
+        thumb.innerHTML = node.outerHTML; // SVG direkt anzeigen
+      } else {
+        var holder = document.createElement("span");
+        holder.className = "lucide-holder";
+        holder.innerHTML = '<i data-lucide="' + node.getAttribute("data-lucide") + '" style="width:30px;height:30px"></i>';
+        thumb.appendChild(holder);
+      }
+
+      // Info
+      var info = document.createElement("div");
+      info.className = "slot-info";
+      var hint = sectionHint(node);
+      info.innerHTML =
+        '<div class="slot-title"><span class="badge ' + type + '">' +
+        (type === "foto" ? "Foto" : type === "logo" ? "Logo" : "Icon") + "</span>" +
+        (changed ? '<span class="badge changed">geändert</span>' : "") +
+        escapeHtml(slotTitle(node, type)) + "</div>" +
+        '<div class="slot-meta">' + (hint ? "Bereich: " + escapeHtml(hint) : "&nbsp;") + "</div>";
+
+      // Aktionen
+      var actions = document.createElement("div");
+      actions.className = "slot-actions";
+      var repBtn = document.createElement("button");
+      repBtn.className = "btn-primary btn-mini";
+      repBtn.textContent = "Ersetzen";
+      repBtn.onclick = function () { startReplace(id); };
+      var showBtn = document.createElement("button");
+      showBtn.className = "btn-secondary btn-mini";
+      showBtn.textContent = "Anzeigen";
+      showBtn.onclick = function () { highlightInPreview(id); };
+      actions.appendChild(repBtn);
+      actions.appendChild(showBtn);
+
+      row.appendChild(thumb);
+      row.appendChild(info);
+      row.appendChild(actions);
+      el.slotList.appendChild(row);
+    });
+
+    if (window.lucide && lucide.createIcons) { try { lucide.createIcons(); } catch (e) {} }
+    applyFilter();
+    updateSizeNote();
+  }
+
+  function escapeHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function applyFilter() {
+    var rows = el.slotList.querySelectorAll(".slot");
+    rows.forEach(function (r) {
+      r.classList.toggle("hidden", currentFilter !== "all" && r.dataset.type !== currentFilter);
+    });
+  }
+
+  document.querySelectorAll(".tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      document.querySelectorAll(".tab").forEach(function (x) { x.classList.remove("active"); });
+      t.classList.add("active");
+      currentFilter = t.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  // ---------- Ersetzen ----------
+  function startReplace(id) { activeReplId = id; el.replaceInput.value = ""; el.replaceInput.click(); }
+
+  el.replaceInput.addEventListener("change", function (e) {
+    var file = e.target.files[0];
+    if (!file || activeReplId === null) return;
+    processImage(file).then(function (dataUrl) {
+      var node = doc.querySelector('[data-repl-id="' + activeReplId + '"]');
+      if (!node) { toast("Element nicht gefunden.", true); return; }
+      var newNode = applyReplacement(node, dataUrl, file.name);
+      newNode.dataset.replChanged = "1";
+      buildSlots();
+      updatePreview();
+      toast("Bild ersetzt ✓");
+    }).catch(function () { toast("Bild konnte nicht verarbeitet werden.", true); });
+  });
+
+  function applyReplacement(node, dataUrl, name) {
+    var type = typeOf(node);
+    if (type === "foto") {
+      node.setAttribute("src", dataUrl);
+      node.removeAttribute("srcset");
+      return node;
+    }
+    // Logo (SVG) oder Icon -> in <img> umwandeln, Größe/Klassen erhalten
+    var img = doc.createElement("img");
+    img.setAttribute("src", dataUrl);
+    var cls = node.getAttribute("class");
+    if (cls) img.setAttribute("class", cls);
+    img.setAttribute("alt", node.getAttribute("alt") || (name ? name.replace(/\.[^.]+$/, "") : ""));
+    img.style.objectFit = "contain";
+    img.style.display = "inline-block";
+    img.dataset.replId = node.dataset.replId;
+    node.replaceWith(img);
+    return img;
+  }
+
+  // ---------- Vorschau ----------
+  function updatePreview() {
+    el.previewFrame.srcdoc = serialize(false);
+  }
+  el.refreshPreview.addEventListener("click", updatePreview);
+
+  function highlightInPreview(id) {
+    try {
+      var idoc = el.previewFrame.contentDocument;
+      var target = idoc && idoc.querySelector('[data-repl-id="' + id + '"]');
+      if (!target) { updatePreview(); toast("Vorschau aktualisiert – bitte nochmals auf Anzeigen tippen."); return; }
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      var old = target.style.outline;
+      target.style.outline = "3px solid #f43f5e";
+      target.style.outlineOffset = "3px";
+      setTimeout(function () { target.style.outline = old; }, 2000);
+    } catch (e) { toast("Anzeigen nicht möglich.", true); }
+  }
+
+  function updateSizeNote() {
+    var bytes = serialize(true).length;
+    el.sizeNote.textContent = "Dateigröße: ~" + (bytes / 1024 / 1024).toFixed(2) + " MB";
+  }
+
+  // ---------- Laden ----------
+  function markAndLoad(htmlText) {
+    doc = new DOMParser().parseFromString(htmlText, "text/html");
+    var targets = doc.querySelectorAll("img, svg, [data-lucide]");
+    var i = 0;
+    targets.forEach(function (t) { t.dataset.replId = i++; });
+    el.workCard.classList.remove("disabled-area");
+    el.downloadBtn.disabled = false;
+    buildSlots();
+    updatePreview();
+  }
+
+  function handleHtml(file) {
+    if (!file) return;
+    fileNameStr = file.name || "index.html";
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      el.htmlName.textContent = "Geladen: " + fileNameStr;
+      markAndLoad(ev.target.result);
+      toast("Website geladen ✓");
+    };
+    reader.onerror = function () { toast("Datei konnte nicht gelesen werden.", true); };
+    reader.readAsText(file);
+  }
+
+  el.htmlInput.addEventListener("change", function (e) { handleHtml(e.target.files[0]); });
+  el.dropZone.addEventListener("dragover", function (e) { e.preventDefault(); el.dropZone.style.borderColor = "#14b8a6"; });
+  el.dropZone.addEventListener("dragleave", function () { el.dropZone.style.borderColor = "#cbd5e1"; });
+  el.dropZone.addEventListener("drop", function (e) {
+    e.preventDefault(); el.dropZone.style.borderColor = "#cbd5e1";
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) handleHtml(e.dataTransfer.files[0]);
+  });
+
+  // ---------- Download ----------
+  el.downloadBtn.addEventListener("click", function () {
+    if (!doc) { toast("Bitte zuerst eine Datei laden.", true); return; }
+    var out = serialize(true);
+    var blob = new Blob([out], { type: "text/html;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = fileNameStr;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    toast("Gespeichert ✓ – Datei bei Ihrem Webhoster hochladen");
+  });
+
+})();
+</script>
+
+</body>
+</html>
