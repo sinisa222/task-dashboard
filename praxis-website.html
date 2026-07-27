@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Eva Schultes – Fachärztin für Allgemeinmedizin und Familienmedizin in Eckartsau</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f3ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            500: '#4f46e5',
+                            600: '#4338ca',
+                            700: '#3730a3',
+                            purple: '#7c3aed',
+                            darkpurple: '#5b21b6',
+                            accent: '#06b6d4'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & Lucide Icons CDN -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .bg-gradient-medical {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4c1d95 100%);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #60a5fa 0%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 gap-4">
+                <!-- Praxis Logo / Brand -->
+                <a href="#" class="flex flex-col group flex-shrink-0">
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-wider font-semibold text-brand-purple group-hover:text-brand-500 transition-colors">
+                        Fachärztin für Allgemeinmedizin & Familienmedizin
+                    </span>
+                    <span class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-1.5">
+                        Dr. Eva Schultes
+                        <!-- Stethoskop SVG -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6 text-brand-purple inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4.8 2.3A.3.3 0 0 0 5 2.6l2.5 5A4.3 4.3 0 0 0 11.4 10h1.2a4.3 4.3 0 0 0 3.9-2.4l2.5-5a.3.3 0 0 0 .2-.3"/>
+                            <path d="M8 15a6 6 0 0 0 12 0v-3"/>
+                            <circle cx="20" cy="10" r="2"/>
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-6 xl:space-x-8 text-sm font-medium">
+                    <a href="#about" class="text-slate-600 hover:text-brand-600 transition-colors">Über die Praxis</a>
+                    
+                    <!-- Dropdown Leistungen -->
+                    <div class="relative group py-5">
+                        <a href="#services" class="text-slate-600 hover:text-brand-600 transition-colors flex items-center gap-1">
+                            <span>Leistungen</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-hover:text-brand-600 group-hover:rotate-180 transition-transform duration-200"></i>
+                        </a>
+                        <div class="absolute left-0 top-full pt-1 w-64 hidden group-hover:block transition-all duration-200 z-50">
+                            <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-2 space-y-1">
+                                <a href="#services" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-brand-600 rounded-xl transition-colors">
+                                    Allgemein- & Familienmedizin
+                                </a>
+                                <a href="#services" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-brand-600 rounded-xl transition-colors">
+                                    Vorsorgeuntersuchung
+                                </a>
+                                <a href="#services" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-brand-600 rounded-xl transition-colors">
+                                    ÖÄK Akupunktur
+                                </a>
+                                <a href="#services" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-brand-600 rounded-xl transition-colors">
+                                    Gefäß- & Angiologische Diagnostik
+                                </a>
+                                <a href="#services" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-brand-600 rounded-xl transition-colors">
+                                    Palliativmedizin
+                                </a>
+                                <a href="#services" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-brand-600 rounded-xl transition-colors">
+                                    Notfallmedizin
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#hours" class="text-slate-600 hover:text-brand-600 transition-colors">Ordinationszeiten</a>
+                    <a href="#contact" class="text-slate-600 hover:text-brand-600 transition-colors">Kontakt & Anfahrt</a>
+                </nav>
+
+                <!-- CTA Header Buttons -->
+                <div class="hidden md:flex items-center gap-2 xl:gap-3 flex-shrink-0">
+                    <a href="tel:+4322143190" class="text-slate-700 hover:text-brand-600 font-semibold text-sm flex items-center gap-1.5 px-3 py-2">
+                        <i data-lucide="phone" class="w-4 h-4 text-brand-purple"></i>
+                        <span>02214 / 3190</span>
+                    </a>
+                    <a href="mailto:office@ärztin-eckartsau.at" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-medium px-4 lg:px-5 py-2.5 rounded-full shadow-md shadow-indigo-200 transition-all transform hover:-translate-y-0.5 flex items-center gap-2">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        <span>E-Mail senden</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden flex items-center">
+                    <button id="menuBtn" class="p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" onclick="toggleMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-brand-600">Über die Praxis</a>
+            
+            <!-- Mobile Leistungen Dropdown / Submenu -->
+            <div>
+                <a href="#services" onclick="toggleMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-brand-600">
+                    Leistungen
+                </a>
+                <div class="pl-4 space-y-1 mt-1 border-l-2 border-indigo-100">
+                    <a href="#services" onclick="toggleMenu()" class="block px-3 py-1.5 text-xs text-slate-600 hover:text-brand-600">Allgemein- & Familienmedizin</a>
+                    <a href="#services" onclick="toggleMenu()" class="block px-3 py-1.5 text-xs text-slate-600 hover:text-brand-600">Vorsorgeuntersuchung</a>
+                    <a href="#services" onclick="toggleMenu()" class="block px-3 py-1.5 text-xs text-slate-600 hover:text-brand-600">ÖÄK Akupunktur</a>
+                    <a href="#services" onclick="toggleMenu()" class="block px-3 py-1.5 text-xs text-slate-600 hover:text-brand-600">Gefäß- & Angiologische Diagnostik</a>
+                    <a href="#services" onclick="toggleMenu()" class="block px-3 py-1.5 text-xs text-slate-600 hover:text-brand-600">Palliativmedizin</a>
+                    <a href="#services" onclick="toggleMenu()" class="block px-3 py-1.5 text-xs text-slate-600 hover:text-brand-600">Notfallmedizin</a>
+                </div>
+            </div>
+
+            <a href="#hours" onclick="toggleMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-brand-600">Ordinationszeiten</a>
+            <a href="#contact" onclick="toggleMenu()" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-brand-600">Kontakt & Anfahrt</a>
+            <a href="tel:+4322143190" class="block w-full text-center bg-slate-100 font-medium px-4 py-2.5 rounded-xl text-slate-800">
+                <i data-lucide="phone" class="w-4 h-4 inline mr-2 text-indigo-600"></i>02214 / 3190
+            </a>
+            <a href="mailto:office@ärztin-eckartsau.at" onclick="toggleMenu()" class="w-full text-center bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium px-5 py-3 rounded-xl shadow-md flex items-center justify-center gap-2">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                <span>E-Mail senden</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Urlaubs- & Infobanner (wird dynamisch per JavaScript ein- oder ausgeblendet) -->
+    <div id="vacationBanner" class="hidden bg-amber-500 text-slate-900 border-b border-amber-600 px-4 py-3 shadow-md transition-all">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-amber-600/20 text-slate-950 rounded-xl flex-shrink-0">
+                    <i data-lucide="palmtree" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-sm block" id="vacationBannerTitle">Ordinationsurlaub / Schließzeit</span>
+                    <span class="text-xs sm:text-sm font-medium text-slate-900" id="vacationBannerText">Die Ordination ist derzeit wegen Urlaub geschlossen.</span>
+                </div>
+            </div>
+            <div id="vacationBannerVertretung" class="text-xs font-semibold bg-white/80 backdrop-blur-sm px-3.5 py-1.5 rounded-xl text-slate-900 border border-amber-600/30 flex-shrink-0 shadow-sm">
+                <!-- Vertretung -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-medical text-white overflow-hidden py-20 lg:py-28">
+        <!-- Subtle Glow Elements -->
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-indigo-200 uppercase tracking-wider">
+                        <i data-lucide="heart-pulse" class="w-4 h-4 text-purple-400"></i>
+                        <span>Fachärztin für Allgemeinmedizin und Familienmedizin in Eckartsau</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                        Ihre Gesundheit in <br class="hidden sm:inline" />
+                        <span class="text-gradient">besten Händen.</span>
+                    </h1>
+
+                    <p class="text-lg text-indigo-100/90 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Schulmedizinische Kompetenz kombiniert mit Akupunktur, Vorsorge und individueller Betreuung. Wir nehmen uns Zeit für Ihr Wohlbefinden in Eckartsau.
+                    </p>
+
+                    <!-- Online-Bestell-Aufforderung im oberen Bereich -->
+                    <div class="mt-6 p-5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5 text-left">
+                            <div class="p-3 bg-purple-500/30 text-purple-200 rounded-xl flex-shrink-0">
+                                <i data-lucide="pill" class="w-6 h-6"></i>
+                            </div>
+                            <p class="text-sm sm:text-base text-indigo-50 font-medium leading-snug">
+                                Medikamente bequem online bestellen – Nutzen Sie den Service unserer Hausapotheke.
+                            </p>
+                        </div>
+                        <button onclick="openOrderModal()" class="w-full sm:w-auto flex-shrink-0 bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-600 hover:to-indigo-600 text-white font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-indigo-500/25 transition-all transform hover:-translate-y-0.5 text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                            <span>Jetzt bestellen</span>
+                        </button>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="mailto:office@ärztin-eckartsau.at" class="bg-white text-indigo-950 font-semibold px-7 py-3.5 rounded-full shadow-lg hover:bg-indigo-50 transition-all duration-200 flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
+                            <i data-lucide="mail" class="w-5 h-5 text-brand-purple"></i>
+                            <span>E-Mail schreiben</span>
+                        </a>
+                        <a href="tel:+4322143190" class="bg-indigo-900/40 hover:bg-indigo-900/60 border border-indigo-400/30 text-white font-medium px-7 py-3.5 rounded-full backdrop-blur-sm transition-all duration-200 flex items-center justify-center gap-2">
+                            <i data-lucide="phone-call" class="w-5 h-5 text-indigo-300"></i>
+                            <span>02214 / 3190</span>
+                        </a>
+                    </div>
+
+                    <!-- Key Badges -->
+                    <div class="pt-8 border-t border-indigo-800/60 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
+                        <div>
+                            <div class="text-2xl font-bold text-white">Alle Kassen</div>
+                            <div class="text-xs text-indigo-200">ÖGK, SVS, BVAEB, KFA</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-white">Akupunktur</div>
+                            <div class="text-xs text-indigo-200">ÖÄK Diplom</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl font-bold text-white">Notärztin</div>
+                            <div class="text-xs text-indigo-200">ÖÄK Notarztdiplom</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Feature Card / Quick Info -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                        <div class="flex items-center justify-between pb-6 border-b border-slate-100">
+                            <div>
+                                <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Ordination</span>
+                                <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2 mt-1">
+                                    Praxisstatus
+                                </h2>
+                            </div>
+                            <!-- Dynamic Badge -->
+                            <span id="liveStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                                <span id="statusText">Lädt...</span>
+                            </span>
+                        </div>
+
+                        <div class="py-6 space-y-4">
+                            <div class="flex items-start gap-4">
+                                <div class="p-3 bg-indigo-50 text-indigo-600 rounded-2xl">
+                                    <i data-lucide="map-pin" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-slate-900 text-sm">Standort</h3>
+                                    <p class="text-sm text-slate-600 font-normal mt-0.5">
+                                        Obere Hauptstraße 16/1<br>
+                                        2305 Eckartsau
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="p-3 bg-purple-50 text-purple-600 rounded-2xl">
+                                    <i data-lucide="phone-call" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-slate-900 text-sm">Telefon</h3>
+                                    <p class="text-sm text-slate-600 font-normal mt-0.5">
+                                        <a href="tel:+4322143190" class="hover:text-indigo-600 font-semibold">+43 2214 3190</a><br>
+                                        <span class="text-xs text-slate-400">Fax: +43 2214 3190-4</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="p-3 bg-indigo-50 text-indigo-600 rounded-2xl">
+                                    <i data-lucide="mail" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-slate-900 text-sm">E-Mail</h3>
+                                    <p class="text-sm text-slate-600 font-normal mt-0.5">
+                                        <a href="mailto:office@ärztin-eckartsau.at" class="hover:text-indigo-600 font-medium underline break-all">office@ärztin-eckartsau.at</a>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="p-3 bg-blue-50 text-blue-600 rounded-2xl">
+                                    <i data-lucide="clock" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-medium text-slate-900 text-sm">Nächste Ordination</h3>
+                                    <p class="text-sm text-slate-600 font-normal mt-0.5">
+                                        Mo, Di, Do, Fr: 08:00 – 12:00 Uhr<br>
+                                        Di & Do zusätzlich: 16:00 – 18:00 Uhr
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="mailto:office@ärztin-eckartsau.at" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-medium py-3.5 rounded-xl transition-all text-sm flex items-center justify-center gap-2">
+                            <span>E-Mail an die Ordination senden</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Über die Praxis / Dr. Eva Schultes -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Links: Arzt-Profilkarte -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Decorative Frame -->
+                        <div class="absolute -inset-4 rounded-3xl bg-gradient-to-r from-blue-600 to-purple-600 opacity-20 blur-xl"></div>
+                        
+                        <!-- Doctor Profile Card -->
+                        <div class="relative bg-slate-50 rounded-3xl p-8 border border-slate-200 shadow-xl text-center">
+                            <div class="w-24 h-24 mx-auto mb-4 bg-gradient-to-tr from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-white shadow-lg">
+                                <i data-lucide="stethoscope" class="w-12 h-12"></i>
+                            </div>
+                            <span class="text-xs uppercase tracking-widest font-bold text-indigo-600 block mb-1">Fachärztin für Allgemeinmedizin & Familienmedizin</span>
+                            <h3 class="text-2xl font-bold text-slate-900">Dr. Eva Schultes</h3>
+                            <p class="text-sm text-slate-500 mt-1">Familienmedizin & Ärztliche Hausapotheke</p>
+
+                            <div class="mt-6 pt-6 border-t border-slate-200 text-left space-y-2 text-xs text-slate-600">
+                                <div class="font-semibold text-slate-900 uppercase tracking-wider mb-2">Diplome & Spezialisierungen:</div>
+                                <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-purple-600 flex-shrink-0"></i> ÖÄK-Diplom für Akupunktur</div>
+                                <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-purple-600 flex-shrink-0"></i> Notarztdiplom</div>
+                                <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-purple-600 flex-shrink-0"></i> Spezialisierung Palliativmedizin</div>
+                                <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-purple-600 flex-shrink-0"></i> Chinesische Diagnostik</div>
+                                <div class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-purple-600 flex-shrink-0"></i> Angiologische Basisdiagnostik</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rechts: Beschreibung + Teamfoto -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold uppercase tracking-wider">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        <span>Hausärztliche Versorgung in Eckartsau</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
+                        Umfassende Betreuung für die ganze Familie
+                    </h2>
+
+                    <p class="text-slate-600 leading-relaxed">
+                        Als Hausärztin in Eckartsau bin ich Ihre verlässliche Ansprechpartnerin für alle gesundheitlichen Anliegen. Wir legen großen Wert auf eine persönliche, verständliche und einfühlsame Betreuung in allen Lebensphasen.
+                    </p>
+
+                    <!-- Eingefügtes Teamfoto -->
+                    <div class="relative my-6 rounded-2xl overflow-hidden p-1.5 bg-gradient-to-tr from-indigo-500 via-purple-500 to-indigo-600 shadow-xl group">
+                        <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=1200&q=80" alt="" class="w-full h-64 sm:h-72 object-cover rounded-xl transition-transform duration-500 group-hover:scale-[1.01]">
+                        <div class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur-md text-white text-xs px-3.5 py-1.5 rounded-lg border border-white/20 flex items-center gap-2 shadow-md">
+                            <i data-lucide="users" class="w-3.5 h-3.5 text-purple-300"></i>
+                            <span>Das Team der Ordination Dr. Eva Schultes</span>
+                        </div>
+                    </div>
+
+                    <p class="text-slate-600 leading-relaxed">
+                        Neben der klassischen Allgemeinmedizin ergänzen fundierte Methoden wie Akupunktur und die Chinesische Diagnostik unser Behandlungsspektrum, um individuell auf Ihre Bedürfnisse einzugehen.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="p-2 bg-indigo-100 text-indigo-600 rounded-xl">
+                                <i data-lucide="pill" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 text-sm">Hausapotheke</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Direkte Medikamentenausgabe bei Ihrem Arztbesuch vor Ort.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="p-2 bg-purple-100 text-purple-600 rounded-xl">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-900 text-sm">Akupunktur</h4>
+                                <p class="text-xs text-slate-500 mt-0.5">Ganzheitliche Schmerz- und Regulationstherapie mit ÖÄK-Diplom.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Medical Services Section -->
+    <section id="services" class="py-20 bg-slate-50 border-y border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-semibold uppercase tracking-widest text-indigo-600">Medizinische Leistungen</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2">
+                    Leistungsspektrum der Ordination
+                </h2>
+                <p class="text-slate-600 mt-4 text-base">
+                    Moderne Diagnostik, Vorsorge und Therapie für Patienten aller Kassen in Eckartsau.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service Card 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl border border-slate-100 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <i data-lucide="activity" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Allgemein- & Familienmedizin</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Erste Anlaufstelle bei akuten und chronischen Beschwerden für Patienten jeden Alters mit persönlicher Beratung.
+                    </p>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl border border-slate-100 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        <i data-lucide="shield-check" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Vorsorgeuntersuchung</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Kostenlose jährliche Gesundenuntersuchung zur Früherkennung von Krankheiten für alle Kassenpatienten.
+                    </p>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl border border-slate-100 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-lucide="sparkle" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">ÖÄK Akupunktur</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Gezielte Akupunkturbehandlung bei Migräne, Rückenschmerzen, Gelenksbeschwerden und Allergien.
+                    </p>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl border border-slate-100 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <i data-lucide="heart" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Gefäß- & Angiologische Diagnostik</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Basisdiagnostik zur Beurteilung der Durchblutung und Früherkennung von Gefäßerkrankungen.
+                    </p>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl border border-slate-100 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                        <i data-lucide="flower-2" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Palliativmedizin</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Einfühlsame, spezialisierte palliativmedizinische Wegbegleitung und Schmerztherapie.
+                    </p>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl border border-slate-100 transition-all duration-300 hover:-translate-y-1 group">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-lucide="siren" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Notfallmedizin</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Fundierte Erstversorgung bei medizinischen Akutfällen dank langjährigem ÖÄK Notarztdiplom.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Ordinationszeiten Section -->
+    <section id="hours" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-indigo-600">Ordination & Sprechzeiten</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">
+                        Ordinationszeiten in Eckartsau
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Um Wartezeiten für Sie so kurz wie möglich zu halten, bitten wir um vorherige telefonische Terminvereinbarung unter <a href="tel:+4322143190" class="text-indigo-600 font-semibold underline">02214 / 3190</a>.
+                    </p>
+
+                    <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-5 flex items-start gap-4">
+                        <div class="p-2.5 bg-indigo-600 text-white rounded-xl">
+                            <i data-lucide="phone-call" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm">Wichtiger Notfallhinweis</h4>
+                            <p class="text-xs text-slate-600 mt-1">
+                                Außerhalb der Ordinationszeiten wenden Sie sich in dringenden Fällen bitte an den <strong class="text-indigo-900">Ärztefunkdienst 141</strong> oder bei Notfällen an die Rettung <strong class="text-indigo-900">144</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                        <!-- Decorative background glow -->
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-purple-600/20 rounded-full blur-2xl pointer-events-none"></div>
+
+                        <div class="flex items-center justify-between pb-6 border-b border-slate-800">
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <i data-lucide="clock" class="w-5 h-5 text-purple-400"></i>
+                                Wochenübersicht
+                            </h3>
+                            <span class="text-xs text-slate-400">Terminvereinbarung erbeten</span>
+                        </div>
+
+                        <div class="py-6 space-y-3 font-normal text-sm">
+                            <div class="flex justify-between items-center py-2.5 border-b border-slate-800/60">
+                                <span class="text-slate-300 font-medium">Montag</span>
+                                <span class="text-white font-semibold">08:00 – 12:00 Uhr</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2.5 border-b border-slate-800/60">
+                                <span class="text-slate-300 font-medium">Dienstag</span>
+                                <span class="text-white font-semibold">08:00 – 12:00 | 16:00 – 18:00 Uhr</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2.5 border-b border-slate-800/60 text-slate-400">
+                                <span class="font-medium">Mittwoch</span>
+                                <span class="italic text-xs">Keine Ordination</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2.5 border-b border-slate-800/60">
+                                <span class="text-slate-300 font-medium">Donnerstag</span>
+                                <span class="text-white font-semibold">08:00 – 12:00 | 16:00 – 18:00 Uhr</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2.5 border-b border-slate-800/60">
+                                <span class="text-slate-300 font-medium">Freitag</span>
+                                <span class="text-white font-semibold">08:00 – 12:00 Uhr</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 text-slate-400 italic">
+                                <span>Samstag & Sonntag</span>
+                                <span>Geschlossen</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4">
+                            <a href="tel:+4322143190" class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-semibold py-3.5 rounded-xl shadow-lg transition-all text-center block">
+                                Jetzt telefonisch anmelden: 02214 / 3190
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section id="contact" class="py-20 bg-slate-50 border-t border-slate-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-semibold uppercase tracking-widest text-indigo-600">Kontakt & Anfahrt</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2">
+                    Ihre Anfahrt nach Eckartsau
+                </h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    Senden Sie uns eine Anfrage oder finden Sie den Weg zu unserer Praxis.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Contact Form Card -->
+                <div class="lg:col-span-7 bg-white p-8 sm:p-10 rounded-3xl shadow-sm border border-slate-200">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6">Nachricht an die Praxis</h3>
+
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-slate-700 mb-2">Vor- & Nachname *</label>
+                                <input type="text" required placeholder="z.B. Maria Muster" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-slate-700 mb-2">E-Mail Adresse *</label>
+                                <input type="email" required placeholder="name@beispiel.at" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-slate-700 mb-2">Telefonnummer</label>
+                                <input type="tel" placeholder="+43 660 1234567" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase text-slate-700 mb-2">Betreff</label>
+                                <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all text-sm text-slate-700 bg-white">
+                                    <option>Allgemeine Anfrage</option>
+                                    <option>Rezeptanforderung</option>
+                                    <option>Terminanfrage</option>
+                                    <option>Befundabfrage</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-slate-700 mb-2">Ihre Nachricht *</label>
+                            <textarea rows="4" required placeholder="Wie können wir Ihnen weiterhelfen?" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all text-sm"></textarea>
+                        </div>
+
+                        <div class="flex items-start gap-3 pt-2">
+                            <input type="checkbox" id="privacy" required class="mt-1 rounded text-indigo-600 focus:ring-indigo-500">
+                            <label for="privacy" class="text-xs text-slate-500 leading-normal">
+                                Ich stimme der Verarbeitung meiner Daten zur Beantwortung meiner Anfrage zu.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold py-3.5 rounded-xl shadow-md transition-all text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Nachricht senden</span>
+                        </button>
+                    </form>
+
+                    <!-- Success Message Alert -->
+                    <div id="successMessage" class="hidden mt-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 flex-shrink-0"></i>
+                        <div>
+                            <strong class="font-semibold">Vielen Dank!</strong> Ihre Nachricht wurde versendet. Wir melden uns in Kürze.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Maps & Details Card -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Practice Details Container -->
+                    <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 space-y-4">
+                        <h4 class="font-bold text-slate-900 text-lg border-b border-slate-100 pb-3">Ordination Dr. Eva Schultes</h4>
+                        
+                        <div class="space-y-3 text-sm text-slate-600">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5"></i>
+                                <span>
+                                    <strong>Obere Hauptstraße 16/1</strong><br>
+                                    2305 Eckartsau, Niederösterreich
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="phone" class="w-5 h-5 text-indigo-600 flex-shrink-0"></i>
+                                <a href="tel:+4322143190" class="hover:text-indigo-600 font-semibold">+43 2214 3190</a>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="printer" class="w-5 h-5 text-indigo-600 flex-shrink-0"></i>
+                                <span>Fax: +43 2214 3190-4</span>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="mail" class="w-5 h-5 text-indigo-600 flex-shrink-0"></i>
+                                <a href="mailto:office@ärztin-eckartsau.at" class="hover:text-indigo-600 underline">office@ärztin-eckartsau.at</a>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="credit-card" class="w-5 h-5 text-indigo-600 flex-shrink-0"></i>
+                                <span>Kassen: ÖGK, SVS, BVAEB, KFA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Google Maps Embedded for Eckartsau -->
+                    <div class="bg-white p-2 rounded-3xl shadow-sm border border-slate-200 overflow-hidden h-72 relative">
+                        <iframe 
+                            id="googleMapIframe"
+                            title="Google Maps Standort Dr. Eva Schultes Eckartsau"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2659.832742918451!2d16.7955523!3d48.1437198!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x476ce1233ca0730d%3A0x88fca4a9547d2b40!2sObere%20Hauptstra%C3%9Fe%2016%2F1%2C%202305%20Eckartsau!5e0!2m3!1sde!2sat!4v1700000000000!5m2!1sde!2sat" 
+                            class="w-full h-full rounded-2xl border-0" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="md:col-span-2">
+                    <span class="text-xs uppercase tracking-widest font-semibold text-purple-400">Fachärztin für Allgemeinmedizin und Familienmedizin</span>
+                    <h3 class="text-2xl font-bold text-white mb-3">Dr. Eva Schultes</h3>
+                    <p class="text-sm text-slate-400 max-w-sm">
+                        Praxis für Allgemeinmedizin, Akupunktur & Ärztliche Hausapotheke in 2305 Eckartsau.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Navigation</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" class="hover:text-white transition-colors">Über die Praxis</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Leistungen</a></li>
+                        <li><a href="#hours" class="hover:text-white transition-colors">Ordinationszeiten</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Kontakt & Anfahrt</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Rechtliches</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Impressum</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Datenschutz</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Ärztekammer NÖ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p>&copy; <span id="currentYear"></span> Dr. Eva Schultes – Eckartsau. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bestellformular Modal Overlay -->
+    <div id="orderModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl p-6 sm:p-8 border border-slate-100 my-8 animate-in fade-in zoom-in duration-200">
+            <!-- Close Button -->
+            <button onclick="closeOrderModal()" aria-label="Schließen" class="absolute top-5 right-5 p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+
+            <div class="flex items-center gap-3.5 mb-2">
+                <div class="p-3 bg-indigo-50 text-indigo-600 rounded-2xl">
+                    <i data-lucide="pill" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-900">Bestellformular</h3>
+                    <p class="text-xs text-slate-500">Ärztliche Hausapotheke Eckartsau</p>
+                </div>
+            </div>
+            <p class="text-sm text-slate-600 mb-6">Bitte füllen Sie alle Felder aus und senden Sie Ihre Bestellung ab.</p>
+
+            <!-- Erfolgs- / Fehlermeldung -->
+            <div id="orderFormMessage" class="hidden mb-4 rounded-xl p-4 text-sm font-medium"></div>
+
+            <form id="modalOrderForm" novalidate class="space-y-4">
+                <!-- Honeypot-Feld gegen Spam -->
+                <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                <input type="hidden" name="_subject" value="Neue Medikamentenbestellung">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="orderFirstName" class="block text-xs font-semibold uppercase text-slate-700 mb-1">Vorname *</label>
+                        <input type="text" id="orderFirstName" name="Vorname" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 text-sm">
+                        <p class="hidden text-red-600 text-xs mt-1 error-msg">Bitte geben Sie Ihren Vornamen ein.</p>
+                    </div>
+
+                    <div>
+                        <label for="orderLastName" class="block text-xs font-semibold uppercase text-slate-700 mb-1">Nachname *</label>
+                        <input type="text" id="orderLastName" name="Nachname" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 text-sm">
+                        <p class="hidden text-red-600 text-xs mt-1 error-msg">Bitte geben Sie Ihren Nachnamen ein.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="orderBirthDate" class="block text-xs font-semibold uppercase text-slate-700 mb-1">Geburtsdatum *</label>
+                    <input type="date" id="orderBirthDate" name="Geburtsdatum" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 text-sm text-slate-700">
+                    <p class="hidden text-red-600 text-xs mt-1 error-msg">Bitte geben Sie Ihr Geburtsdatum ein.</p>
+                </div>
+
+                <fieldset class="pt-2">
+                    <legend class="block text-xs font-semibold uppercase text-slate-700 mb-2">Bestellartikel *</legend>
+                    <div class="space-y-2.5">
+                        <div>
+                            <label for="item1" class="block text-[11px] text-slate-500 mb-0.5">Artikel 1 *</label>
+                            <input type="text" id="item1" name="Artikel 1" required placeholder="z.B. Medikamentenname & Dosierung" class="w-full px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 text-sm">
+                            <p class="hidden text-red-600 text-xs mt-1 error-msg">Bitte füllen Sie Artikel 1 aus.</p>
+                        </div>
+                        <div>
+                            <label for="item2" class="block text-[11px] text-slate-500 mb-0.5">Artikel 2</label>
+                            <input type="text" id="item2" name="Artikel 2" placeholder="Optional" class="w-full px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 text-sm">
+                        </div>
+                        <div>
+                            <label for="item3" class="block text-[11px] text-slate-500 mb-0.5">Artikel 3</label>
+                            <input type="text" id="item3" name="Artikel 3" placeholder="Optional" class="w-full px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 text-sm">
+                        </div>
+                        <div>
+                            <label for="item4" class="block text-[11px] text-slate-500 mb-0.5">Artikel 4</label>
+                            <input type="text" id="item4" name="Artikel 4" placeholder="Optional" class="w-full px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 text-sm">
+                        </div>
+                        <div>
+                            <label for="item5" class="block text-[11px] text-slate-500 mb-0.5">Artikel 5</label>
+                            <input type="text" id="item5" name="Artikel 5" placeholder="Optional" class="w-full px-4 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 text-sm">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <button type="submit" id="orderSubmitBtn" class="w-full mt-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold py-3.5 rounded-xl shadow-md transition-all text-sm flex items-center justify-center gap-2">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Bestellung abschicken</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // =========================================================================
+        // PRAXIS-EINSTELLUNGEN & URLAUBSPLANUNG
+        // Hier kannst du Urlaub, Vertretung und den Praxisstatus einfach anpassen:
+        // =========================================================================
+        const PRAXIS_CONFIG = {
+            // Auf 'true' setzen, wenn die Praxis im Urlaub/geschlossen ist (sonst 'false')
+            imUrlaub: false, 
+
+            // Text für den Urlaub / Zeitraum
+            urlaubText: "Die Ordination ist von 01.08. bis 15.08. wegen Urlaub geschlossen.",
+
+            // Vertretungsarzt / Notfallhinweis während des Urlaubs
+            vertretungText: "Vertretung: Dr. Mustermann, Tel. 02214 / 9999",
+
+            // Manuelle Status-Überschreibung:
+            // "auto"     = Berechnet automatisch nach Uhrzeit und Wochentag
+            // "geöffnet" = Erzwingt den Status "Jetzt geöffnet"
+            // "geschlossen" = Erzwingt den Status "Derzeit geschlossen"
+            // "urlaub"   = Erzwingt den Status "Im Urlaub" (mit Banner)
+            // "krankheit" = Erzwingt "Krankheitsbedingt geschlossen" (mit Banner)
+            statusOverride: "auto"
+        };
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Set Dynamic Copyright Year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+        if (menuBtn) {
+            menuBtn.addEventListener('click', toggleMenu);
+        }
+
+        // Modal Open / Close Handler
+        function openOrderModal() {
+            const modal = document.getElementById('orderModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+            }
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('orderModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }
+        }
+
+        // Close on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeOrderModal();
+        });
+
+        // Close on backdrop click
+        document.getElementById('orderModal')?.addEventListener('click', function(e) {
+            if (e.target === this) closeOrderModal();
+        });
+
+        // Handle Contact Form Submit
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.remove('hidden');
+            e.target.reset();
+            setTimeout(() => {
+                successMsg.classList.add('hidden');
+            }, 6000);
+        }
+
+        // Live Open Status & Urlaubsanzeige Calculator
+        function updatePracticeStatus() {
+            const statusBadge = document.getElementById('liveStatusBadge');
+            const statusText = document.getElementById('statusText');
+            const vacationBanner = document.getElementById('vacationBanner');
+            const vacationBannerText = document.getElementById('vacationBannerText');
+            const vacationBannerVertretung = document.getElementById('vacationBannerVertretung');
+
+            // 1. Urlaubs- / Krankheits-Banner Steuerung
+            const vacationBannerTitle = document.getElementById('vacationBannerTitle');
+            const isUrlaub = PRAXIS_CONFIG.imUrlaub || PRAXIS_CONFIG.statusOverride === "urlaub";
+            const isKrankheit = PRAXIS_CONFIG.statusOverride === "krankheit";
+
+            if (isUrlaub || isKrankheit) {
+                if (vacationBanner) {
+                    vacationBanner.classList.remove('hidden');
+                    if (vacationBannerTitle) vacationBannerTitle.textContent = isKrankheit ? "Ordination krankheitsbedingt geschlossen" : "Ordinationsurlaub / Schließzeit";
+                    if (vacationBannerText) vacationBannerText.textContent = PRAXIS_CONFIG.urlaubText;
+                    if (vacationBannerVertretung) vacationBannerVertretung.textContent = PRAXIS_CONFIG.vertretungText;
+                }
+
+                if (isKrankheit) {
+                    statusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-300";
+                    statusText.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span> Krankheitsbedingt geschlossen';
+                } else {
+                    statusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-300";
+                    statusText.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-600 inline-block"></span> Im Urlaub';
+                }
+                return;
+            } else {
+                if (vacationBanner) vacationBanner.classList.add('hidden');
+            }
+
+            // 2. Manuelle Überschreibung (falls gewünscht)
+            if (PRAXIS_CONFIG.statusOverride === "geöffnet") {
+                statusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800";
+                statusText.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span> Jetzt geöffnet';
+                return;
+            } else if (PRAXIS_CONFIG.statusOverride === "geschlossen") {
+                statusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800";
+                statusText.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span> Derzeit geschlossen';
+                return;
+            }
+
+            // 3. Automatische Berechnung nach Öffnungszeiten
+            const now = new Date();
+            const day = now.getDay(); // 0 = Sun, 1 = Mon, 2 = Tue, 3 = Wed, 4 = Thu, 5 = Fri, 6 = Sat
+            const hour = now.getHours();
+            const minute = now.getMinutes();
+            const currentTime = hour + minute / 60;
+
+            let isOpen = false;
+
+            // Mo, Di, Do, Fr: 08:00 - 12:00
+            // Di, Do: 16:00 - 18:00
+            if (day === 1 || day === 5) { // Montag, Freitag
+                if (currentTime >= 8 && currentTime < 12) isOpen = true;
+            } else if (day === 2 || day === 4) { // Dienstag, Donnerstag
+                if ((currentTime >= 8 && currentTime < 12) || (currentTime >= 16 && currentTime < 18)) isOpen = true;
+            }
+
+            if (isOpen) {
+                statusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800";
+                statusText.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span> Jetzt geöffnet';
+            } else {
+                statusBadge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800";
+                statusText.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> Derzeit geschlossen';
+            }
+        }
+
+        updatePracticeStatus();
+
+        // Bestellformular AJAX Handler
+        (function () {
+            var RECIPIENT_EMAIL = "office@ärztin-eckartsau.at";
+            var form = document.getElementById("modalOrderForm");
+            var submitBtn = document.getElementById("orderSubmitBtn");
+            var messageBox = document.getElementById("orderFormMessage");
+
+            if (!form) return;
+
+            var birthDateField = document.getElementById("orderBirthDate");
+            if (birthDateField) {
+                birthDateField.max = new Date().toISOString().split("T")[0];
+            }
+
+            function showMessage(text, type) {
+                messageBox.textContent = text;
+                messageBox.className =
+                    "mb-4 rounded-xl p-4 text-sm font-medium " +
+                    (type === "success"
+                        ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
+                        : "bg-rose-100 text-rose-800 border border-rose-300");
+                messageBox.classList.remove("hidden");
+                messageBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+
+            function validateForm() {
+                var valid = true;
+                var fields = form.querySelectorAll("input[required]");
+
+                fields.forEach(function (field) {
+                    var errorEl = field.parentElement.querySelector(".error-msg");
+                    if (!field.value.trim()) {
+                        valid = false;
+                        field.classList.add("border-red-500");
+                        if (errorEl) errorEl.classList.remove("hidden");
+                    } else {
+                        field.classList.remove("border-red-500");
+                        if (errorEl) errorEl.classList.add("hidden");
+                    }
+                });
+
+                return valid;
+            }
+
+            form.querySelectorAll("input[required]").forEach(function (field) {
+                field.addEventListener("input", function () {
+                    var errorEl = field.parentElement.querySelector(".error-msg");
+                    if (field.value.trim()) {
+                        field.classList.remove("border-red-500");
+                        if (errorEl) errorEl.classList.add("hidden");
+                    }
+                });
+            });
+
+            form.addEventListener("submit", function (e) {
+                e.preventDefault();
+                messageBox.classList.add("hidden");
+
+                if (!validateForm()) {
+                    showMessage("Bitte füllen Sie alle Pflichtfelder korrekt aus.", "error");
+                    return;
+                }
+
+                // Betreffzeile dynamisch mit dem Namen des Bestellers füllen
+                var firstName = document.getElementById("orderFirstName") ? document.getElementById("orderFirstName").value.trim() : "";
+                var lastName = document.getElementById("orderLastName") ? document.getElementById("orderLastName").value.trim() : "";
+                var subjectInput = form.querySelector('input[name="_subject"]');
+                if (subjectInput) {
+                    subjectInput.value = "Medikamentenbestellung: " + firstName + " " + lastName;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Wird gesendet...";
+
+                var formData = new FormData(form);
+
+                fetch("https://formsubmit.co/ajax/" + encodeURIComponent(RECIPIENT_EMAIL), {
+                    method: "POST",
+                    headers: { Accept: "application/json" },
+                    body: formData
+                })
+                    .then(function (response) {
+                        if (!response.ok) throw new Error("Netzwerkfehler");
+                        return response.json();
+                    })
+                    .then(function () {
+                        showMessage("Vielen Dank! Ihre Bestellung wurde erfolgreich versendet.", "success");
+                        form.reset();
+                    })
+                    .catch(function () {
+                        showMessage(
+                            "Beim Senden der Bestellung ist ein Fehler aufgetreten. Bitte versuchen Sie es später erneut.",
+                            "error"
+                        );
+                    })
+                    .finally(function () {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<i data-lucide="send" class="w-4 h-4 inline mr-1"></i> Bestellung abschicken';
+                        if (window.lucide) lucide.createIcons();
+                    });
+            });
+        })();
+    </script>
+</body>
+</html>
+
