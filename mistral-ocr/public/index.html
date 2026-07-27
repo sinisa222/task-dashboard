@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mistral OCR → Excel</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --card-2: #273449;
+        --accent: #fb923c;
+        --accent-2: #f97316;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --border: #334155;
+        --ok: #34d399;
+        --err: #f87171;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        background: linear-gradient(160deg, #0f172a, #111c33);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 40px 16px;
+      }
+      .app { width: 100%; max-width: 620px; }
+      header { text-align: center; margin-bottom: 28px; }
+      header h1 { font-size: 1.6rem; margin: 0 0 6px; }
+      header p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+        margin-bottom: 18px;
+      }
+      label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
+      input[type="password"], input[type="text"] {
+        width: 100%;
+        padding: 11px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--card-2);
+        color: var(--text);
+        font-size: 0.95rem;
+      }
+      input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+      .hint { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+      .dropzone {
+        border: 2px dashed var(--border);
+        border-radius: 14px;
+        padding: 34px 18px;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color .15s, background .15s;
+        background: var(--card-2);
+      }
+      .dropzone.drag { border-color: var(--accent); background: #2d3a52; }
+      .dropzone svg { width: 42px; height: 42px; color: var(--accent); margin-bottom: 10px; }
+      .dropzone strong { color: var(--text); }
+      .filename { margin-top: 14px; font-size: 0.9rem; color: var(--text); }
+      button {
+        width: 100%;
+        margin-top: 16px;
+        padding: 13px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #1a1005;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      button:disabled { opacity: .5; cursor: not-allowed; }
+      .status {
+        margin-top: 16px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        display: none;
+        white-space: pre-wrap;
+      }
+      .status.show { display: block; }
+      .status.info { background: #1c2c46; color: var(--text); border: 1px solid var(--border); }
+      .status.ok { background: #0c3b2e; color: var(--ok); border: 1px solid #14805f; }
+      .status.err { background: #3b1414; color: var(--err); border: 1px solid #7f1d1d; }
+      .spinner {
+        display: inline-block; width: 14px; height: 14px; margin-right: 8px;
+        border: 2px solid rgba(255,255,255,.3); border-top-color: #fff;
+        border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      footer { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 8px; }
+      a { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>📄 → 📊 Mistral OCR → Excel</h1>
+        <p>PDF hochladen, per Mistral OCR auslesen und als Excel-Tabelle herunterladen.</p>
+      </header>
+
+      <div class="card" id="keyCard">
+        <label for="apiKey">Mistral API-Key</label>
+        <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off" />
+        <div class="hint" id="keyHint">
+          Wird nur für diese Anfrage verwendet und nicht gespeichert.
+        </div>
+      </div>
+
+      <div class="card">
+        <label>PDF-Datei</label>
+        <div class="dropzone" id="dropzone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 16V4m0 0L8 8m4-4l4 4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div><strong>Datei hierher ziehen</strong> oder klicken zum Auswählen</div>
+          <div class="hint">PDF, max. 50 MB / 1000 Seiten</div>
+          <div class="filename" id="filename"></div>
+        </div>
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden />
+
+        <button id="convertBtn" disabled>In Excel umwandeln</button>
+        <div class="status" id="status"></div>
+      </div>
+
+      <footer>
+        Läuft lokal. Der API-Key wird an den lokalen Server und von dort an die
+        Mistral-API übertragen.
+      </footer>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const dropzone = $('dropzone');
+      const fileInput = $('fileInput');
+      const filenameEl = $('filename');
+      const convertBtn = $('convertBtn');
+      const statusEl = $('status');
+      const apiKeyEl = $('apiKey');
+
+      let selectedFile = null;
+
+      // Prüfen, ob der Server bereits einen Key hinterlegt hat.
+      fetch('/api/config')
+        .then((r) => r.json())
+        .then((cfg) => {
+          if (cfg.hasServerKey) {
+            apiKeyEl.placeholder = 'Serverseitig hinterlegt – Feld optional';
+            $('keyHint').textContent =
+              'Ein Key ist auf dem Server hinterlegt (MISTRAL_API_KEY). Eingabe hier überschreibt ihn nur für diese Anfrage.';
+          }
+        })
+        .catch(() => {});
+
+      function setStatus(type, message, busy) {
+        statusEl.className = 'status show ' + type;
+        statusEl.innerHTML = (busy ? '<span class="spinner"></span>' : '') + message;
+      }
+      function clearStatus() {
+        statusEl.className = 'status';
+        statusEl.textContent = '';
+      }
+
+      function selectFile(file) {
+        if (!file) return;
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+          setStatus('err', 'Bitte eine PDF-Datei auswählen.');
+          return;
+        }
+        selectedFile = file;
+        filenameEl.textContent = '✓ ' + file.name + ' (' + (file.size / 1024 / 1024).toFixed(2) + ' MB)';
+        convertBtn.disabled = false;
+        clearStatus();
+      }
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => selectFile(e.target.files[0]));
+
+      ['dragenter', 'dragover'].forEach((ev) =>
+        dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          dropzone.classList.add('drag');
+        })
+      );
+      ['dragleave', 'drop'].forEach((ev) =>
+        dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('drag');
+        })
+      );
+      dropzone.addEventListener('drop', (e) => {
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) selectFile(e.dataTransfer.files[0]);
+      });
+
+      function fileToBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const result = reader.result;
+            // Data-URL-Präfix entfernen -> reines Base64.
+            resolve(String(result).split(',')[1]);
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      convertBtn.addEventListener('click', async () => {
+        if (!selectedFile) return;
+        convertBtn.disabled = true;
+        setStatus('info', 'Datei wird gelesen …', true);
+
+        try {
+          const dataBase64 = await fileToBase64(selectedFile);
+          setStatus('info', 'OCR läuft bei Mistral … das kann je nach Seitenzahl etwas dauern.', true);
+
+          const resp = await fetch('/api/ocr', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              apiKey: apiKeyEl.value.trim(),
+              filename: selectedFile.name,
+              mimeType: selectedFile.type || 'application/pdf',
+              dataBase64,
+            }),
+          });
+
+          if (!resp.ok) {
+            const err = await resp.json().catch(() => ({ error: 'Unbekannter Fehler.' }));
+            throw new Error(err.error || 'OCR fehlgeschlagen.');
+          }
+
+          const blob = await resp.blob();
+          const outName = selectedFile.name.replace(/\.[^.]+$/, '') + '.xlsx';
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = outName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+
+          setStatus('ok', '✓ Fertig! Die Excel-Datei „' + outName + '" wurde heruntergeladen.');
+        } catch (err) {
+          setStatus('err', '✗ ' + err.message);
+        } finally {
+          convertBtn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "mistral-ocr-excel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kleines Browser-Tool: liest PDF-Dateien mit Mistral OCR ein und wandelt sie in eine Excel-Tabelle um.",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "xlsx": "0.18.5"
+  }
+}
