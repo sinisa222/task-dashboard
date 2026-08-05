@@ -12,6 +12,7 @@ A task management application that allows users to create, organize, and filter 
 - **List Filters**: Filter tasks by tags or completion status
 - **Animations**: Smooth transitions and animations using Framer Motion
 - **Responsive Design**: Works on desktop and mobile devices
+- **Hermes Agent**: Send a scenario to both Claude.ai and a local Ollama instance, compare responses, and build up a history of collected experience (see [Hermes Agent](#hermes-agent) below)
 
 ## Technology Stack
 
@@ -91,6 +92,16 @@ The application features several key components:
 - **GlobalTaskForm**: Form for creating new tasks
 - **ListAddTask**: Form for adding tasks to specific lists
 - **TaskListConfig**: Interface for configuring task lists
+
+## Hermes Agent
+
+The "Hermes Agent" tab lets you play a scenario through both Claude.ai and a local Ollama instance at the same time, then keeps a running log of the results ("collected experience"):
+
+- Enter your Claude API key, Claude model, Ollama base URL (defaults to `http://localhost:11434`) and Ollama model in the settings fields.
+- Enter a scenario and click "Szenario durchspielen" to send it as a command to both platforms in parallel.
+- Responses, latency and errors are shown side by side and appended to the experience log below (persisted in `localStorage`).
+
+**Security note:** this app has no backend. The Claude API key you enter is used directly from the browser to call the Anthropic API and is visible in that tab's network requests. It is kept in memory only and is not persisted anywhere or sent to any server other than Anthropic's. Do not use a production API key here — this feature is for local experimentation only, in line with this project's overall "not for production use" scope.
 
 ## Contributing
 
