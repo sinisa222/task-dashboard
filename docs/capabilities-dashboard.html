@@ -1,0 +1,1919 @@
+<title>Was Claude für dich bauen kann — Fähigkeiten-Register</title>
+
+<style>
+  /* ============================================================
+     TOKENS — light palette lives on bare :root (the un-stamped
+     default), dark redefines the same names twice: once for the
+     OS preference, once for the explicit toggle.
+     ============================================================ */
+  :root {
+    color-scheme: light;
+
+    --bg:        #edefee;
+    --bg-tint:   #e3e7e5;
+    --surface:   #fcfdfc;
+    --surface-2: #f2f5f4;
+    --surface-3: #e8ecea;
+
+    --ink:   #121816;
+    --ink-2: #4b5654;
+    --ink-3: #7b8582;
+
+    --line:        #d5dbd9;
+    --line-strong: #b9c2bf;
+
+    --accent:      #0b5a4e;
+    --accent-soft: #d3e6e0;
+    --accent-ink:  #ffffff;
+    --signal:      #8f5406;
+
+    --focus: #0b5a4e;
+    --shadow-card: 0 1px 2px rgba(18, 24, 22, .05), 0 1px 0 rgba(18, 24, 22, .03);
+    --shadow-pop:  0 12px 28px -12px rgba(18, 24, 22, .28);
+    --mark-bg: #ffe9a8;
+    --mark-ink: #4a3606;
+
+    /* Seven register hues — one per category */
+    --cat-app: #3d52c9;
+    --cat-dat: #0b7a6b;
+    --cat-cod: #7b44b8;
+    --cat-dok: #1f6e96;
+    --cat-txt: #ab3a60;
+    --cat-lrn: #8c5c0a;
+    --cat-agt: #4a7a25;
+
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", "Segoe UI Mono",
+                 "Roboto Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+    --rail-w: 17.5rem;
+    --radius: 6px;
+    --tap: 44px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+
+      --bg:        #0d1211;
+      --bg-tint:   #101615;
+      --surface:   #161d1b;
+      --surface-2: #1d2523;
+      --surface-3: #252e2c;
+
+      --ink:   #e7ecea;
+      --ink-2: #a4afac;
+      --ink-3: #78837f;
+
+      --line:        #28312f;
+      --line-strong: #3a4542;
+
+      --accent:      #4ecfae;
+      --accent-soft: #17322c;
+      --accent-ink:  #06211b;
+      --signal:      #e0a458;
+
+      --focus: #4ecfae;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, .4);
+      --shadow-pop:  0 16px 34px -14px rgba(0, 0, 0, .7);
+      --mark-bg: #55430d;
+      --mark-ink: #ffe9a8;
+
+      --cat-app: #8c9bf0;
+      --cat-dat: #3fc9ae;
+      --cat-cod: #be9af0;
+      --cat-dok: #67b8df;
+      --cat-txt: #ee93af;
+      --cat-lrn: #dfab55;
+      --cat-agt: #9ccb6a;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg:        #0d1211;
+    --bg-tint:   #101615;
+    --surface:   #161d1b;
+    --surface-2: #1d2523;
+    --surface-3: #252e2c;
+
+    --ink:   #e7ecea;
+    --ink-2: #a4afac;
+    --ink-3: #78837f;
+
+    --line:        #28312f;
+    --line-strong: #3a4542;
+
+    --accent:      #4ecfae;
+    --accent-soft: #17322c;
+    --accent-ink:  #06211b;
+    --signal:      #e0a458;
+
+    --focus: #4ecfae;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, .4);
+    --shadow-pop:  0 16px 34px -14px rgba(0, 0, 0, .7);
+    --mark-bg: #55430d;
+    --mark-ink: #ffe9a8;
+
+    --cat-app: #8c9bf0;
+    --cat-dat: #3fc9ae;
+    --cat-cod: #be9af0;
+    --cat-dok: #67b8df;
+    --cat-txt: #ee93af;
+    --cat-lrn: #dfab55;
+    --cat-agt: #9ccb6a;
+  }
+
+  /* ============================================================
+     BASE
+     ============================================================ */
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :where(button, input, a):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  mark {
+    background: var(--mark-bg);
+    color: var(--mark-ink);
+    border-radius: 2px;
+    padding: 0 .1em;
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor;
+          stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ============================================================
+     SHELL
+     ============================================================ */
+  .shell {
+    display: grid;
+    grid-template-columns: var(--rail-w) minmax(0, 1fr);
+    align-items: start;
+    max-width: 96rem;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  /* ---------- Register rail ---------- */
+  .rail {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.75rem 1.25rem 1.5rem 1.5rem;
+    border-right: 1px solid var(--line);
+    background: var(--bg-tint);
+    overflow-y: auto;
+  }
+
+  .brand { display: flex; flex-direction: column; gap: .45rem; }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-family: var(--font-mono);
+    font-size: .6875rem;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .brand-mark .icon { width: 1.15em; height: 1.15em; stroke-width: 1.8; }
+
+  .brand-name {
+    font-size: 1.0625rem;
+    font-weight: 640;
+    letter-spacing: -.011em;
+    line-height: 1.25;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .brand-sub {
+    margin: 0;
+    font-size: .8125rem;
+    line-height: 1.45;
+    color: var(--ink-3);
+  }
+
+  .rail-label {
+    font-family: var(--font-mono);
+    font-size: .625rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 .55rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .rail-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .reg-list { display: flex; flex-direction: column; gap: 1px; }
+
+  .reg {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    width: 100%;
+    padding: .5rem .55rem;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: .8125rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background .13s ease, color .13s ease;
+  }
+  .reg:hover { background: var(--surface-3); color: var(--ink); }
+
+  .reg-code {
+    font-family: var(--font-mono);
+    font-size: .625rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    color: var(--accent-ink);
+    background: var(--hue);
+    padding: .2rem .3rem;
+    border-radius: 3px;
+    flex: none;
+    line-height: 1.1;
+  }
+
+  .reg-name { flex: 1; min-width: 0; line-height: 1.3; }
+
+  .reg-count {
+    font-family: var(--font-mono);
+    font-size: .6875rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    flex: none;
+  }
+
+  .reg[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    font-weight: 560;
+  }
+  .reg[aria-pressed="true"] .reg-count { color: var(--ink-2); }
+  .reg.is-empty { opacity: .38; }
+
+  .rail-foot {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: .75rem;
+    color: var(--ink-3);
+    line-height: 1.5;
+  }
+  .rail-foot kbd {
+    font-family: var(--font-mono);
+    font-size: .6875rem;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: .05em .35em;
+    color: var(--ink-2);
+  }
+
+  /* ---------- Main column ---------- */
+  .main { min-width: 0; padding-bottom: 4rem; }
+
+  .masthead {
+    padding: 3.25rem 2.5rem 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: .6875rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 .9rem;
+  }
+
+  .masthead h1 {
+    margin: 0 0 .75rem;
+    font-size: clamp(1.6rem, 1.1rem + 2vw, 2.6rem);
+    line-height: 1.1;
+    letter-spacing: -.026em;
+    font-weight: 660;
+    text-wrap: balance;
+    max-width: 24ch;
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .stat {
+    padding: .7rem 1.25rem;
+    border-right: 1px solid var(--line);
+    min-width: 7.5rem;
+  }
+  .stat:last-child { border-right: 0; }
+  .stat-num {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  .stat-lab {
+    font-size: .6875rem;
+    font-family: var(--font-mono);
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: .15rem;
+  }
+
+  /* ---------- Toolbar ---------- */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .625rem;
+    padding: .875rem 2.5rem;
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .search {
+    position: relative;
+    flex: 1 1 17rem;
+    min-width: 12rem;
+    display: flex;
+    align-items: center;
+  }
+  .search .icon {
+    position: absolute;
+    left: .7rem;
+    width: 1rem; height: 1rem;
+    color: var(--ink-3);
+    pointer-events: none;
+  }
+  .search input {
+    width: 100%;
+    height: var(--tap);
+    padding: 0 2.5rem 0 2.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: .9375rem;
+  }
+  .search input::placeholder { color: var(--ink-3); }
+  .search input:focus { border-color: var(--accent); outline: none;
+                        box-shadow: 0 0 0 3px var(--accent-soft); }
+
+  .search-clear {
+    position: absolute;
+    right: .45rem;
+    display: none;
+    place-items: center;
+    width: 1.75rem; height: 1.75rem;
+    border: 0; border-radius: 50%;
+    background: var(--surface-3);
+    color: var(--ink-2);
+    cursor: pointer;
+    font-size: .95rem;
+    line-height: 1;
+  }
+  .search-clear.on { display: grid; }
+  .search-clear:hover { background: var(--line-strong); color: var(--ink); }
+
+  .efforts { display: flex; gap: 1px; padding: 3px;
+             background: var(--surface-3); border-radius: var(--radius); }
+
+  .eff {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .4rem .6rem;
+    border: 0; border-radius: 4px;
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: .8125rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .13s ease, color .13s ease;
+  }
+  .eff:hover { color: var(--ink); }
+  .eff[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 560;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* effort = three bars, filled by weight. Form, not another hue. */
+  .bars { display: inline-flex; gap: 2px; align-items: flex-end; height: .7rem; }
+  .bars i {
+    display: block;
+    width: 3px;
+    background: var(--line-strong);
+    border-radius: 1px;
+  }
+  .bars i:nth-child(1) { height: 40%; }
+  .bars i:nth-child(2) { height: 70%; }
+  .bars i:nth-child(3) { height: 100%; }
+  .bars[data-w="1"] i:nth-child(-n+1),
+  .bars[data-w="2"] i:nth-child(-n+2),
+  .bars[data-w="3"] i:nth-child(-n+3) { background: var(--signal); }
+
+  .tool-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    height: var(--tap);
+    padding: 0 .8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink-2);
+    font: inherit;
+    font-size: .8125rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .13s ease, color .13s ease, border-color .13s ease;
+  }
+  .tool-btn:hover { color: var(--ink); border-color: var(--ink-3); }
+  .tool-btn .icon { width: 1rem; height: 1rem; }
+
+  .count {
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    margin-left: auto;
+    padding-left: .5rem;
+    white-space: nowrap;
+  }
+
+  /* ---------- Sections ---------- */
+  .sections { padding: 0 2.5rem; }
+
+  .sec { padding-top: 2.75rem; }
+  .sec[hidden] { display: none; }
+
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    padding-bottom: .9rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 2px solid var(--hue);
+  }
+
+  .sec-tab {
+    font-family: var(--font-mono);
+    font-size: .6875rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    color: var(--accent-ink);
+    background: var(--hue);
+    padding: .25rem .45rem;
+    border-radius: 3px 3px 0 0;
+    align-self: flex-end;
+    line-height: 1.1;
+  }
+
+  .sec-head h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 620;
+    letter-spacing: -.014em;
+    line-height: 1.2;
+  }
+
+  .sec-desc {
+    margin: 0;
+    font-size: .8125rem;
+    color: var(--ink-3);
+    flex: 1;
+    min-width: 0;
+  }
+  @media (max-width: 760px) { .sec-desc { display: none; } }
+
+  .sec-count {
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+    gap: .875rem;
+  }
+
+  /* ---------- Card ---------- */
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .card[hidden] { display: none; }
+  .card:hover { border-color: var(--line-strong); }
+  .card.open {
+    border-color: var(--hue);
+    box-shadow: var(--shadow-pop);
+    grid-column: 1 / -1;
+  }
+  .card.flash { animation: flash .9s ease; }
+  @keyframes flash {
+    0%, 100% { box-shadow: var(--shadow-pop); }
+    30%      { box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-pop); }
+  }
+
+  .card-top {
+    display: flex;
+    flex: 1;                 /* equal-height cards across a row */
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .5rem;
+    width: 100%;
+    padding: .95rem 1.05rem 1.05rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    width: 100%;
+  }
+
+  .card-id {
+    font-family: var(--font-mono);
+    font-size: .625rem;
+    letter-spacing: .07em;
+    color: var(--hue);
+    font-weight: 600;
+  }
+
+  .card-ico {
+    width: 1.05rem; height: 1.05rem;
+    color: var(--hue);
+    margin-left: -.1rem;
+  }
+
+  .card-eff {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-family: var(--font-mono);
+    font-size: .625rem;
+    letter-spacing: .05em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 610;
+    letter-spacing: -.012em;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .card-kurz {
+    margin: 0;
+    font-size: .875rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  .card-more {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    margin-top: auto;        /* pinned to the bottom of the card */
+    padding-top: .5rem;
+    font-family: var(--font-mono);
+    font-size: .6875rem;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--hue);
+  }
+  .card-more .icon { width: .85rem; height: .85rem; transition: transform .18s ease; }
+  .card.open .card-more .icon { transform: rotate(180deg); }
+
+  .card-body {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem 1.05rem 1.05rem;
+    border-top: 1px dashed var(--line);
+  }
+  .card.open .card-body { display: flex; }
+
+  .body-label {
+    font-family: var(--font-mono);
+    font-size: .625rem;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 .5rem;
+  }
+
+  .examples { margin: 0; padding: 0; list-style: none;
+              display: flex; flex-direction: column; gap: .4rem; }
+  .examples li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: .875rem;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .examples li::before {
+    content: "";
+    position: absolute;
+    left: .15rem; top: .6em;
+    width: .35rem; height: .35rem;
+    border-radius: 50%;
+    background: var(--hue);
+  }
+
+  .prompt-wrap {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .prompt-bar {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4rem .5rem .4rem .7rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-3);
+  }
+  .prompt-bar span {
+    font-family: var(--font-mono);
+    font-size: .625rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .copy {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .35rem .6rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: var(--font-mono);
+    font-size: .6875rem;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: background .13s ease, color .13s ease, border-color .13s ease;
+  }
+  .copy:hover { color: var(--ink); border-color: var(--ink-3); }
+  .copy .icon { width: .85rem; height: .85rem; }
+  .copy.done {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .prompt {
+    margin: 0;
+    padding: .8rem .85rem;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: .8125rem;
+    line-height: 1.6;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: .625rem;
+    letter-spacing: .04em;
+    color: var(--ink-3);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: .15rem .5rem;
+  }
+
+  /* ---------- Empty state ---------- */
+  .empty {
+    display: none;
+    padding: 4rem 2.5rem;
+    text-align: center;
+    color: var(--ink-3);
+  }
+  .empty.on { display: block; }
+  .empty .icon { width: 2rem; height: 2rem; stroke-width: 1.2; margin-bottom: .75rem; }
+  .empty p { margin: 0 0 .35rem; font-size: 1rem; color: var(--ink-2); }
+  .empty small { font-size: .8125rem; }
+
+  .colophon {
+    margin: 4rem 2.5rem 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: .8125rem;
+    color: var(--ink-3);
+    line-height: 1.6;
+    max-width: 62ch;
+  }
+
+  /* ============================================================
+     RESPONSIVE — rail folds into a horizontal register strip
+     ============================================================ */
+  @media (max-width: 1000px) {
+    .shell { grid-template-columns: minmax(0, 1fr); }
+
+    .rail {
+      position: static;
+      height: auto;
+      flex-direction: column;
+      gap: 1.1rem;
+      padding: 1.5rem 1.25rem 1.1rem;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      overflow: visible;
+    }
+    .brand-sub { max-width: 46ch; }
+
+    .reg-list {
+      flex-direction: row;
+      gap: .4rem;
+      overflow-x: auto;
+      padding-bottom: .35rem;
+      scrollbar-width: thin;
+    }
+    .reg {
+      width: auto;
+      flex: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: .45rem .6rem;
+    }
+    .reg-name { max-width: 14rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rail-foot { display: none; }
+
+    .masthead  { padding: 2.25rem 1.25rem 1.5rem; }
+    .toolbar   { padding: .75rem 1.25rem; }
+    .sections  { padding: 0 1.25rem; }
+    .empty     { padding: 3rem 1.25rem; }
+    .colophon  { margin: 3rem 1.25rem 0; }
+  }
+
+  @media (max-width: 620px) {
+    .toolbar { gap: .5rem; }
+    .efforts { flex: 1 1 auto; }
+    .eff { flex: 1; justify-content: center; }
+    .count { width: 100%; margin-left: 0; padding-left: 0; text-align: right; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+
+    .lede { font-size: 1rem; }
+    .stats { width: 100%; margin-top: 1.5rem; }
+    .stat { min-width: 0; padding: .6rem .7rem; }
+    .stat-num { font-size: 1.15rem; }
+    .stat-lab { font-size: .5625rem; letter-spacing: .06em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<svg class="sr" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-register" viewBox="0 0 24 24">
+      <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5.5A1.5 1.5 0 0 1 4 18.5Z"/>
+      <path d="M4 8h4M4 12h4M4 16h4"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="9" y="9" width="11" height="11" rx="2"/>
+      <path d="M15 5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="16" rx="3.5"/>
+      <circle cx="9" cy="9" r="1.15" fill="currentColor" stroke="none"/>
+      <circle cx="15" cy="15" r="1.15" fill="currentColor" stroke="none"/>
+      <circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/>
+    </symbol>
+    <symbol id="i-empty" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4M8.8 8.8l4.4 4.4M13.2 8.8l-4.4 4.4"/>
+    </symbol>
+
+    <!-- category glyphs -->
+    <symbol id="i-app" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M9.5 6.5h.01"/>
+    </symbol>
+    <symbol id="i-dat" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="6" rx="7.5" ry="3"/>
+      <path d="M4.5 6v12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3V6M4.5 12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"/>
+    </symbol>
+    <symbol id="i-cod" viewBox="0 0 24 24">
+      <path d="m8.5 8-4.5 4 4.5 4M15.5 8l4.5 4-4.5 4M13.5 4.5l-3 15"/>
+    </symbol>
+    <symbol id="i-dok" viewBox="0 0 24 24">
+      <path d="M13.5 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5Z"/>
+      <path d="M13.5 3v5.5H19M8.5 13h7M8.5 16.5h4.5"/>
+    </symbol>
+    <symbol id="i-txt" viewBox="0 0 24 24">
+      <path d="M4 6h16M4 11h16M4 16h10"/><path d="M15.5 19.5 20 15"/>
+    </symbol>
+    <symbol id="i-lrn" viewBox="0 0 24 24">
+      <path d="M12 4 2.5 8.5 12 13l9.5-4.5Z"/>
+      <path d="M6.5 11v5.2c0 .9 2.5 2.3 5.5 2.3s5.5-1.4 5.5-2.3V11M21.5 8.5v5.5"/>
+    </symbol>
+    <symbol id="i-agt" viewBox="0 0 24 24">
+      <rect x="4.5" y="8" width="15" height="11" rx="3"/>
+      <path d="M12 8V4.5M9.5 13v1.5M14.5 13v1.5M2.5 12.5V15M21.5 12.5V15"/>
+      <circle cx="12" cy="3.5" r="1.3"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="shell">
+
+  <!-- ===================== REGISTER RAIL ===================== -->
+  <aside class="rail">
+    <div class="brand">
+      <span class="brand-mark"><svg class="icon"><use href="#i-register"/></svg>Fähigkeiten-Register</span>
+      <h2 class="brand-name">Was Claude für dich bauen kann</h2>
+      <p class="brand-sub">Jeder Eintrag bringt ein fertiges Kommando mit. Kopieren, abschicken, loslegen.</p>
+    </div>
+
+    <nav aria-label="Kategorien">
+      <p class="rail-label" id="reg-label">Kategorien</p>
+      <div class="reg-list" id="regList"></div>
+    </nav>
+
+    <div class="rail-foot">
+      <kbd>/</kbd> springt in die Suche, <kbd>Esc</kbd> leert sie.
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main">
+    <header class="masthead">
+      <p class="eyebrow">Werkzeugkatalog · <span id="mastCount">0</span> Fähigkeiten</p>
+      <h1>Sag mir, was entstehen soll — hier steht, wie du es beauftragst.</h1>
+      <p class="lede">
+        Dieses Register zeigt, was ich für dich bauen kann: von der kleinen Web-App über
+        Datenauswertungen und Office-Dokumente bis zu eigenen Skills und Agenten. Zu jedem
+        Eintrag gehört ein fertig formuliertes Kommando, das du unverändert abschicken kannst.
+      </p>
+      <div class="stats" id="stats"></div>
+    </header>
+
+    <div class="toolbar">
+      <div class="search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Suchen — z. B. Excel, Skill, Newsletter, Tests …"
+               aria-label="Fähigkeiten durchsuchen">
+        <button class="search-clear" id="qClear" type="button" aria-label="Suche leeren">✕</button>
+      </div>
+
+      <div class="efforts" id="efforts" role="group" aria-label="Nach Aufwand filtern"></div>
+
+      <button class="tool-btn" id="lucky" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-dice"/></svg>Überrasch mich
+      </button>
+
+      <button class="tool-btn" id="theme" type="button" aria-label="Farbschema umschalten">
+        <svg class="icon" aria-hidden="true"><use href="#i-sun" id="themeIcon"/></svg>
+        <span id="themeLabel">Hell</span>
+      </button>
+
+      <output class="count" id="count" aria-live="polite"></output>
+    </div>
+
+    <div class="sections" id="sections"></div>
+
+    <div class="empty" id="empty">
+      <svg class="icon" aria-hidden="true"><use href="#i-empty"/></svg>
+      <p>Dazu steht hier nichts im Register.</p>
+      <small>Frag mich trotzdem — die Liste ist ein Ausschnitt, keine Grenze.</small>
+    </div>
+
+    <p class="colophon">
+      Der Katalog ist bewusst nicht vollständig. Wenn dein Vorhaben hier nicht auftaucht,
+      beschreib es einfach in eigenen Worten — die Kommandos sind Startpunkte, keine Formulare.
+    </p>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============================================================
+     KATEGORIEN
+     ============================================================ */
+  const KATEGORIEN = [
+    { code: "APP", name: "App-Entwicklung & Prototypen", icon: "i-app", hue: "var(--cat-app)",
+      desc: "Lauffähige Oberflächen statt Konzeptpapier" },
+    { code: "DAT", name: "Daten & Automatisierung", icon: "i-dat", hue: "var(--cat-dat)",
+      desc: "Aus Rohdaten wird eine Antwort — und danach ein Ablauf" },
+    { code: "COD", name: "Code & Repositories", icon: "i-cod", hue: "var(--cat-cod)",
+      desc: "Arbeit direkt im Projekt: Features, Fixes, Tests" },
+    { code: "DOK", name: "Dokumente & Office", icon: "i-dok", hue: "var(--cat-dok)",
+      desc: "Word, PowerPoint, Excel und PDF als echte Dateien" },
+    { code: "TXT", name: "Texte & Content", icon: "i-txt", hue: "var(--cat-txt)",
+      desc: "Vom Redaktionsplan bis zum letzten Feinschliff" },
+    { code: "LRN", name: "Lern- & Business-Workflows", icon: "i-lrn", hue: "var(--cat-lrn)",
+      desc: "Verstehen, entscheiden, wiederholbar machen" },
+    { code: "AGT", name: "Agenten, Skills & Integrationen", icon: "i-agt", hue: "var(--cat-agt)",
+      desc: "Mich selbst erweitern und an deine Systeme anschließen" }
+  ];
+
+  const AUFWAND = {
+    schnell: { w: 1, label: "Schnell",  hint: "Ein Durchgang, wenige Minuten" },
+    mittel:  { w: 2, label: "Mittel",   hint: "Mehrere Schritte, etwas Abstimmung" },
+    projekt: { w: 3, label: "Projekt",  hint: "Größeres Vorhaben über mehrere Runden" }
+  };
+
+  /* ============================================================
+     FÄHIGKEITEN
+     ============================================================ */
+  const SKILLS = [
+
+    /* ---------------- APP ---------------- */
+    { cat: "APP", titel: "Interaktive Mini-App als Artifact", aufwand: "schnell",
+      tags: ["artifact", "single-page", "prototyp"],
+      kurz: "Eine einzelne, fertig laufende Web-Seite mit Bedienlogik — kein Setup, kein Build, direkt benutzbar und teilbar.",
+      beispiele: [
+        "Wochenplaner mit Klick-Eingabe und Fortschritt pro Tag",
+        "Trainingslog, der Sätze und Gewichte mitzählt",
+        "Rezept-Skalierer, der Mengen auf jede Portionszahl umrechnet"
+      ],
+      prompt: "Baue mir als Artifact einen interaktiven Wochenplaner: sieben Tagesspalten, Aufgaben per Klick hinzufügen und abhaken, Fortschrittsbalken pro Tag, alles im localStorage gespeichert. Aufgeräumtes Design, funktioniert auf dem Handy genauso wie am Desktop." },
+
+    { cat: "APP", titel: "Mehrseitige React-Web-App", aufwand: "projekt",
+      tags: ["react", "spa", "komponenten"],
+      kurz: "Eine richtige Anwendung mit mehreren Ansichten, gemeinsamem Zustand und wiederverwendbaren Komponenten.",
+      beispiele: [
+        "Kundenverwaltung mit Liste, Detailansicht und Suche",
+        "Buchungstool mit Kalender, Formular und Bestätigung",
+        "Wissensdatenbank mit Kategorien und Volltextsuche"
+      ],
+      prompt: "Entwickle eine React-App zur Kundenverwaltung: Übersichtsliste mit Suche und Sortierung, Detailansicht pro Kunde, Anlegen und Bearbeiten über ein Formular, Zustand über Context. Nutze Tailwind fürs Styling, leg die Komponenten feature-basiert ab und schreib zu jeder Komponente einen Test." },
+
+    { cat: "APP", titel: "Dashboard mit Kennzahlen", aufwand: "mittel",
+      tags: ["dashboard", "kpi", "charts"],
+      kurz: "Zahlen so aufbereitet, dass man auf einen Blick sieht, was gut läuft und was Aufmerksamkeit braucht.",
+      beispiele: [
+        "Vertriebs-Dashboard mit Monatsumsatz und Pipeline",
+        "Projektstatus mit Ampel pro Arbeitspaket",
+        "Website-Kennzahlen mit Trendverlauf"
+      ],
+      prompt: "Bau mir ein Dashboard für meine Monatszahlen: oben vier Kennzahlen-Kacheln mit Trendpfeil gegenüber dem Vormonat, darunter ein Verlaufsdiagramm über zwölf Monate und eine Tabelle mit den Top-10-Positionen. Auffälligkeiten farblich hervorheben, Zeitraum umschaltbar." },
+
+    { cat: "APP", titel: "Rechner & Konfigurator", aufwand: "schnell",
+      tags: ["rechner", "formular", "kalkulation"],
+      kurz: "Eingaben rein, Ergebnis raus — mit nachvollziehbarer Rechnung statt undurchsichtiger Zahl am Ende.",
+      beispiele: [
+        "Angebotsrechner mit Optionen und Rabattstufen",
+        "Kreditrechner samt Tilgungsplan",
+        "Kalorien- und Makro-Rechner"
+      ],
+      prompt: "Erstelle mir einen Angebotsrechner: Grundpaket auswählen, Zusatzoptionen ankreuzen, Stückzahl eingeben, Rabatt ab bestimmten Mengen automatisch. Zeig die Rechnung Schritt für Schritt aufgeschlüsselt und gib am Ende eine kopierbare Angebotszusammenfassung aus." },
+
+    { cat: "APP", titel: "Spiel oder Simulation", aufwand: "mittel",
+      tags: ["spiel", "canvas", "simulation"],
+      kurz: "Etwas Spielbares oder ein Modell zum Herumprobieren, bei dem man Regeln durch Ausprobieren begreift.",
+      beispiele: [
+        "Vokabeltrainer als Quizspiel mit Punktestand",
+        "Zinseszins-Simulation mit Schiebereglern",
+        "Klassisches Puzzle- oder Kartenspiel"
+      ],
+      prompt: "Programmier mir eine Zinseszins-Simulation zum Herumspielen: Schieberegler für Startkapital, monatliche Sparrate, Zinssatz und Laufzeit, dazu ein Diagramm, das eingezahltes Kapital und Zinsertrag getrennt zeigt. Bei jeder Reglerbewegung soll sich die Kurve sofort mitbewegen." },
+
+    { cat: "APP", titel: "Landing Page", aufwand: "schnell",
+      tags: ["landing", "marketing", "web"],
+      kurz: "Eine Seite, die eine Sache erklärt und zu einer Handlung führt — mit echtem Text statt Blindtext.",
+      beispiele: [
+        "Produktseite mit Nutzen, Preisen und FAQ",
+        "Event-Seite mit Programm und Anmeldung",
+        "Portfolio-Seite für eigene Arbeiten"
+      ],
+      prompt: "Schreib und gestalte eine Landing Page für mein Angebot: klarer Aufhänger oben, drei Nutzenargumente, eine Preistabelle mit drei Stufen, FAQ und ein Anmeldeformular. Formulier die Texte selbst konkret aus, kein Blindtext, und gestalte die Seite responsiv." },
+
+    { cat: "APP", titel: "Design-Mockup & UI-Konzept", aufwand: "schnell",
+      tags: ["design", "mockup", "ux"],
+      kurz: "Wie etwas aussehen und sich anfühlen soll — anschaubar, bevor auch nur eine Zeile Produktivcode entsteht.",
+      beispiele: [
+        "Drei Gestaltungsvarianten derselben Ansicht im Vergleich",
+        "Mobile-Ansicht einer bestehenden Desktop-Oberfläche",
+        "Design-System mit Farben, Schriftgrößen und Bausteinen"
+      ],
+      prompt: "Entwirf mir drei sichtbar unterschiedliche Design-Varianten für einen Checkout-Bildschirm und stell sie nebeneinander in einem Artifact dar. Zu jeder Variante ein bis zwei Sätze, wofür sie gut geeignet ist und wo ihre Schwäche liegt." },
+
+    /* ---------------- DAT ---------------- */
+    { cat: "DAT", titel: "Excel- und CSV-Auswertung", aufwand: "schnell",
+      tags: ["excel", "csv", "analyse"],
+      kurz: "Du gibst mir die Datei, ich sage dir, was drinsteht — inklusive der Stellen, die niemand erwartet hat.",
+      beispiele: [
+        "Umsatzdatei nach Region und Quartal auswerten",
+        "Auffällige Ausreißer und Dubletten finden",
+        "Zwei Exporte aus verschiedenen Monaten vergleichen"
+      ],
+      prompt: "Hier ist meine Umsatzdatei. Werte sie aus: Summen je Region und Quartal, die zehn stärksten und schwächsten Positionen, auffällige Ausreißer. Sag mir am Ende in drei Sätzen, was mir an den Zahlen auffallen sollte, und leg die Auswertung als neues Tabellenblatt in die Datei." },
+
+    { cat: "DAT", titel: "Daten bereinigen und zusammenführen", aufwand: "mittel",
+      tags: ["cleaning", "merge", "qualität"],
+      kurz: "Aus unordentlichen Exporten wird eine saubere Tabelle, mit der man tatsächlich weiterarbeiten kann.",
+      beispiele: [
+        "Uneinheitliche Datums- und Zahlenformate vereinheitlichen",
+        "Dubletten über unscharfe Namensschreibweisen erkennen",
+        "Mehrere Quelldateien zu einer Stammdatei verbinden"
+      ],
+      prompt: "Diese Exporte sind unordentlich: gemischte Datumsformate, Zahlen mal mit Punkt mal mit Komma, doppelte Einträge mit leicht abweichender Schreibweise. Bereinige und führ sie zu einer Datei zusammen. Dokumentier in einem eigenen Blatt, was du geändert hast und welche Fälle du mir zur Prüfung überlässt." },
+
+    { cat: "DAT", titel: "Diagramme & Visualisierung", aufwand: "schnell",
+      tags: ["charts", "visualisierung", "report"],
+      kurz: "Die passende Darstellungsform für deine Zahlen — so gebaut, dass die Aussage sofort ins Auge springt.",
+      beispiele: [
+        "Verlauf über zwölf Monate mit Vorjahresvergleich",
+        "Anteile nach Kategorie als sortiertes Balkendiagramm",
+        "Heatmap für Auslastung nach Wochentag und Uhrzeit"
+      ],
+      prompt: "Mach aus diesen Zahlen eine Visualisierung, die auch ohne Erklärung verständlich ist. Wähl selbst die passende Diagrammform und begründ die Wahl kurz. Achte auf lesbare Achsen, sinnvolle Farbwahl und eine Beschriftung, die die eigentliche Aussage benennt." },
+
+    { cat: "DAT", titel: "Recherche mit Quellenlage", aufwand: "mittel",
+      tags: ["recherche", "markt", "quellen"],
+      kurz: "Ich sammle, vergleiche und ordne ein — und mache transparent, worauf sich jede Aussage stützt.",
+      beispiele: [
+        "Marktüberblick zu einem Anbieterfeld",
+        "Vergleich mehrerer Werkzeuge nach deinen Kriterien",
+        "Zusammenfassung des Stands zu einer Fachfrage"
+      ],
+      prompt: "Recherchier mir einen Überblick über die aktuell relevanten Anbieter in meinem Bereich. Ich brauche pro Anbieter: Einordnung in einem Satz, Preismodell, Stärke, Schwäche und für wen er sich lohnt. Stell das als Vergleichstabelle dar und nenn zu jeder Aussage die Quelle." },
+
+    { cat: "DAT", titel: "Automatisierungs-Skript", aufwand: "mittel",
+      tags: ["skript", "python", "automatisierung"],
+      kurz: "Eine wiederkehrende Handarbeit wird zu einem Befehl, den du künftig einfach ausführst.",
+      beispiele: [
+        "Dateien nach Datum sortieren und umbenennen",
+        "Monatsreport automatisch aus Rohdaten erzeugen",
+        "Bilder stapelweise zuschneiden und komprimieren"
+      ],
+      prompt: "Schreib mir ein Python-Skript, das monatlich aus meinen Rohdateien einen fertigen Report erzeugt: Dateien einlesen, zusammenführen, Kennzahlen berechnen, als formatierte Excel-Datei mit Datum im Namen ablegen. Mit verständlichen Fehlermeldungen, wenn eine Datei fehlt, und einer kurzen Anleitung zum Ausführen." },
+
+    { cat: "DAT", titel: "Wiederkehrende Routine", aufwand: "mittel",
+      tags: ["routine", "zeitplan", "monitoring"],
+      kurz: "Eine Aufgabe, die von selbst zur festgelegten Zeit läuft und sich nur meldet, wenn es etwas zu melden gibt.",
+      beispiele: [
+        "Montagmorgens die Wochenzahlen zusammenstellen",
+        "Täglich prüfen, ob ein Wert aus dem Rahmen fällt",
+        "Monatlich einen Statusbericht erzeugen"
+      ],
+      prompt: "Richte mir eine Routine ein, die jeden Montag um 8 Uhr meine Wochenzahlen zusammenstellt und mir eine kurze Zusammenfassung schickt: die drei wichtigsten Kennzahlen, die Veränderung zur Vorwoche und alles, was ungewöhnlich aussieht. Wenn nichts auffällig ist, soll die Meldung entsprechend knapp bleiben." },
+
+    { cat: "DAT", titel: "API anbinden", aufwand: "mittel",
+      tags: ["api", "integration", "daten"],
+      kurz: "Daten aus einem fremden Dienst holen, verstehen und in eine Form bringen, die zu deinem Ablauf passt.",
+      beispiele: [
+        "Daten aus einer Schnittstelle regelmäßig abholen",
+        "Zwei Systeme miteinander abgleichen",
+        "Eine Testumgebung für fremde Schnittstellen bauen"
+      ],
+      prompt: "Bind mir diese API an: Daten abholen, sinnvoll zwischenspeichern, in mein Format überführen. Behandel Rate-Limits und Verbindungsfehler mit Wiederholversuchen und Backoff, protokollier fehlgeschlagene Abrufe nachvollziehbar und schreib mir dazu eine kurze Nutzungsanleitung." },
+
+    /* ---------------- COD ---------------- */
+    { cat: "COD", titel: "Feature implementieren", aufwand: "mittel",
+      tags: ["feature", "repo", "entwicklung"],
+      kurz: "Neue Funktion direkt im Projekt — im Stil des bestehenden Codes, mit Tests und sauberem Commit.",
+      beispiele: [
+        "Filter- und Sortierfunktion in einer Liste ergänzen",
+        "Export-Knopf für vorhandene Daten einbauen",
+        "Neue Ansicht mit vorhandenen Bausteinen aufsetzen"
+      ],
+      prompt: "Implementier in diesem Repo eine Filterfunktion für die Aufgabenliste: nach Status, Tag und Zeitraum, Filter kombinierbar, Auswahl bleibt beim Neuladen erhalten. Halt dich an die bestehenden Muster im Projekt, schreib Tests dazu und commit das Ganze mit einer aussagekräftigen Nachricht." },
+
+    { cat: "COD", titel: "Fehler finden und beheben", aufwand: "mittel",
+      tags: ["bug", "debugging", "fix"],
+      kurz: "Erst die Ursache belegen, dann reparieren — und einen Test hinterlassen, der den Fehler nicht zurückkommen lässt.",
+      beispiele: [
+        "Nur gelegentlich auftretender Fehler in einem Test",
+        "Falscher Wert, der erst weit hinten in der Kette auffällt",
+        "Ansicht, die auf dem Handy zerbricht"
+      ],
+      prompt: "In der App tritt ein Fehler auf, den ich dir gleich im Detail beschreibe. Reproduzier ihn zuerst, erklär mir die tatsächliche Ursache, bevor du etwas änderst, und behebe sie dann an der Wurzel statt am Symptom. Schreib zum Schluss einen Test, der ohne den Fix fehlschlägt." },
+
+    { cat: "COD", titel: "Code-Review", aufwand: "schnell",
+      tags: ["review", "qualität", "pr"],
+      kurz: "Ein zweiter, gründlicher Blick auf deine Änderungen: erst echte Fehler, danach Vereinfachungen.",
+      beispiele: [
+        "Änderungen im aktuellen Branch prüfen",
+        "Einen offenen Pull Request durchgehen",
+        "Kritischen Bereich vor dem Release absichern"
+      ],
+      prompt: "Review bitte die Änderungen in meinem aktuellen Branch. Priorität eins: echte Korrektheitsfehler, Grenzfälle und alles, was in Produktion Schaden anrichtet. Danach Vereinfachungen und Wiederverwendung. Zu jedem Fund ein konkretes Szenario, in dem es schiefgeht — keine Stilkommentare." },
+
+    { cat: "COD", titel: "Refactoring", aufwand: "mittel",
+      tags: ["refactoring", "aufräumen", "struktur"],
+      kurz: "Gleiches Verhalten, bessere Struktur — in nachvollziehbaren Schritten statt in einem großen Rundumschlag.",
+      beispiele: [
+        "Zu groß gewordene Komponente aufteilen",
+        "Dreimal kopierte Logik zusammenführen",
+        "Verschachtelte Bedingungen entwirren"
+      ],
+      prompt: "Diese Datei ist zu groß und zu verschachtelt geworden. Refactor sie in überschaubare Einheiten mit klarer Verantwortung, ohne das Verhalten zu ändern. Geh in einzelnen, nachvollziehbaren Commits vor und lass nach jedem Schritt die Tests laufen." },
+
+    { cat: "COD", titel: "Tests schreiben", aufwand: "mittel",
+      tags: ["tests", "abdeckung", "qualität"],
+      kurz: "Tests, die tatsächlich das Verhalten prüfen — und nicht bloß die Abdeckungsstatistik aufhübschen.",
+      beispiele: [
+        "Bestehende Komponente ohne Tests absichern",
+        "Grenzfälle einer Berechnung abdecken",
+        "Zusammenspiel mehrerer Teile testen"
+      ],
+      prompt: "Schreib Tests für diese Komponente: normaler Ablauf, Grenzfälle, Fehlerfälle und die Interaktion aus Nutzersicht. Mir sind wenige aussagekräftige Tests lieber als viele triviale — sag mir am Ende, welche Fälle du bewusst nicht getestet hast und warum." },
+
+    { cat: "COD", titel: "CI/CD-Pipeline", aufwand: "mittel",
+      tags: ["ci", "deployment", "actions"],
+      kurz: "Prüfen und Ausliefern passieren automatisch — und wenn etwas fehlschlägt, sieht man sofort woran.",
+      beispiele: [
+        "Tests und Linter bei jedem Pull Request",
+        "Automatischer Build und Deployment nach Merge",
+        "Vorschau-Umgebung pro Pull Request"
+      ],
+      prompt: "Richte eine GitHub-Actions-Pipeline ein: bei jedem Pull Request Tests und Linter, bei Merge auf main ein Produktions-Build mit anschließendem Deployment. Cache die Abhängigkeiten, damit es schnell bleibt, und sorg für Fehlermeldungen, aus denen sofort hervorgeht, welcher Schritt gescheitert ist." },
+
+    { cat: "COD", titel: "Projekt-Doku & README", aufwand: "schnell",
+      tags: ["doku", "readme", "onboarding"],
+      kurz: "Dokumentation, aus der jemand Neues das Projekt zum Laufen bekommt, ohne nachzufragen.",
+      beispiele: [
+        "README mit Einstieg, Architektur und Skripten",
+        "Einarbeitungsleitfaden für neue Mitwirkende",
+        "Architekturüberblick mit Diagramm"
+      ],
+      prompt: "Schreib das README für dieses Projekt neu. Zielgruppe: jemand, der es heute zum ersten Mal öffnet. Kurze Einordnung, Voraussetzungen, Installation, alle Skripte mit Zweck, Architekturüberblick und die zwei bis drei Stolperfallen, die man ohne Vorwissen garantiert trifft." },
+
+    { cat: "COD", titel: "Pull-Request-Betreuung", aufwand: "mittel",
+      tags: ["pr", "github", "review"],
+      kurz: "Ich begleite den offenen Pull Request: reagiere auf Kommentare, repariere rote Builds, halte ihn mergefähig.",
+      beispiele: [
+        "Anmerkungen aus dem Review umsetzen",
+        "Fehlgeschlagene Prüfungen reparieren",
+        "Merge-Konflikte mit dem Hauptzweig auflösen"
+      ],
+      prompt: "Übernimm die Betreuung meines offenen Pull Requests: beobachte die Prüfungen, repariere rote Builds selbstständig, arbeite Review-Anmerkungen ein und löse Konflikte mit dem Hauptzweig auf. Melde dich nur, wenn eine Entscheidung ansteht, die ich treffen muss." },
+
+    /* ---------------- DOK ---------------- */
+    { cat: "DOK", titel: "Word-Dokument", aufwand: "schnell",
+      tags: ["word", "docx", "dokument"],
+      kurz: "Eine echte .docx-Datei mit Gliederung, Formatvorlagen und Verzeichnis — nicht bloß Text in einem Fenster.",
+      beispiele: [
+        "Angebot oder Konzept mit Deckblatt",
+        "Handbuch mit Inhaltsverzeichnis und Kapiteln",
+        "Serienbrief-Vorlage mit Platzhaltern"
+      ],
+      prompt: "Erstell mir ein Word-Dokument für ein Projektangebot: Deckblatt, Inhaltsverzeichnis, Ausgangslage, Lösungsvorschlag, Leistungsumfang, Zeitplan als Tabelle, Preise und Konditionen. Durchgängige Formatvorlagen, Seitenzahlen in der Fußzeile, sauber druckbar." },
+
+    { cat: "DOK", titel: "PowerPoint-Präsentation", aufwand: "mittel",
+      tags: ["powerpoint", "pptx", "deck"],
+      kurz: "Folien mit rotem Faden, die eine Geschichte erzählen, statt Textwüsten auf Folienhintergrund zu legen.",
+      beispiele: [
+        "Pitch-Deck für Investoren oder Kunden",
+        "Quartalsrückblick mit Zahlen und Ausblick",
+        "Schulungsunterlage mit Übungsteil"
+      ],
+      prompt: "Bau mir ein Pitch-Deck über zwölf Folien: Problem, Lösung, Markt, Produkt, Geschäftsmodell, Wettbewerb, Team, Zahlen, Ausblick, Anfrage. Eine Kernaussage pro Folie als Überschrift, wenig Text, dafür klare Grafiken — und Sprechnotizen darunter für den Vortrag." },
+
+    { cat: "DOK", titel: "Excel-Arbeitsmappe", aufwand: "mittel",
+      tags: ["excel", "xlsx", "formeln"],
+      kurz: "Eine gebaute Arbeitsmappe mit Formeln, Formaten und Diagrammen, die auch nach dir noch jemand versteht.",
+      beispiele: [
+        "Budgetplaner mit Soll-Ist-Vergleich",
+        "Angebotskalkulation mit Deckungsbeitrag",
+        "Projektplan mit Terminübersicht"
+      ],
+      prompt: "Erstell mir eine Excel-Arbeitsmappe zur Budgetplanung: ein Eingabeblatt für Positionen, ein Auswertungsblatt mit Soll-Ist-Vergleich pro Monat und Kategorie, Abweichungen farblich markiert, dazu ein Diagramm. Mit echten Formeln statt fest eingetragener Werte, damit ich weiterrechnen kann." },
+
+    { cat: "DOK", titel: "PDF verarbeiten", aufwand: "schnell",
+      tags: ["pdf", "extraktion", "formular"],
+      kurz: "PDFs auslesen, zusammenfügen, aufteilen oder ausfüllen — auch wenn es eingescannte Seiten sind.",
+      beispiele: [
+        "Tabellen aus einem Bericht in Excel überführen",
+        "Mehrere Dokumente zu einer Datei zusammenfassen",
+        "Formular mit vorhandenen Daten befüllen"
+      ],
+      prompt: "Zieh aus diesem PDF alle Tabellen heraus und überführ sie in eine Excel-Datei, ein Blatt pro Tabelle mit Seitenangabe als Blattname. Wo die Erkennung unsicher ist, markier die betroffenen Zellen, statt still etwas zu raten." },
+
+    { cat: "DOK", titel: "Report aus Rohdaten", aufwand: "mittel",
+      tags: ["report", "auswertung", "management"],
+      kurz: "Von der Rohdatei bis zum fertigen Bericht in einem Rutsch: rechnen, einordnen, formulieren, formatieren.",
+      beispiele: [
+        "Monatsbericht für die Geschäftsführung",
+        "Auswertung einer Umfrage mit Interpretation",
+        "Jahresrückblick mit Vergleichszahlen"
+      ],
+      prompt: "Mach aus dieser Rohdatei einen fertigen Monatsbericht: Kurzfassung auf einer Seite ganz vorn, danach die Auswertung nach Bereichen mit Diagrammen, am Ende Auffälligkeiten und Empfehlungen. Schreib für Leser, die die Zahlen nicht täglich sehen." },
+
+    { cat: "DOK", titel: "Wiederverwendbare Vorlage", aufwand: "schnell",
+      tags: ["vorlage", "template", "standard"],
+      kurz: "Einmal gut gebaut, danach jedes Mal nur noch ausfüllen — inklusive Anleitung, was wohin gehört.",
+      beispiele: [
+        "Angebotsvorlage mit Platzhaltern",
+        "Protokollvorlage für wiederkehrende Termine",
+        "Foliensatz im eigenen Erscheinungsbild"
+      ],
+      prompt: "Bau mir eine wiederverwendbare Angebotsvorlage als Word-Datei: alle wiederkehrenden Teile fertig formuliert, alle variablen Stellen als deutlich erkennbare Platzhalter. Leg eine kurze Ausfüllanleitung dazu und ein ausgefülltes Beispiel, an dem ich mich orientieren kann." },
+
+    /* ---------------- TXT ---------------- */
+    { cat: "TXT", titel: "Redaktionsplan", aufwand: "schnell",
+      tags: ["redaktion", "planung", "content"],
+      kurz: "Ein Plan, der sagt, was wann wo erscheint — mit Themen, die zusammen eine Linie ergeben.",
+      beispiele: [
+        "Quartalsplan über mehrere Kanäle",
+        "Themencluster rund um ein Schwerpunktthema",
+        "Wiederkehrende Formate mit festem Rhythmus"
+      ],
+      prompt: "Entwirf mir einen Redaktionsplan für das nächste Quartal: pro Woche ein Kernthema, dazu passende Formate je Kanal, jeweils mit Arbeitstitel, Kernaussage und Zielgruppe. Stell das als Tabelle dar und erklär vorab in ein paar Sätzen die rote Linie dahinter." },
+
+    { cat: "TXT", titel: "Blogartikel & SEO", aufwand: "mittel",
+      tags: ["blog", "seo", "text"],
+      kurz: "Ein Artikel, der Menschen etwas gibt und trotzdem gefunden wird — in dieser Reihenfolge.",
+      beispiele: [
+        "Grundlagenartikel zu einem Fachthema",
+        "Praxisbericht mit konkreten Zahlen",
+        "Vergleichsartikel zu mehreren Lösungen"
+      ],
+      prompt: "Schreib mir einen Blogartikel von etwa 1.200 Wörtern zu meinem Thema. Aufhänger, der ein echtes Problem benennt, sinnvolle Zwischenüberschriften, konkrete Beispiele statt Allgemeinplätzen, am Ende eine praktische Handlungsempfehlung. Suchbegriffe natürlich einbauen, dazu Meta-Titel und Beschreibung." },
+
+    { cat: "TXT", titel: "Social-Media-Posts", aufwand: "schnell",
+      tags: ["social", "posts", "kanäle"],
+      kurz: "Ein Gedanke, mehrfach zugeschnitten — jeder Kanal in seiner eigenen Tonlage statt überall derselbe Text.",
+      beispiele: [
+        "Aus einem Artikel eine Post-Serie machen",
+        "Ankündigung für mehrere Plattformen",
+        "Wiederkehrendes Format mit festem Aufbau"
+      ],
+      prompt: "Mach aus diesem Artikel eine Post-Serie: fünf Beiträge, jeder mit eigenem Aufhänger und eigener Kernaussage, aufeinander aufbauend. Pro Beitrag eine Variante für ein berufliches und eine für ein lockeres Netzwerk, jeweils mit passender Länge und Tonlage." },
+
+    { cat: "TXT", titel: "Newsletter", aufwand: "schnell",
+      tags: ["newsletter", "email", "abo"],
+      kurz: "Eine Ausgabe, die geöffnet und auch gelesen wird — mit Betreffzeilen, die nichts versprechen, was drinnen fehlt.",
+      beispiele: [
+        "Monatsausgabe mit Neuigkeiten und Tipp",
+        "Willkommensstrecke für neue Abonnenten",
+        "Produktankündigung an den Bestand"
+      ],
+      prompt: "Schreib die nächste Newsletter-Ausgabe: persönlicher Einstieg, ein Hauptthema mit echtem Nutzwert, zwei kurze Meldungen, ein praktischer Tipp zum Schluss. Dazu drei Betreffzeilen-Varianten mit unterschiedlichem Ansatz und eine Einschätzung, welche ich nehmen sollte." },
+
+    { cat: "TXT", titel: "Übersetzung & Lokalisierung", aufwand: "schnell",
+      tags: ["übersetzung", "lokalisierung", "sprache"],
+      kurz: "Nicht Wort für Wort, sondern so, wie es jemand am Zielort selbst geschrieben hätte.",
+      beispiele: [
+        "Website-Texte für einen weiteren Markt",
+        "Produkttexte inklusive Maßeinheiten und Formaten",
+        "Fachtext mit einheitlicher Terminologie"
+      ],
+      prompt: "Übersetz diese Texte ins Englische — nicht wörtlich, sondern so, wie ein Muttersprachler sie schreiben würde. Passe Beispiele, Datums- und Zahlenformate an. Führ eine Begriffsliste mit, damit Fachbegriffe überall gleich übersetzt sind, und markier Stellen, an denen der Ausgangstext mehrdeutig ist." },
+
+    { cat: "TXT", titel: "Lektorat & Tonalität", aufwand: "schnell",
+      tags: ["lektorat", "stil", "überarbeitung"],
+      kurz: "Bestehender Text wird schärfer, klarer und konsistenter — ohne dass er nach jemand anderem klingt.",
+      beispiele: [
+        "Text auf die Hälfte kürzen ohne Substanzverlust",
+        "Behördendeutsch in verständliche Sprache übertragen",
+        "Mehrere Autoren auf eine gemeinsame Tonlage bringen"
+      ],
+      prompt: "Überarbeite diesen Text: kürzer, klarer, aktiver, ohne dass Inhalt verlorengeht. Behalte meine Stimme bei, streich Füllwörter und Worthülsen. Zeig mir die überarbeitete Fassung und darunter die fünf wichtigsten Änderungen mit kurzer Begründung." },
+
+    { cat: "TXT", titel: "Pitch & Storytelling", aufwand: "mittel",
+      tags: ["pitch", "story", "überzeugen"],
+      kurz: "Aus Fakten wird ein Argument mit Spannungsbogen, das im Kopf des Gegenübers hängen bleibt.",
+      beispiele: [
+        "Kurzvorstellung in dreißig Sekunden",
+        "Begründung für ein internes Budget",
+        "Bewerbungsanschreiben mit klarem Profil"
+      ],
+      prompt: "Hilf mir, mein Vorhaben überzeugend zu erzählen. Ich brauche drei Fassungen: dreißig Sekunden, zwei Minuten und eine Seite schriftlich. Alle mit demselben roten Faden. Sag mir zusätzlich, welche Rückfragen am wahrscheinlichsten kommen und wie ich sie beantworte." },
+
+    /* ---------------- LRN ---------------- */
+    { cat: "LRN", titel: "Lernpfad", aufwand: "mittel",
+      tags: ["lernen", "plan", "weiterbildung"],
+      kurz: "Ein Weg vom heutigen Stand zum Ziel, in der richtigen Reihenfolge und mit realistischem Zeitbudget.",
+      beispiele: [
+        "In zwölf Wochen eine Programmiersprache lernen",
+        "Sich in ein Fachgebiet einarbeiten",
+        "Auf eine Prüfung hinarbeiten"
+      ],
+      prompt: "Bau mir einen Lernpfad für mein Ziel. Ich habe etwa fünf Stunden pro Woche. Gliedere in Wochen mit jeweils einem Schwerpunkt, einer kleinen praktischen Übung und einem Kriterium, an dem ich merke, dass ich es verstanden habe. Nenn mir vorab die Voraussetzungen, die ich brauche." },
+
+    { cat: "LRN", titel: "Flashcards & Quiz", aufwand: "schnell",
+      tags: ["flashcards", "quiz", "wiederholung"],
+      kurz: "Abfragen statt nochmal lesen — Karten und Fragen, die genau auf die wackeligen Stellen zielen.",
+      beispiele: [
+        "Kartensatz aus einem Skript erzeugen",
+        "Quiz mit steigendem Schwierigkeitsgrad",
+        "Vokabeltrainer mit Wiederholungslogik"
+      ],
+      prompt: "Mach aus diesem Material einen Kartensatz zum Abfragen: Vorderseite eine präzise Frage, Rückseite eine knappe Antwort mit dem entscheidenden Detail. Bau daraus ein Artifact, das mich abfragt, falsch beantwortete Karten häufiger wiederbringt und meinen Fortschritt festhält." },
+
+    { cat: "LRN", titel: "Konzept erklären", aufwand: "schnell",
+      tags: ["erklärung", "verstehen", "grundlagen"],
+      kurz: "Vom Alltagsbild zur präzisen Erklärung — inklusive der Stelle, an der die Analogie kippt.",
+      beispiele: [
+        "Fachbegriff verständlich herleiten",
+        "Zwei ähnliche Konzepte sauber abgrenzen",
+        "Verstehen, warum etwas so gebaut ist"
+      ],
+      prompt: "Erklär mir dieses Konzept in drei Stufen: erst mit einem Alltagsbild, dann die eigentliche Funktionsweise, dann die Details, auf die es wirklich ankommt. Sag mir dabei ausdrücklich, wo die Analogie in die Irre führt, und stell mir zum Schluss zwei Fragen, an denen ich merke, ob ich es verstanden habe." },
+
+    { cat: "LRN", titel: "Entscheidungsmatrix", aufwand: "schnell",
+      tags: ["entscheidung", "vergleich", "kriterien"],
+      kurz: "Optionen nach deinen Kriterien gegenübergestellt — mit klarer Empfehlung statt diplomatischem Unentschieden.",
+      beispiele: [
+        "Werkzeug oder Anbieter auswählen",
+        "Selbst bauen oder einkaufen",
+        "Mehrere Angebote strukturiert vergleichen"
+      ],
+      prompt: "Hilf mir bei dieser Entscheidung. Erarbeite zuerst mit mir die Kriterien und ihre Gewichtung, stell dann die Optionen in einer Matrix gegenüber. Gib am Ende eine klare Empfehlung ab und benenne, unter welcher Annahme sie kippen würde." },
+
+    { cat: "LRN", titel: "Business-Case & Finanzmodell", aufwand: "projekt",
+      tags: ["business", "kalkulation", "planung"],
+      kurz: "Die Zahlen hinter dem Vorhaben: Annahmen offengelegt, durchgerechnet und in Szenarien durchgespielt.",
+      beispiele: [
+        "Rentabilität einer Investition prüfen",
+        "Preismodell mit Deckungsbeitrag durchrechnen",
+        "Liquiditätsplanung über zwölf Monate"
+      ],
+      prompt: "Rechne mir einen Business Case für mein Vorhaben durch: alle Annahmen zuerst offen aufgelistet, dann Kosten, Erlöse und Ergebnis über drei Jahre. Dazu drei Szenarien — vorsichtig, erwartet, optimistisch — und die Angabe, welche Annahme das Ergebnis am stärksten bewegt." },
+
+    { cat: "LRN", titel: "SOP & Prozessdokumentation", aufwand: "mittel",
+      tags: ["sop", "prozess", "anleitung"],
+      kurz: "Ein Ablauf so beschrieben, dass ihn jemand anderes fehlerfrei ausführt, ohne dich zu fragen.",
+      beispiele: [
+        "Einarbeitung neuer Mitarbeitender",
+        "Wiederkehrender Monatsabschluss",
+        "Checkliste vor einem Release"
+      ],
+      prompt: "Schreib eine Arbeitsanweisung für diesen Ablauf: Zweck, Voraussetzungen, Schritte in der richtigen Reihenfolge, Zuständigkeiten, typische Fehler mit Gegenmaßnahme und eine Checkliste zum Abhaken. Formulier so, dass jemand ohne Vorwissen sie am ersten Tag ausführen kann." },
+
+    { cat: "LRN", titel: "Wettbewerbsanalyse", aufwand: "mittel",
+      tags: ["wettbewerb", "markt", "positionierung"],
+      kurz: "Wer sonst noch da ist, was die anders machen — und wo daraus deine Position entsteht.",
+      beispiele: [
+        "Positionierung mehrerer Anbieter vergleichen",
+        "Funktionsumfang gegenüberstellen",
+        "Preisgefüge eines Markts durchleuchten"
+      ],
+      prompt: "Analysier mir den Wettbewerb in meinem Bereich: Positionierung, Zielgruppe, Preismodell und Kommunikation je Anbieter. Zeig die Muster, die alle teilen, und die Lücke, die noch offen ist. Schließ mit einer Empfehlung, wie ich mich davon abgrenze." },
+
+    /* ---------------- AGT ---------------- */
+    { cat: "AGT", titel: "Eigenen Skill bauen", aufwand: "mittel",
+      tags: ["skill", "wiederholbar", "erweiterung"],
+      kurz: "Deine Arbeitsweise als dauerhafte Fähigkeit hinterlegt — damit ich sie ab dann von selbst richtig anwende.",
+      beispiele: [
+        "Hausstil für alle künftigen Texte festhalten",
+        "Review-Leitfaden als feste Prüfroutine",
+        "Wiederkehrenden Ablauf als Kommando hinterlegen"
+      ],
+      prompt: "Bau mir einen eigenen Skill für meinen Textstil: hinterleg meine Tonalität, meine Formulierungsregeln und meine Tabus so, dass du sie ab sofort automatisch anwendest, wenn ich etwas schreiben lasse. Formulier die Beschreibung so, dass der Skill zuverlässig anspringt, aber nicht bei jedem Thema." },
+
+    { cat: "AGT", titel: "MCP-Server bauen", aufwand: "projekt",
+      tags: ["mcp", "server", "tools"],
+      kurz: "Ein Dienst, über den ich dauerhaft mit deinem System sprechen kann — mit sauber geschnittenen Werkzeugen.",
+      beispiele: [
+        "Interne API als Werkzeuge bereitstellen",
+        "Datenbank kontrolliert zugänglich machen",
+        "Firmeneigenes Werkzeug anschließen"
+      ],
+      prompt: "Bau mir einen MCP-Server für meine interne API: Werkzeuge nach Aufgaben geschnitten statt eins zu eins nach Endpunkten, klare Beschreibungen, saubere Fehlermeldungen, Authentifizierung über Umgebungsvariablen. Dazu eine Anleitung zum Einbinden und ein paar Beispielaufrufe." },
+
+    { cat: "AGT", titel: "Subagenten-Team", aufwand: "mittel",
+      tags: ["agenten", "parallel", "orchestrierung"],
+      kurz: "Mehrere spezialisierte Helfer arbeiten parallel an Teilaufgaben und liefern ihre Ergebnisse zusammen ab.",
+      beispiele: [
+        "Recherche auf mehrere Themen aufteilen",
+        "Prüfer und Umsetzer getrennt arbeiten lassen",
+        "Große Codebasis parallel durchsuchen"
+      ],
+      prompt: "Richte mir ein kleines Agenten-Team für meine Recherchen ein: einer sammelt Quellen, einer prüft sie kritisch gegen, einer schreibt die Zusammenfassung. Definier die Rollen mit klaren Zuständigkeiten und leg fest, wie die Ergebnisse zusammengeführt werden." },
+
+    { cat: "AGT", titel: "Hooks & eigene Kommandos", aufwand: "mittel",
+      tags: ["hooks", "automatik", "cli"],
+      kurz: "Feste Regeln, die von selbst greifen — etwa Formatieren nach jeder Änderung oder ein eigener Kurzbefehl.",
+      beispiele: [
+        "Nach jeder Dateiänderung automatisch formatieren",
+        "Vor jedem Commit die Tests laufen lassen",
+        "Eigenen Kurzbefehl für einen Standardablauf"
+      ],
+      prompt: "Richte mir einen Hook ein, der nach jeder Dateiänderung im Projekt automatisch den Formatierer laufen lässt, und einen weiteren, der vor jedem Commit die Tests ausführt und den Commit abbricht, wenn etwas fehlschlägt. Erklär mir kurz, wo das konfiguriert ist und wie ich es wieder abschalte." },
+
+    { cat: "AGT", titel: "Postfach & Kalender", aufwand: "mittel",
+      tags: ["gmail", "kalender", "connectors"],
+      kurz: "Ich arbeite direkt in deinem Postfach und Kalender: sichten, sortieren, vorbereiten, Termine finden.",
+      beispiele: [
+        "Wochenüberblick aus Postfach und Kalender",
+        "Antwortentwürfe für wiederkehrende Anfragen",
+        "Passenden Termin für mehrere Beteiligte finden"
+      ],
+      prompt: "Geh jeden Freitagnachmittag mein Postfach und meinen Kalender durch und bereite mir einen Wochenabschluss vor: was diese Woche unbeantwortet geblieben ist, welche Termine nächste Woche anstehen und worauf ich mich davon vorbereiten muss. Entwürfe für offene Antworten anlegen, aber nichts ohne meine Freigabe verschicken." },
+
+    { cat: "AGT", titel: "GitHub-Workflow", aufwand: "mittel",
+      tags: ["github", "issues", "automatisierung"],
+      kurz: "Issues, Pull Requests und Releases werden zu einem Ablauf, statt zu einer Sammlung von Handgriffen.",
+      beispiele: [
+        "Aus einem Issue direkt einen Fix-Branch bauen",
+        "Release-Notes aus den Commits erzeugen",
+        "Offene Issues sortieren und einordnen"
+      ],
+      prompt: "Nimm dir dieses Issue vor: analysier die Ursache, implementier den Fix in einem eigenen Branch, schreib einen Test dazu und öffne einen Pull Request, der auf das Issue verweist und die Änderung nachvollziehbar erklärt." },
+
+    { cat: "AGT", titel: "Smart Home steuern", aufwand: "mittel",
+      tags: ["home assistant", "automation", "smart home"],
+      kurz: "Automationen, Szenen und Dashboards für dein Zuhause — nach den Konventionen deines Systems gebaut.",
+      beispiele: [
+        "Anwesenheitsabhängige Beleuchtung",
+        "Übersichtliches Dashboard pro Raum",
+        "Benachrichtigung, wenn etwas ungewöhnlich ist"
+      ],
+      prompt: "Bau mir in Home Assistant eine Automation für die Abendbeleuchtung: abhängig von Sonnenuntergang und Anwesenheit, mit unterschiedlichen Helligkeiten für Wochentag und Wochenende und einer manuellen Übersteuerung, die bis zum nächsten Morgen hält. Nutze Entity-IDs und Helfer statt fest eingetragener Werte." },
+
+    { cat: "AGT", titel: "Artifact mit Live-Daten", aufwand: "projekt",
+      tags: ["artifact", "live", "runtime"],
+      kurz: "Eine veröffentlichte Seite, die nicht eingefroren ist: sie holt sich frische Daten oder teilt Zustand zwischen Betrachtern.",
+      beispiele: [
+        "Statusseite, die sich selbst aktualisiert",
+        "Gemeinsame Abstimmung mit geteiltem Zwischenstand",
+        "Dashboard, das seine Daten selbst nachlädt"
+      ],
+      prompt: "Bau mir ein Artifact, das nicht eingefroren ist: eine Statusseite, die ihre Daten beim Öffnen frisch lädt und den Stand zwischen allen Betrachtern teilt. Sag mir vorher, was davon in meinem Zugang möglich ist und wo die Grenzen liegen." }
+  ];
+
+  /* ============================================================
+     STATE
+     ============================================================ */
+  const state = {
+    q: "",
+    cats: new Set(),
+    effs: new Set(),
+    open: null
+  };
+
+  const byCode = Object.fromEntries(KATEGORIEN.map(k => [k.code, k]));
+  const catIcon = { APP: "i-app", DAT: "i-dat", COD: "i-cod", DOK: "i-dok",
+                    TXT: "i-txt", LRN: "i-lrn", AGT: "i-agt" };
+
+  // Stable per-category IDs: APP-01, APP-02 … used for deep links.
+  const counters = {};
+  SKILLS.forEach(s => {
+    counters[s.cat] = (counters[s.cat] || 0) + 1;
+    s.id = s.cat + "-" + String(counters[s.cat]).padStart(2, "0");
+    s.haystack = [
+      s.titel, s.kurz, s.prompt, s.beispiele.join(" "), s.tags.join(" "),
+      byCode[s.cat].name, s.id, AUFWAND[s.aufwand].label
+    ].join(" ").toLowerCase();
+  });
+
+  /* ============================================================
+     HELPERS
+     ============================================================ */
+  const $  = sel => document.querySelector(sel);
+  const esc = str => String(str).replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const escRe = str => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  function mark(text) {
+    const safe = esc(text);
+    const needle = state.q.trim();
+    if (needle.length < 2) return safe;
+    try {
+      return safe.replace(new RegExp("(" + escRe(esc(needle)) + ")", "gi"), "<mark>$1</mark>");
+    } catch (_) {
+      return safe;
+    }
+  }
+
+  function bars(w) {
+    return '<span class="bars" data-w="' + w + '" aria-hidden="true"><i></i><i></i><i></i></span>';
+  }
+
+  function matches(s) {
+    if (state.cats.size && !state.cats.has(s.cat)) return false;
+    if (state.effs.size && !state.effs.has(s.aufwand)) return false;
+    const needle = state.q.trim().toLowerCase();
+    if (!needle) return true;
+    return needle.split(/\s+/).every(term => s.haystack.includes(term));
+  }
+
+  /* ============================================================
+     RENDER — static chrome
+     ============================================================ */
+  function renderStats() {
+    const tiles = [
+      { n: KATEGORIEN.length, l: "Kategorien" },
+      { n: SKILLS.length,     l: "Fähigkeiten" },
+      { n: SKILLS.filter(s => s.aufwand === "schnell").length, l: "davon schnell" }
+    ];
+    $("#stats").innerHTML = tiles.map(t =>
+      '<div class="stat"><div class="stat-num">' + t.n + '</div>' +
+      '<div class="stat-lab">' + t.l + '</div></div>').join("");
+    $("#mastCount").textContent = SKILLS.length;
+  }
+
+  function renderRail() {
+    $("#regList").innerHTML = KATEGORIEN.map(k =>
+      '<button class="reg" type="button" role="switch" aria-pressed="false" ' +
+      'data-cat="' + k.code + '" style="--hue:' + k.hue + '">' +
+        '<span class="reg-code">' + k.code + '</span>' +
+        '<span class="reg-name">' + esc(k.name) + '</span>' +
+        '<span class="reg-count" data-count="' + k.code + '">0</span>' +
+      '</button>').join("");
+  }
+
+  function renderEfforts() {
+    $("#efforts").innerHTML = Object.entries(AUFWAND).map(([key, a]) =>
+      '<button class="eff" type="button" role="switch" aria-pressed="false" ' +
+      'data-eff="' + key + '" title="' + esc(a.hint) + '">' +
+        bars(a.w) + a.label +
+      '</button>').join("");
+  }
+
+  function renderSections() {
+    $("#sections").innerHTML = KATEGORIEN.map(k => {
+      const items = SKILLS.filter(s => s.cat === k.code);
+      return '<section class="sec" id="sec-' + k.code + '" style="--hue:' + k.hue + '">' +
+        '<div class="sec-head">' +
+          '<span class="sec-tab">' + k.code + '</span>' +
+          '<h2>' + esc(k.name) + '</h2>' +
+          '<p class="sec-desc">' + esc(k.desc) + '</p>' +
+          '<span class="sec-count" data-seccount="' + k.code + '"></span>' +
+        '</div>' +
+        '<div class="grid">' + items.map(cardHTML).join("") + '</div>' +
+      '</section>';
+    }).join("");
+  }
+
+  function cardHTML(s) {
+    const a = AUFWAND[s.aufwand];
+    return '<article class="card" id="' + s.id + '" data-id="' + s.id + '">' +
+      '<button class="card-top" type="button" aria-expanded="false" aria-controls="body-' + s.id + '">' +
+        '<span class="card-meta">' +
+          '<svg class="icon card-ico" aria-hidden="true"><use href="#' + catIcon[s.cat] + '"/></svg>' +
+          '<span class="card-id">' + s.id + '</span>' +
+          '<span class="card-eff">' + bars(a.w) + a.label + '</span>' +
+        '</span>' +
+        '<h3 class="card-title" data-f="titel">' + esc(s.titel) + '</h3>' +
+        '<p class="card-kurz" data-f="kurz">' + esc(s.kurz) + '</p>' +
+        '<span class="card-more">Beispiele &amp; Prompt' +
+          '<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></span>' +
+      '</button>' +
+      '<div class="card-body" id="body-' + s.id + '">' +
+        '<div>' +
+          '<p class="body-label">Zum Beispiel</p>' +
+          '<ul class="examples">' + s.beispiele.map((b, i) =>
+            '<li data-f="bsp" data-i="' + i + '">' + esc(b) + '</li>').join("") + '</ul>' +
+        '</div>' +
+        '<div class="prompt-wrap">' +
+          '<div class="prompt-bar">' +
+            '<span>Kommando</span>' +
+            '<button class="copy" type="button" data-copy="' + s.id + '">' +
+              '<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Kopieren</button>' +
+          '</div>' +
+          '<p class="prompt" data-f="prompt">' + esc(s.prompt) + '</p>' +
+        '</div>' +
+        '<div class="tags">' + s.tags.map(t =>
+          '<span class="tag">' + esc(t) + '</span>').join("") + '</div>' +
+      '</div>' +
+    '</article>';
+  }
+
+  /* ============================================================
+     RENDER — filtered view
+     ============================================================ */
+  function apply() {
+    let visible = 0;
+    const perCat = {};
+
+    SKILLS.forEach(s => {
+      const on = matches(s);
+      if (on) { visible++; perCat[s.cat] = (perCat[s.cat] || 0) + 1; }
+
+      const card = document.getElementById(s.id);
+      if (!card) return;
+      card.hidden = !on;
+      if (!on && state.open === s.id) closeCard(card);
+      if (on) highlight(card, s);
+    });
+
+    KATEGORIEN.forEach(k => {
+      const n = perCat[k.code] || 0;
+      document.querySelector('[data-count="' + k.code + '"]').textContent = n;
+      document.querySelector('[data-seccount="' + k.code + '"]').textContent =
+        n + (n === 1 ? " Eintrag" : " Einträge");
+      document.getElementById("sec-" + k.code).hidden = n === 0;
+      document.querySelector('[data-cat="' + k.code + '"]').classList.toggle("is-empty", n === 0);
+    });
+
+    const filtering = state.q.trim() || state.cats.size || state.effs.size;
+    $("#count").textContent = filtering
+      ? visible + " von " + SKILLS.length + " Einträgen"
+      : SKILLS.length + " Einträge";
+    $("#empty").classList.toggle("on", visible === 0);
+    $("#qClear").classList.toggle("on", state.q.length > 0);
+  }
+
+  // Re-apply search highlighting to the searchable fields of one card.
+  function highlight(card, s) {
+    card.querySelector('[data-f="titel"]').innerHTML = mark(s.titel);
+    card.querySelector('[data-f="kurz"]').innerHTML  = mark(s.kurz);
+    card.querySelector('[data-f="prompt"]').innerHTML = mark(s.prompt);
+    card.querySelectorAll('[data-f="bsp"]').forEach(li => {
+      li.innerHTML = mark(s.beispiele[Number(li.dataset.i)]);
+    });
+  }
+
+  /* ============================================================
+     CARD OPEN / CLOSE
+     ============================================================ */
+  function openCard(card) {
+    if (state.open && state.open !== card.dataset.id) {
+      const prev = document.getElementById(state.open);
+      if (prev) closeCard(prev);
+    }
+    card.classList.add("open");
+    card.querySelector(".card-top").setAttribute("aria-expanded", "true");
+    state.open = card.dataset.id;
+    history.replaceState(null, "", "#" + card.dataset.id);
+  }
+
+  function closeCard(card) {
+    card.classList.remove("open");
+    card.querySelector(".card-top").setAttribute("aria-expanded", "false");
+    if (state.open === card.dataset.id) {
+      state.open = null;
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  }
+
+  function toggleCard(card) {
+    card.classList.contains("open") ? closeCard(card) : openCard(card);
+  }
+
+  function reveal(id, flash) {
+    const card = document.getElementById(id);
+    if (!card || card.hidden) return false;
+    openCard(card);
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (flash) {
+      card.classList.remove("flash");
+      void card.offsetWidth;
+      card.classList.add("flash");
+    }
+    return true;
+  }
+
+  /* ============================================================
+     COPY
+     ============================================================ */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:-1000px;opacity:0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+      document.body.removeChild(ta);
+      ok ? resolve() : reject(new Error("copy failed"));
+    });
+  }
+
+  function flashCopied(btn, label) {
+    btn.classList.add("done");
+    btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>' + label;
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => {
+      btn.classList.remove("done");
+      btn.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Kopieren';
+    }, 1900);
+  }
+
+  /* ============================================================
+     THEME
+     ============================================================ */
+  function currentTheme() {
+    const stamped = document.documentElement.getAttribute("data-theme");
+    if (stamped) return stamped;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  function paintThemeButton() {
+    const dark = currentTheme() === "dark";
+    $("#themeIcon").setAttribute("href", dark ? "#i-moon" : "#i-sun");
+    $("#themeLabel").textContent = dark ? "Dunkel" : "Hell";
+  }
+
+  /* ============================================================
+     EVENTS
+     ============================================================ */
+  function wire() {
+    $("#q").addEventListener("input", e => {
+      state.q = e.target.value;
+      apply();
+    });
+
+    $("#qClear").addEventListener("click", () => {
+      state.q = "";
+      $("#q").value = "";
+      $("#q").focus();
+      apply();
+    });
+
+    $("#regList").addEventListener("click", e => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      const code = btn.dataset.cat;
+      state.cats.has(code) ? state.cats.delete(code) : state.cats.add(code);
+      btn.setAttribute("aria-pressed", String(state.cats.has(code)));
+      apply();
+    });
+
+    $("#efforts").addEventListener("click", e => {
+      const btn = e.target.closest("[data-eff]");
+      if (!btn) return;
+      const key = btn.dataset.eff;
+      state.effs.has(key) ? state.effs.delete(key) : state.effs.add(key);
+      btn.setAttribute("aria-pressed", String(state.effs.has(key)));
+      apply();
+    });
+
+    $("#sections").addEventListener("click", e => {
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        const skill = SKILLS.find(s => s.id === copyBtn.dataset.copy);
+        copyText(skill.prompt)
+          .then(() => flashCopied(copyBtn, "Kopiert"))
+          .catch(() => flashCopied(copyBtn, "Fehlgeschlagen"));
+        return;
+      }
+      const top = e.target.closest(".card-top");
+      if (top) toggleCard(top.closest(".card"));
+    });
+
+    $("#lucky").addEventListener("click", () => {
+      const pool = SKILLS.filter(s => matches(s));
+      if (!pool.length) return;
+      reveal(pool[Math.floor(Math.random() * pool.length)].id, true);
+    });
+
+    $("#theme").addEventListener("click", () => {
+      const next = currentTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      paintThemeButton();
+    });
+
+    window.matchMedia("(prefers-color-scheme: dark)")
+      .addEventListener("change", paintThemeButton);
+
+    document.addEventListener("keydown", e => {
+      const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+      if (e.key === "/" && !typing) {
+        e.preventDefault();
+        $("#q").focus();
+        $("#q").select();
+      } else if (e.key === "Escape") {
+        if (typing) {
+          state.q = "";
+          $("#q").value = "";
+          apply();
+          $("#q").blur();
+        } else if (state.open) {
+          const card = document.getElementById(state.open);
+          if (card) closeCard(card);
+        }
+      }
+    });
+
+    window.addEventListener("hashchange", () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (id) reveal(id, true);
+    });
+  }
+
+  /* ============================================================
+     BOOT
+     ============================================================ */
+  renderStats();
+  renderRail();
+  renderEfforts();
+  renderSections();
+  wire();
+  paintThemeButton();
+  apply();
+
+  const initial = decodeURIComponent(location.hash.slice(1));
+  if (initial) reveal(initial, true);
+})();
+</script>
