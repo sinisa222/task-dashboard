@@ -1,0 +1,1480 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fähigkeiten-Katalog</title>
+</head>
+<body>
+<style>
+  :root {
+    --paper:      #E8ECEB;
+    --surface:    #F7F9F8;
+    --surface-2:  #FFFFFF;
+    --ink:        #101617;
+    --ink-soft:   #3A4547;
+    --muted:      #5F6E70;
+    --line:       #CFD9D7;
+    --line-soft:  #E0E7E5;
+    --accent:     #0F6F79;
+    --accent-ink: #0A555D;
+    --accent-wash:#DCEBEC;
+    --ok:         #2C6E4B;
+
+    --hue-build:   #0F6F79;
+    --hue-data:    #3B4FA8;
+    --hue-content: #8A3E6B;
+    --hue-flow:    #4A6B2F;
+    --hue-docs:    #8A6420;
+    --hue-agent:   #A8462A;
+
+    --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+    --radius: 3px;
+    --shadow: 0 1px 2px rgba(16, 22, 23, .05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0B1112;
+      --surface:    #121A1B;
+      --surface-2:  #172122;
+      --ink:        #E4EBEA;
+      --ink-soft:   #C2CFCE;
+      --muted:      #8B9C9C;
+      --line:       #24322F;
+      --line-soft:  #1B2626;
+      --accent:     #45B7C2;
+      --accent-ink: #79D2DA;
+      --accent-wash:#12292C;
+      --ok:         #63C08D;
+
+      --hue-build:   #45B7C2;
+      --hue-data:    #8F9DF0;
+      --hue-content: #DB8FBD;
+      --hue-flow:    #A6C97C;
+      --hue-docs:    #D9AC4F;
+      --hue-agent:   #E8916D;
+
+      --shadow: 0 1px 2px rgba(0, 0, 0, .35);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper:      #0B1112;
+    --surface:    #121A1B;
+    --surface-2:  #172122;
+    --ink:        #E4EBEA;
+    --ink-soft:   #C2CFCE;
+    --muted:      #8B9C9C;
+    --line:       #24322F;
+    --line-soft:  #1B2626;
+    --accent:     #45B7C2;
+    --accent-ink: #79D2DA;
+    --accent-wash:#12292C;
+    --ok:         #63C08D;
+
+    --hue-build:   #45B7C2;
+    --hue-data:    #8F9DF0;
+    --hue-content: #DB8FBD;
+    --hue-flow:    #A6C97C;
+    --hue-docs:    #D9AC4F;
+    --hue-agent:   #E8916D;
+
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .shell {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  /* ---------- Kopf ---------- */
+
+  .masthead {
+    padding: 56px 0 28px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.1rem, 5vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -.015em;
+    margin: 0 0 16px;
+    text-wrap: balance;
+    max-width: 18ch;
+  }
+
+  .lede {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+  }
+
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-top: 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .stat {
+    flex: 1 1 150px;
+    padding: 14px 18px;
+    border-right: 1px solid var(--line-soft);
+  }
+  .stat:last-child { border-right: 0; }
+
+  .stat-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 5px;
+  }
+
+  /* ---------- Werkzeugleiste ---------- */
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--paper);
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .search {
+    position: relative;
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+
+  .search input {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 10px 38px 10px 12px;
+  }
+  .search input::placeholder { color: var(--muted); }
+  .search input:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-wash); }
+
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    cursor: pointer;
+    padding: 4px 7px;
+    border-radius: 2px;
+  }
+  .search-clear:hover { color: var(--ink); }
+  .search-clear[hidden] { display: none; }
+
+  .result-count {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: .06em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ---------- Grundraster ---------- */
+
+  .layout {
+    display: grid;
+    grid-template-columns: 216px minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 32px;
+    align-items: start;
+  }
+
+  .rail {
+    position: sticky;
+    top: 84px;
+  }
+
+  .rail-title {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 10px;
+    padding-left: 2px;
+  }
+
+  .rail-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .rail-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink-soft);
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--line-soft);
+    padding: 9px 6px 9px 2px;
+    cursor: pointer;
+  }
+  .rail-item:hover { color: var(--ink); background: var(--surface); }
+  .rail-item[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    background: var(--dot, var(--muted));
+    border-radius: 1px;
+  }
+
+  .rail-item .n {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- Kategorien & Karten ---------- */
+
+  .group { margin-bottom: 44px; scroll-margin-top: 92px; }
+  .group[hidden] { display: none; }
+
+  .group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .group-code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: .1em;
+    color: var(--hue);
+  }
+
+  .group-head h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.42rem;
+    letter-spacing: -.01em;
+    margin: 0;
+  }
+
+  .group-note {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: right;
+    max-width: 42ch;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(258px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 15px 13px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: border-color .14s ease, transform .14s ease, background .14s ease;
+  }
+  .card:hover {
+    border-color: var(--hue);
+    background: var(--surface-2);
+    transform: translateY(-1px);
+  }
+  .card[hidden] { display: none; }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+    color: var(--hue);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card h3 {
+    margin: 0;
+    font-size: .99rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -.005em;
+    text-wrap: balance;
+  }
+
+  .card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 2px 6px;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .mini {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--ink-soft);
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+  .mini:hover { border-color: var(--accent); color: var(--accent-ink); }
+  .mini.is-done { border-color: var(--ok); color: var(--ok); }
+
+  .open-hint {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ---------- Leerzustand ---------- */
+
+  .empty {
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--muted);
+  }
+  .empty[hidden] { display: none; }
+  .empty strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 6px; }
+
+  /* ---------- Spec-Sheet Dialog ---------- */
+
+  dialog {
+    width: min(720px, calc(100% - 32px));
+    max-height: min(84vh, 900px);
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    color: var(--ink);
+    box-shadow: 0 24px 60px rgba(8, 14, 15, .28);
+  }
+  dialog::backdrop { background: rgba(10, 16, 17, .52); }
+
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    max-height: inherit;
+  }
+
+  .sheet-head {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .sheet-head h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -.012em;
+    margin: 6px 0 0;
+    text-wrap: balance;
+  }
+
+  .sheet-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--hue);
+  }
+
+  .close {
+    margin-left: auto;
+    flex: none;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 5px 9px;
+    cursor: pointer;
+  }
+  .close:hover { color: var(--ink); border-color: var(--ink-soft); }
+
+  .sheet-body {
+    padding: 20px 24px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .field-label {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+
+  .field p { margin: 0; color: var(--ink-soft); max-width: 62ch; }
+
+  .spec {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .spec th, .spec td {
+    text-align: left;
+    vertical-align: top;
+    padding: 8px 10px 8px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .spec th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .06em;
+    color: var(--muted);
+    font-weight: 400;
+    width: 26%;
+    white-space: nowrap;
+  }
+  .spec td { color: var(--ink-soft); }
+  .spec tr:last-child th, .spec tr:last-child td { border-bottom: 0; }
+
+  .prompt {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .prompt-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px 8px 12px;
+    border-bottom: 1px solid var(--line-soft);
+    background: var(--accent-wash);
+  }
+
+  .prompt-head .field-label { margin: 0; color: var(--accent-ink); }
+
+  .copy {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #FFFFFF;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    padding: 5px 11px;
+    cursor: pointer;
+  }
+  :root[data-theme="dark"] .copy { color: #08181A; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .copy { color: #08181A; }
+  }
+  .copy:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+  .copy.is-done { background: var(--ok); border-color: var(--ok); }
+
+  .prompt pre {
+    margin: 0;
+    padding: 14px 12px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .hint {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: baseline;
+  }
+  footer code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 880px) {
+    .layout { grid-template-columns: 1fr; gap: 24px; }
+    .rail { position: static; }
+    .rail-list {
+      flex-direction: row;
+      overflow-x: auto;
+      border-top: 0;
+      gap: 6px;
+      padding-bottom: 4px;
+    }
+    .rail-item {
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      white-space: nowrap;
+      width: auto;
+      padding: 7px 10px;
+      background: var(--surface);
+    }
+    .rail-item[aria-pressed="true"] { border-color: var(--accent); }
+    .rail-item .n { margin-left: 4px; }
+    .group-note { display: none; }
+    .masthead { padding-top: 36px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+    .card:hover { transform: none; }
+  }
+</style>
+
+<div class="shell">
+  <header class="masthead">
+    <p class="eyebrow">Claude · Katalog der Fähigkeiten</p>
+    <h1>Was ich für dich bauen kann</h1>
+    <p class="lede">
+      Ein durchsuchbarer Katalog: 39 Aufgaben, die du mir direkt geben kannst — jede mit
+      einer Erklärung in einfachen Worten, konkreten Beispielen und einem fertigen
+      Prompt zum Kopieren. Karte anklicken, Prompt kopieren, in den Chat einfügen, Platzhalter
+      in ⟨spitzen Klammern⟩ ersetzen.
+    </p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search">
+      <label class="field-label" for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Katalog durchsuchen</label>
+      <input id="q" type="search" autocomplete="off" placeholder="Suchen: „Dashboard“, „Excel“, „Newsletter“, „Automatisierung“ …">
+      <button class="search-clear" id="clear" hidden aria-label="Suche zurücksetzen">×</button>
+    </div>
+    <span class="result-count" id="count"></span>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Kategorien">
+      <p class="rail-title">Kategorien</p>
+      <div class="rail-list" id="rail"></div>
+    </nav>
+
+    <main>
+      <div id="groups"></div>
+      <div class="empty" id="empty" hidden>
+        <strong>Kein Treffer</strong>
+        Andere Formulierung probieren — oder Suche zurücksetzen und durch die Kategorien klicken.
+      </div>
+      <footer>
+        <span>Alle Prompts sind Startpunkte — schreib sie um, kürze sie, häng Kontext an.</span>
+        <span><code>Esc</code> schließt das Detail · <code>/</code> springt in die Suche</span>
+      </footer>
+    </main>
+  </div>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-meta" id="sheet-meta"></div>
+        <h2 id="sheet-title"></h2>
+      </div>
+      <button class="close" id="sheet-close" aria-label="Schließen">Schließen</button>
+    </div>
+    <div class="sheet-body">
+      <div class="field">
+        <p class="field-label">Worum es geht</p>
+        <p id="sheet-desc"></p>
+      </div>
+      <div class="field">
+        <p class="field-label">Konkrete Beispiele</p>
+        <table class="spec"><tbody id="sheet-examples"></tbody></table>
+      </div>
+      <div class="prompt">
+        <div class="prompt-head">
+          <p class="field-label">Prompt — direkt einsetzbar</p>
+          <button class="copy" id="sheet-copy">Kopieren</button>
+        </div>
+        <pre id="sheet-prompt"></pre>
+      </div>
+      <p class="hint" id="sheet-hint"></p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const CATEGORIES = [
+  {
+    id: "build", code: "A", hue: "var(--hue-build)",
+    name: "App-Entwicklung & Prototypen",
+    note: "Von der Idee zur klickbaren Oberfläche — meist in einem Durchgang.",
+    items: [
+      {
+        title: "Interaktive Web-Apps & Dashboards",
+        desc: "Eine fertige, klickbare App als einzelne Seite — mit Zuständen, Filtern und gespeicherten Daten.",
+        tags: ["App", "UI", "State"],
+        examples: [
+          ["Kanban-Board", "Spalten, Drag & Drop, Speicherung im Browser"],
+          ["Haushaltsbuch", "Eingabe, Kategorien, Monatsauswertung"],
+          ["Team-Dashboard", "Kennzahlen, Ampelstatus, Zeitfilter"]
+        ],
+        prompt: "Bau mir eine Single-Page-App für ⟨Zweck, z. B. Projekt-Tracking⟩.\n\nFunktionen:\n- ⟨Funktion 1, z. B. Aufgaben anlegen, bearbeiten, löschen⟩\n- ⟨Funktion 2, z. B. Filter nach Status und Fälligkeit⟩\n- Daten bleiben nach dem Neuladen erhalten\n\nNutzer: ⟨wer damit arbeitet⟩. Wichtigste Ansicht: ⟨was zuerst sichtbar sein soll⟩.\nModernes, ruhiges Design, funktioniert auch auf dem Handy. Zeig mir das Ergebnis als Artifact.",
+        hint: "Sag mir, welche Ansicht du am häufigsten brauchst — danach richte ich das Layout aus."
+      },
+      {
+        title: "Landing- & One-Pager",
+        desc: "Eine überzeugende Produkt- oder Projektseite mit Text, Struktur und Design in einem.",
+        tags: ["Web", "Copy", "Design"],
+        examples: [
+          ["Produkt-Launch", "Hero, Nutzenargumente, FAQ, Kontakt"],
+          ["Portfolio", "Projekte als Fallstudien mit Ergebnissen"],
+          ["Event-Seite", "Programm, Referenten, Anmeldung"]
+        ],
+        prompt: "Erstelle eine einseitige Landingpage für ⟨Produkt/Projekt⟩.\n\nZielgruppe: ⟨wer⟩\nWichtigste Botschaft: ⟨der eine Satz, der hängen bleiben soll⟩\nGewünschte Aktion: ⟨was Besucher tun sollen⟩\n\nSchreib die Texte selbst — kein Blindtext, keine Übertreibungen. Abschnitte: Einstieg, Problem, Lösung, Belege, FAQ, Abschluss-Aufruf. Als Artifact.",
+        hint: "Wenn du Belege hast (Zahlen, Zitate, Screenshots), gib sie mir mit — die tragen die Seite."
+      },
+      {
+        title: "Rechner & Konfiguratoren",
+        desc: "Eingaben rein, Ergebnis raus — inklusive Herleitung, damit das Ergebnis nachvollziehbar bleibt.",
+        tags: ["Rechner", "Logik", "Formeln"],
+        examples: [
+          ["Preisrechner", "Optionen wählen, Endpreis mit Aufschlüsselung"],
+          ["ROI-Rechner", "Investition vs. Ersparnis über die Zeit"],
+          ["Kreditrechner", "Rate, Laufzeit, Tilgungsplan"]
+        ],
+        prompt: "Bau mir einen Rechner für ⟨Thema, z. B. Angebotskalkulation⟩.\n\nEingaben: ⟨Feld 1⟩, ⟨Feld 2⟩, ⟨Feld 3⟩\nRechenweg: ⟨Formel oder Regel in Worten⟩\nAusgabe: Endergebnis plus Aufschlüsselung jeder Position.\n\nZeig live, wie sich das Ergebnis beim Schieben der Regler ändert, und lass mich die Rechnung als Text kopieren. Als Artifact.",
+        hint: "Beschreib die Formel ruhig umgangssprachlich — ich forme sie in korrekte Rechenlogik um."
+      },
+      {
+        title: "Datenvisualisierung & Charts",
+        desc: "Deine Zahlen als lesbare Diagramme — mit Achsen, Legende und Hervorhebung des Wesentlichen.",
+        tags: ["Charts", "Analyse", "Report"],
+        examples: [
+          ["Umsatzverlauf", "Zeitreihe mit Trend und Vorjahresvergleich"],
+          ["Kohorten-Heatmap", "Bindung über Monate hinweg"],
+          ["Verteilungen", "Histogramm, Boxplot, Streuung"]
+        ],
+        prompt: "Hier sind meine Daten: ⟨Datei anhängen oder Tabelle einfügen⟩.\n\nFrage, die die Grafik beantworten soll: ⟨z. B. Welche Kanäle wachsen?⟩\nZielgruppe: ⟨intern / Kunde / Geschäftsführung⟩\n\nWähl den passenden Diagrammtyp, beschrifte Achsen und Einheiten sauber, heb den entscheidenden Punkt hervor und schreib drei Sätze, was man daraus liest. Als interaktives Artifact.",
+        hint: "Roh reicht — unsaubere Spalten, gemischte Formate und Lücken räume ich vorher auf."
+      },
+      {
+        title: "Spiele & Simulationen",
+        desc: "Kleine Programme, die etwas begreifbar machen: Regeln, Physik, Wahrscheinlichkeiten.",
+        tags: ["Canvas", "Spiel", "Simulation"],
+        examples: [
+          ["Quiz mit Punktestand", "Fragenpool, Zeitlimit, Auswertung"],
+          ["Zinseszins-Simulation", "Regler für Rate, Rendite, Zeit"],
+          ["Klassiker nachbauen", "Snake, Memory, Tetris"]
+        ],
+        prompt: "Bau mir ⟨Spiel oder Simulation⟩ als spielbares Artifact.\n\nRegeln: ⟨kurz beschreiben⟩\nSteuerung: ⟨Maus / Tastatur / Touch⟩\nSchwierigkeit: ⟨einstellbar? Level?⟩\n\nPunktestand soll erhalten bleiben, und eine kurze Anleitung gehört sichtbar auf die Seite.",
+        hint: "Für Simulationen: sag mir, welche Größe man ändern können soll — daraus werden die Regler."
+      },
+      {
+        title: "Bestehenden Code erweitern",
+        desc: "Ich arbeite direkt in deinem Repository: Feature bauen, Tests schreiben, Branch pushen.",
+        tags: ["Repo", "Feature", "Tests"],
+        examples: [
+          ["Neues Feature", "Umsetzung inkl. Tests im Stil des Projekts"],
+          ["Refactoring", "Duplikate auflösen, Struktur klären"],
+          ["Migration", "Bibliothek oder Version umstellen"]
+        ],
+        prompt: "Im Repo ⟨Name⟩: bau ⟨Feature⟩.\n\nErwartetes Verhalten: ⟨was soll passieren⟩\nRandfälle: ⟨was darf nicht passieren⟩\n\nHalte dich an die vorhandenen Muster im Code, schreib Tests dazu, lass die Test-Suite laufen und commite auf einen eigenen Branch. Erklär mir am Ende in fünf Zeilen, was du geändert hast und warum.",
+        hint: "Ohne ausdrückliche Bitte öffne ich keinen Pull Request — du entscheidest, wann es rausgeht."
+      },
+      {
+        title: "Code-Review & Fehlersuche",
+        desc: "Ich lese die Änderungen gegen, finde echte Fehler und belege sie mit einem konkreten Szenario.",
+        tags: ["Review", "Debugging", "Qualität"],
+        examples: [
+          ["Diff-Review", "Korrektheit, Randfälle, Vereinfachungen"],
+          ["Fehler reproduzieren", "Ursache finden statt Symptom flicken"],
+          ["Security-Durchsicht", "typische Schwachstellen im Diff"]
+        ],
+        prompt: "Review bitte ⟨PR-Nummer / Branch / Ordner⟩.\n\nAchte besonders auf: ⟨z. B. Nebenläufigkeit, Datenverlust, Auth⟩\n\nNur echte Fehler melden, keine Stilfragen. Zu jedem Fund: Datei und Zeile, ein konkretes Szenario mit Eingabe und falschem Ergebnis, und der kleinstmögliche Fix. Sortiert nach Schwere.",
+        hint: "Sag „und behebe die Funde direkt“, wenn ich nicht nur melden, sondern auch reparieren soll."
+      }
+    ]
+  },
+  {
+    id: "data", code: "B", hue: "var(--hue-data)",
+    name: "Daten & Automatisierung",
+    note: "Alles, was du sonst manuell wiederholst — einmal beschrieben, dann automatisch.",
+    items: [
+      {
+        title: "Tabellen bereinigen & auswerten",
+        desc: "Chaotische Exporte werden zu sauberen Tabellen mit Formeln, Pivot-Logik und Auswertung.",
+        tags: ["Excel", "CSV", "Cleanup"],
+        examples: [
+          ["Export aufräumen", "Kopfzeilen finden, Duplikate, Datumsformate"],
+          ["Kennzahlen ergänzen", "Marge, Wachstum, laufende Summen"],
+          ["Mehrere Dateien vereinen", "gleiche Struktur, eine Auswertung"]
+        ],
+        prompt: "Anbei ⟨Datei(en)⟩. Bereinige die Daten und bau mir eine auswertbare Excel-Datei.\n\nSchritte:\n1. Duplikate, leere Zeilen und kaputte Formate bereinigen — Änderungen protokollieren\n2. Spalten ergänzen: ⟨z. B. Monat, Marge, Kategorie⟩\n3. Auswertungsblatt mit ⟨z. B. Umsatz je Monat und Kanal⟩\n\nFormeln statt fest eingetragener Werte, damit ich weiterrechnen kann. Nenn mir am Ende drei Auffälligkeiten in den Daten.",
+        hint: "Ich sage dir auch, welche Zeilen ich verworfen habe — nichts verschwindet unbemerkt."
+      },
+      {
+        title: "Skripte & Kommandozeilen-Werkzeuge",
+        desc: "Ein kleines Programm, das eine lästige Aufgabe ab sofort in Sekunden erledigt.",
+        tags: ["Python", "CLI", "Batch"],
+        examples: [
+          ["Dateien umbenennen", "nach Muster, mit Vorschau vor dem Ausführen"],
+          ["Bilder verkleinern", "Stapelverarbeitung ganzer Ordner"],
+          ["API abfragen", "Daten holen, aufbereiten, als CSV ablegen"]
+        ],
+        prompt: "Schreib mir ein Skript, das ⟨Aufgabe⟩ erledigt.\n\nEingabe: ⟨Ordner / Datei / API⟩\nAusgabe: ⟨Format und Ablageort⟩\nSprache: ⟨Python / Node / Bash⟩\n\nMit Testlauf-Modus, der nur anzeigt, was passieren würde, verständlichen Fehlermeldungen und einer kurzen Anleitung im Kopf der Datei. Führ es einmal mit Beispieldaten aus und zeig mir die Ausgabe.",
+        hint: "Der Testlauf-Modus ist Standard bei mir — nichts wird ohne deine Bestätigung überschrieben."
+      },
+      {
+        title: "Wiederkehrende Aufgaben planen",
+        desc: "Ein Auftrag, der von selbst läuft: täglich, wöchentlich oder zu einem festen Termin.",
+        tags: ["Zeitplan", "Routine", "Report"],
+        examples: [
+          ["Montags-Report", "Zahlen sammeln, zusammenfassen, zustellen"],
+          ["Tägliche Prüfung", "Änderungen melden, wenn es welche gibt"],
+          ["Erinnerung mit Kontext", "nicht nur „erinnern“, sondern vorbereiten"]
+        ],
+        prompt: "Richte eine wiederkehrende Aufgabe ein: ⟨was soll regelmäßig passieren⟩.\n\nRhythmus: ⟨z. B. werktags 8:00 Uhr⟩\nQuellen: ⟨woher die Daten kommen⟩\nErgebnis: ⟨Zusammenfassung, Datei, Nachricht⟩\n\nMeld dich nur, wenn es etwas Berichtenswertes gibt — sonst still weiterlaufen.",
+        hint: "Sag mir deine Zeitzone; ich rechne den Zeitplan intern korrekt um."
+      },
+      {
+        title: "PDF-Verarbeitung",
+        desc: "PDFs lesen, zusammenführen, aufteilen, ausfüllen — auch bei eingescannten Dokumenten.",
+        tags: ["PDF", "Extraktion", "Formulare"],
+        examples: [
+          ["Tabellen extrahieren", "aus Rechnungen oder Berichten nach Excel"],
+          ["Zusammenführen", "viele Einzeldokumente zu einer Datei"],
+          ["Formulare ausfüllen", "Felder aus einer Tabelle befüllen"]
+        ],
+        prompt: "Anbei ⟨PDF(s)⟩. Bitte ⟨extrahiere die Tabellen / führe sie zusammen / füll das Formular aus⟩.\n\nZiel: ⟨Excel, CSV, ein PDF, mehrere PDFs⟩\nBesonderheiten: ⟨z. B. eingescannt, mehrspaltig, gedreht⟩\n\nSag mir bei Unsicherheiten, welche Stellen ich prüfen sollte, statt still zu raten.",
+        hint: "Bei Scans erkenne ich den Text per OCR — Qualität hängt dann an der Vorlage."
+      },
+      {
+        title: "Wiederkehrende Auswertungen",
+        desc: "Ein Bericht, der immer gleich aufgebaut ist — Zahlen wechseln, Struktur bleibt.",
+        tags: ["Report", "Kennzahlen", "Vorlage"],
+        examples: [
+          ["Monatsbericht", "Kennzahlen, Abweichungen, Kommentar"],
+          ["Wettbewerbsbeobachtung", "Preise, Angebote, Veränderungen"],
+          ["Qualitätsbericht", "Fehlerquoten, Trends, Maßnahmen"]
+        ],
+        prompt: "Bau mir eine Berichtsvorlage für ⟨Thema⟩, die ich monatlich mit neuen Daten füttern kann.\n\nFeste Kennzahlen: ⟨Liste⟩\nVergleich gegen: ⟨Vormonat / Vorjahr / Plan⟩\nEmpfänger: ⟨wer liest das⟩\n\nJede Zahl bekommt eine Einordnung in einem Satz. Auffällige Abweichungen nach oben stellen. Format: ⟨Excel / Dokument / Artifact⟩.",
+        hint: "Beim nächsten Mal reicht: „Neue Zahlen, gleiche Vorlage.“"
+      },
+      {
+        title: "Überwachen & Bescheid geben",
+        desc: "Ich behalte etwas im Auge und melde mich, wenn sich etwas Relevantes ändert.",
+        tags: ["Monitoring", "CI", "Alerts"],
+        examples: [
+          ["Pull Request begleiten", "CI-Fehler beheben, Review-Kommentare beantworten"],
+          ["Build beobachten", "bei Fehlschlag Ursache und Fix liefern"],
+          ["Seite beobachten", "Änderungen zusammenfassen"]
+        ],
+        prompt: "Behalte ⟨PR, Build, Seite, Datei⟩ im Auge.\n\nMeld dich bei: ⟨welchen Ereignissen⟩\nBei Fehlern: ⟨nur melden / gleich reparieren⟩\n\nKeine Statusmeldungen ohne Neuigkeit. Wenn du reparierst, schreib in einem Satz, was der Auslöser war.",
+        hint: "Bei Pull Requests bekomme ich Ereignisse direkt zugestellt — kein Pollen nötig."
+      },
+      {
+        title: "Recherche mit Quellenlage",
+        desc: "Strukturierte Web-Recherche mit Belegen, offenen Fragen und klarer Bewertung.",
+        tags: ["Recherche", "Quellen", "Vergleich"],
+        examples: [
+          ["Marktüberblick", "Anbieter, Preise, Stärken, Schwächen"],
+          ["Werkzeugvergleich", "Bewertung gegen deine Kriterien"],
+          ["Faktencheck", "Behauptung gegen Primärquellen prüfen"]
+        ],
+        prompt: "Recherchier ⟨Thema⟩ und stell mir die Ergebnisse als Entscheidungsgrundlage zusammen.\n\nMeine Kriterien: ⟨Kriterium 1⟩, ⟨Kriterium 2⟩, ⟨Kriterium 3⟩\nAusschlusskriterien: ⟨was nicht infrage kommt⟩\n\nVergleichstabelle, jede Aussage mit Quelle. Trenn Belegtes von Einschätzung und nenn mir am Ende, was offen bleibt und wie ich es klären kann.",
+        hint: "Nenn deine Kriterien vorab — sonst vergleiche ich entlang der falschen Achse."
+      }
+    ]
+  },
+  {
+    id: "content", code: "C", hue: "var(--hue-content)",
+    name: "Texte & Content",
+    note: "Texte, die nach dir klingen — nicht nach Textgenerator.",
+    items: [
+      {
+        title: "Langtexte & Fachartikel",
+        desc: "Durchdachte Texte mit tragender Struktur, echten Beispielen und ohne Füllmaterial.",
+        tags: ["Artikel", "Struktur", "Fachtext"],
+        examples: [
+          ["Blogbeitrag", "These, Beleg, Gegenargument, Fazit"],
+          ["Whitepaper", "Problem, Ansatz, Nachweis, Anwendung"],
+          ["Dokumentation", "Aufgabe, Schritte, Stolperfallen"]
+        ],
+        prompt: "Schreib einen Text über ⟨Thema⟩.\n\nLeser: ⟨wer, mit welchem Vorwissen⟩\nKernaussage: ⟨die These in einem Satz⟩\nLänge: ⟨ca. Wörter⟩\nTon: ⟨sachlich / persönlich / pointiert⟩\n\nErst die Gliederung zur Abstimmung, dann der Text. Konkrete Beispiele statt Allgemeinplätze, keine Einleitungsfloskeln, kein Marketing-Sprech.",
+        hint: "Häng eigene Texte an, wenn ich deinen Ton treffen soll — zwei Beispiele reichen."
+      },
+      {
+        title: "Marketing-Texte",
+        desc: "Werbetexte, die eine konkrete Handlung auslösen — in mehreren Varianten zum Testen.",
+        tags: ["Copy", "Ads", "Varianten"],
+        examples: [
+          ["Anzeigen", "fünf Varianten mit unterschiedlichem Zugang"],
+          ["Produkttexte", "Nutzen statt Funktionsliste"],
+          ["Betreffzeilen", "zehn Varianten, sortiert nach Erwartung"]
+        ],
+        prompt: "Schreib ⟨Textsorte, z. B. Google-Anzeigen⟩ für ⟨Produkt⟩.\n\nZielgruppe: ⟨wer⟩\nSchmerzpunkt: ⟨welches Problem⟩\nAlleinstellung: ⟨was nur wir bieten⟩\nHandlung: ⟨was der Leser tun soll⟩\n\nFünf Varianten mit klar unterschiedlichem Ansatz. Zu jeder eine Zeile: warum sie funktionieren könnte. Keine Superlative ohne Beleg.",
+        hint: "Sag mir, welche Variante dir zusagt — daraus entwickle ich die nächste Runde."
+      },
+      {
+        title: "E-Mails & schwierige Nachrichten",
+        desc: "Klar, höflich, wirksam — auch bei Absagen, Mahnungen oder Beschwerden.",
+        tags: ["E-Mail", "Kommunikation", "Ton"],
+        examples: [
+          ["Kaltakquise", "kurz, konkret, ohne Anbiederung"],
+          ["Absage", "eindeutig und trotzdem respektvoll"],
+          ["Eskalation", "Sachlage, Wirkung, gewünschte Lösung"]
+        ],
+        prompt: "Formulier eine E-Mail: ⟨Anlass⟩.\n\nEmpfänger: ⟨wer, welches Verhältnis⟩\nVorgeschichte: ⟨was bisher passiert ist⟩\nMein Ziel: ⟨was ich erreichen will⟩\nTon: ⟨direkt / verbindlich / förmlich⟩\n\nUnter 150 Wörter, Betreffzeile dazu. Gib mir zusätzlich eine schärfere und eine weichere Variante.",
+        hint: "Mit verbundenem Gmail-Konto lege ich sie direkt als Entwurf an — gesendet wird nur auf dein Wort."
+      },
+      {
+        title: "Übersetzen & Lokalisieren",
+        desc: "Übersetzungen, die im Zielmarkt natürlich klingen — inklusive Maßeinheiten, Anrede und Beispielen.",
+        tags: ["Übersetzung", "Lokal", "Ton"],
+        examples: [
+          ["Website", "Duz-/Siez-Entscheidung, kulturelle Anpassung"],
+          ["Oberflächentexte", "Zeichenlänge und Kontext beachten"],
+          ["Verträge", "präzise Fachbegriffe, markierte Zweifelsfälle"]
+        ],
+        prompt: "Übersetze den folgenden Text nach ⟨Sprache⟩: ⟨Text oder Datei⟩\n\nZielmarkt: ⟨Land⟩\nAnrede: ⟨Du / Sie⟩\nTextsorte: ⟨Marketing / Oberfläche / Vertrag⟩\n\nNicht wörtlich, sondern wirkungsgleich. Passe Beispiele, Einheiten und Formate an. Markier Stellen, bei denen mehrere Lesarten möglich sind, und erklär die Alternativen.",
+        hint: "Bei Oberflächentexten: nenn mir die maximale Zeichenzahl je Feld."
+      },
+      {
+        title: "Redigieren & Ton anpassen",
+        desc: "Dein Text bleibt deiner — nur kürzer, klarer und ohne die Stellen, die niemand liest.",
+        tags: ["Lektorat", "Kürzen", "Klarheit"],
+        examples: [
+          ["Halbieren", "Aussage erhalten, Länge halbiert"],
+          ["Verständlicher machen", "Fachsprache auflösen"],
+          ["Tonwechsel", "vom Behördendeutsch zur klaren Ansprache"]
+        ],
+        prompt: "Überarbeite diesen Text: ⟨Text einfügen⟩\n\nZiel: ⟨kürzer / klarer / anderer Ton⟩\nWas bleiben muss: ⟨Fakten, Zahlen, Zitate⟩\nWas raus darf: ⟨Wiederholungen, Floskeln⟩\n\nZeig mir Vorher/Nachher nebeneinander und begründe die drei größten Eingriffe. Meine Stimme soll erkennbar bleiben.",
+        hint: "Sag „nur kürzen, nicht umschreiben“, wenn deine Formulierungen stehen bleiben sollen."
+      },
+      {
+        title: "Content-Serien planen",
+        desc: "Nicht ein Beitrag, sondern ein Plan: Themen, Reihenfolge, Formate, Wiederverwertung.",
+        tags: ["Redaktionsplan", "Social", "Serie"],
+        examples: [
+          ["Redaktionsplan", "vier Wochen mit Themen und Formaten"],
+          ["Newsletter-Serie", "Aufbau über fünf Ausgaben"],
+          ["Wiederverwertung", "ein Artikel wird acht Beiträge"]
+        ],
+        prompt: "Entwirf einen Content-Plan für ⟨Kanal⟩ über ⟨Zeitraum⟩.\n\nThema: ⟨worum es geht⟩\nZielgruppe: ⟨wer⟩\nZiel: ⟨Reichweite / Anfragen / Aufbau von Vertrauen⟩\nAufwand: ⟨Beiträge pro Woche⟩\n\nJe Beitrag: Aufhänger, Kernaussage, Format, Aufwand in Minuten. Als Tabelle, sortiert nach Veröffentlichungsdatum, mit den ersten drei Beiträgen bereits ausformuliert.",
+        hint: "Nenn mir deinen realistischen Wochenaufwand — sonst plane ich an deinem Alltag vorbei."
+      }
+    ]
+  },
+  {
+    id: "flow", code: "D", hue: "var(--hue-flow)",
+    name: "Lern- & Business-Workflows",
+    note: "Verstehen und entscheiden — mit Werkzeugen statt langer Textwände.",
+    items: [
+      {
+        title: "Lernpfade & Curricula",
+        desc: "Ein Weg vom heutigen Stand zum Ziel, in Etappen mit Übungen und Selbstprüfung.",
+        tags: ["Lernen", "Plan", "Übung"],
+        examples: [
+          ["Sprache in 12 Wochen", "Wochenziele, Übungen, Prüfsteine"],
+          ["Fachthema aufbauen", "Grundlagen zuerst, dann Vertiefung"],
+          ["Prüfungsvorbereitung", "Zeitplan rückwärts vom Termin"]
+        ],
+        prompt: "Bau mir einen Lernplan für ⟨Thema⟩.\n\nAusgangspunkt: ⟨was ich schon kann⟩\nZiel: ⟨was ich danach können will⟩\nZeit: ⟨Stunden pro Woche, bis wann⟩\n\nJe Etappe: Ziel, Material, eine Übung und eine Frage, mit der ich prüfe, ob ich es verstanden habe. Voraussetzungen zuerst. Als interaktiver Plan zum Abhaken.",
+        hint: "Beschreib deinen Ausgangspunkt ehrlich — daran hängt die halbe Planqualität."
+      },
+      {
+        title: "Karteikarten & Quizze",
+        desc: "Abfragen statt nachlesen — mit Wiederholung nach Fehlerquote statt nach Reihenfolge.",
+        tags: ["Karteikarten", "Quiz", "Wiederholung"],
+        examples: [
+          ["Vokabeln", "beide Richtungen, Beispielsätze"],
+          ["Fachbegriffe", "Definition und Anwendung"],
+          ["Prüfungsfragen", "aus deinen Unterlagen erzeugt"]
+        ],
+        prompt: "Erstell mir Karteikarten zu ⟨Thema / angehängtem Material⟩.\n\nUmfang: ⟨Anzahl⟩\nSchwierigkeit: ⟨Einstieg / gemischt / Prüfungsniveau⟩\n\nFrage/Antwort knapp und eindeutig. Als Lern-Artifact: Karte umdrehen, „gewusst / nicht gewusst“ markieren, Fehler kommen häufiger dran, Fortschritt bleibt gespeichert.",
+        hint: "Häng dein Skript an — dann frage ich genau deinen Stoff ab, nicht Allgemeinwissen."
+      },
+      {
+        title: "Konzepte erklären",
+        desc: "Erst das Bild, dann die Mechanik, dann der Fachbegriff — in deinem Tempo.",
+        tags: ["Erklärung", "Modell", "Verstehen"],
+        examples: [
+          ["Von Grund auf", "Vorwissen prüfen, dann aufbauen"],
+          ["Zwei Dinge unterscheiden", "was ständig verwechselt wird"],
+          ["Warum dahinter", "Ursache statt Definition"]
+        ],
+        prompt: "Erklär mir ⟨Konzept⟩.\n\nMein Vorwissen: ⟨grob / etwas / solide⟩\nWorauf ich hinauswill: ⟨wofür ich es brauche⟩\n\nStart mit einem tragfähigen Bild, dann die Mechanik, dann die Fachbegriffe. Stell mir zwischendurch eine Kontrollfrage. Wenn eine Skizze hilft, zeichne sie. Und sag mir, wo das Bild an seine Grenze kommt.",
+        hint: "Sag ruhig „nochmal, langsamer“ oder „zu abstrakt“ — ich passe die Flughöhe an."
+      },
+      {
+        title: "Geschäftsanalysen",
+        desc: "Wettbewerb, Preise, Positionierung — mit Annahmen, die offen auf dem Tisch liegen.",
+        tags: ["Analyse", "Markt", "Preise"],
+        examples: [
+          ["Wettbewerbsbild", "wer, wie positioniert, welche Lücke"],
+          ["Preismodell", "Varianten und ihre Wirkung"],
+          ["Nutzenrechnung", "was der Wechsel wirklich einbringt"]
+        ],
+        prompt: "Analysier ⟨Fragestellung, z. B. unser Preismodell⟩.\n\nAusgangslage: ⟨Zahlen, Markt, Angebot⟩\nEntscheidung, die ansteht: ⟨was ich festlegen muss⟩\n\nLeg deine Annahmen offen, rechne mit Bandbreiten statt Scheingenauigkeit, und nenn die zwei Größen, die das Ergebnis am stärksten bewegen. Am Ende: eine Empfehlung mit Begründung — keine Optionsliste ohne Position.",
+        hint: "Ohne Zahlen rechne ich mit Annahmen und markiere sie deutlich als solche."
+      },
+      {
+        title: "Entscheidungswerkzeuge",
+        desc: "Kriterien, Gewichtung, Bewertung — sichtbar gemacht, statt im Kopf hin- und herzuwälzen.",
+        tags: ["Entscheidung", "Matrix", "Kriterien"],
+        examples: [
+          ["Anbieterauswahl", "Kriterien gewichten, Angebote bewerten"],
+          ["Auswahl priorisieren", "Aufwand gegen Wirkung"],
+          ["Risikobild", "Eintritt, Wirkung, Gegenmaßnahme"]
+        ],
+        prompt: "Bau mir ein Entscheidungswerkzeug für ⟨Entscheidung⟩.\n\nOptionen: ⟨A⟩, ⟨B⟩, ⟨C⟩\nKriterien: ⟨Liste⟩ — Gewichtung will ich selbst einstellen\n\nAls Artifact mit Reglern für die Gewichte und sofort aktualisiertem Ergebnis. Zeig, welches Kriterium den Ausschlag gibt und ab welcher Gewichtung die Reihenfolge kippt.",
+        hint: "Der Kippunkt ist meist die eigentliche Erkenntnis — nicht die Rangliste selbst."
+      },
+      {
+        title: "Meetings vor- und nachbereiten",
+        desc: "Vorher: Agenda mit Ziel. Nachher: Beschlüsse, Aufgaben, Verantwortliche.",
+        tags: ["Meeting", "Agenda", "Protokoll"],
+        examples: [
+          ["Agenda", "Ziel je Punkt, Zeit, benötigte Vorbereitung"],
+          ["Protokoll", "aus Notizen zu Beschlüssen und Aufgaben"],
+          ["Nachfassen", "wer schuldet was bis wann"]
+        ],
+        prompt: "⟨Bereite vor / Werte aus⟩: ⟨Termin oder Notizen⟩\n\nTeilnehmer: ⟨wer⟩\nZiel des Termins: ⟨welche Entscheidung soll fallen⟩\n\nVorbereitung: Agenda mit Zeitrahmen, Ziel je Punkt und nötigem Vorwissen.\nNachbereitung: Beschlüsse, offene Punkte, Aufgaben mit Verantwortlichem und Frist — getrennt voneinander, ohne Gesprächsprotokoll.",
+        hint: "Mit verbundenem Kalender ziehe ich Teilnehmer und Zeitfenster direkt aus dem Termin."
+      },
+      {
+        title: "Vorlagen & Checklisten",
+        desc: "Ein Ablauf, den du wiederholst, wird zu einem Formular, das nichts vergisst.",
+        tags: ["Vorlage", "Checkliste", "Prozess"],
+        examples: [
+          ["Einarbeitung", "Woche 1 bis 4 mit Verantwortlichen"],
+          ["Angebotsvorlage", "Struktur und Textbausteine"],
+          ["Abnahme-Checkliste", "Prüfpunkte vor dem Livegang"]
+        ],
+        prompt: "Mach aus diesem Ablauf eine Vorlage: ⟨Prozess beschreiben⟩.\n\nWer nutzt sie: ⟨Rolle⟩\nHäufigkeit: ⟨wie oft⟩\nTypische Fehler: ⟨was schiefgeht⟩\n\nAls ausfüllbare Checkliste mit Fortschrittsanzeige. Kritische Schritte hervorheben, und bei jedem Punkt in einem Halbsatz, woran man erkennt, dass er wirklich erledigt ist.",
+        hint: "Die typischen Fehler sind das Wertvollste — daraus werden die Prüfpunkte."
+      }
+    ]
+  },
+  {
+    id: "docs", code: "E", hue: "var(--hue-docs)",
+    name: "Dokumente & Deliverables",
+    note: "Fertige Dateien zum Weitergeben — nicht Text, den du noch formatieren musst.",
+    items: [
+      {
+        title: "Word-Dokumente",
+        desc: "Formatierte .docx-Dateien mit Gliederung, Verzeichnis, Kopfzeilen und Seitenzahlen.",
+        tags: ["Word", "docx", "Bericht"],
+        examples: [
+          ["Bericht", "Deckblatt, Verzeichnis, Kapitel"],
+          ["Angebot", "Leistungen, Preise, Bedingungen"],
+          ["Vorlage", "Formatvorlagen für den Wiedergebrauch"]
+        ],
+        prompt: "Erstell mir ein Word-Dokument: ⟨Art, z. B. Projektbericht⟩.\n\nInhalt: ⟨Stichpunkte oder angehängtes Material⟩\nUmfang: ⟨Seiten⟩\nEmpfänger: ⟨wer liest es⟩\n\nMit Deckblatt, Inhaltsverzeichnis, Kopfzeile und Seitenzahlen. Durchgängige Formatvorlagen, damit ich weiterarbeiten kann. Fachlich sauber, ohne aufgeblähte Absätze.",
+        hint: "Schick mir ein bestehendes Dokument mit, wenn ich Layout und Formatvorlagen übernehmen soll."
+      },
+      {
+        title: "Präsentationen",
+        desc: ".pptx-Dateien mit einer Aussage pro Folie — statt Textwände auf Folienhintergrund.",
+        tags: ["PowerPoint", "pptx", "Deck"],
+        examples: [
+          ["Pitch", "Problem, Lösung, Markt, Team, Bedarf"],
+          ["Statusbericht", "Fortschritt, Risiken, Entscheidungen"],
+          ["Schulung", "Ablauf mit Notizen für den Vortrag"]
+        ],
+        prompt: "Bau mir eine Präsentation zu ⟨Thema⟩.\n\nAnlass: ⟨Kundentermin / intern / Konferenz⟩\nDauer: ⟨Minuten⟩\nPublikum: ⟨wer, welches Vorwissen⟩\nBotschaft: ⟨was hängen bleiben soll⟩\n\nEine Aussage pro Folie, Titel formulieren die Erkenntnis statt das Thema. Sprechernotizen dazu. Zahlen als Diagramm, nicht als Aufzählung.",
+        hint: "Foliennummer nennen? Sonst leite ich sie aus deiner Redezeit ab — grob eine Folie pro Minute."
+      },
+      {
+        title: "Excel-Modelle",
+        desc: "Rechenmodelle mit nachvollziehbaren Formeln, Annahmenblatt und Szenarien.",
+        tags: ["Excel", "Modell", "Szenarien"],
+        examples: [
+          ["Finanzplan", "Umsatz, Kosten, Liquidität über 24 Monate"],
+          ["Kalkulation", "Kosten, Deckungsbeitrag, Preisuntergrenze"],
+          ["Szenarien", "Best, Basis, Worst nebeneinander"]
+        ],
+        prompt: "Bau mir ein Excel-Modell für ⟨Zweck⟩.\n\nEingangsgrößen: ⟨Liste⟩\nZeitraum: ⟨z. B. 24 Monate⟩\nErgebnisgrößen: ⟨was ich ablesen will⟩\n\nAnnahmen auf ein eigenes Blatt, alles andere rechnet per Formel darauf. Drei Szenarien umschaltbar. Ergebnisblatt mit den wichtigsten Kennzahlen und einem Diagramm. Keine fest eingetippten Zahlen in Rechenformeln.",
+        hint: "Getrenntes Annahmenblatt heißt: du änderst eine Zahl, das ganze Modell zieht nach."
+      },
+      {
+        title: "PDFs erzeugen & befüllen",
+        desc: "Druckfertige PDFs — einzeln oder als Serie aus einer Datenquelle.",
+        tags: ["PDF", "Serie", "Formular"],
+        examples: [
+          ["Rechnungen", "aus einer Tabelle als Serie erzeugt"],
+          ["Zertifikate", "Namen aus Teilnehmerliste eingesetzt"],
+          ["Formulare", "vorhandene Felder programmatisch füllen"]
+        ],
+        prompt: "Erzeug mir PDFs: ⟨Art, z. B. Teilnahmezertifikate⟩.\n\nDatenquelle: ⟨Tabelle anhängen⟩\nVorlage: ⟨vorhandenes PDF oder neu gestalten⟩\nAusgabe: ⟨eine Datei je Zeile / alles in einem Dokument⟩\n\nDateinamen nach Muster ⟨Muster⟩. Zeig mir zuerst ein Muster-PDF zur Freigabe, bevor du die ganze Serie erzeugst.",
+        hint: "Erst Muster, dann Serie — spart das Neuerzeugen von 200 Dateien wegen eines Tippfehlers."
+      },
+      {
+        title: "Grafiken & Poster",
+        desc: "Gestaltete Bilder als PNG oder PDF: Poster, Infografiken, Diagramme, Titelbilder.",
+        tags: ["Design", "Poster", "Grafik"],
+        examples: [
+          ["Infografik", "ein Ablauf visuell erklärt"],
+          ["Veranstaltungsposter", "Titel, Termin, Ort, Gestaltung"],
+          ["Titelbild", "für Bericht oder Beitrag"]
+        ],
+        prompt: "Gestalte ⟨Poster / Infografik / Titelbild⟩ für ⟨Anlass⟩.\n\nInhalt: ⟨Texte, Zahlen, Daten⟩\nFormat: ⟨A3 hoch, 1200×630 px …⟩\nStimmung: ⟨sachlich / lebendig / hochwertig⟩\nFarben: ⟨Vorgaben oder freie Wahl⟩\n\nAls PNG und PDF. Typografie soll die Hierarchie tragen. Kein Stock-Look, keine generischen Symbolbilder.",
+        hint: "Gibt es Markenfarben oder ein Logo? Dann schick sie mit — ich richte alles daran aus."
+      },
+      {
+        title: "Diagramme & Schaubilder",
+        desc: "Abläufe, Architekturen und Strukturen als Zeichnung, die den Mechanismus zeigt.",
+        tags: ["Diagramm", "Ablauf", "Architektur"],
+        examples: [
+          ["Prozessablauf", "inklusive Entscheidungen und Sonderwegen"],
+          ["Systemarchitektur", "Komponenten und Datenflüsse"],
+          ["Zeitstrahl", "Meilensteine und Abhängigkeiten"]
+        ],
+        prompt: "Zeichne ein Diagramm für ⟨Ablauf oder System⟩.\n\nBeteiligte: ⟨Rollen, Systeme, Komponenten⟩\nAblauf: ⟨Schritte in Worten⟩\nZweck: ⟨Doku / Präsentation / Diskussionsgrundlage⟩\n\nEntscheidungen und Fehlerpfade sichtbar machen, nicht nur den Idealweg. Lesbar in hell und dunkel. Als Artifact, das ich weiterreichen kann.",
+        hint: "Beschreib den Ablauf ruhig als Fließtext — ich mache die Struktur daraus."
+      }
+    ]
+  },
+  {
+    id: "agent", code: "F", hue: "var(--hue-agent)",
+    name: "Agenten, Skills & Integrationen",
+    note: "Die Ebene darüber: nicht die Aufgabe erledigen, sondern das Werkzeug dafür bauen.",
+    items: [
+      {
+        title: "Eigene Skills bauen",
+        desc: "Eine Arbeitsweise einmal festschreiben — danach halte ich mich in jedem Chat daran.",
+        tags: ["Skill", "Wiederverwendung", "Standard"],
+        examples: [
+          ["Hausstil", "Texte immer nach deinen Regeln"],
+          ["Review-Leitfaden", "eure Prüfkriterien, jedes Mal gleich"],
+          ["Ablauf festhalten", "Release, Onboarding, Reporting"]
+        ],
+        prompt: "Bau mir einen Skill für ⟨wiederkehrende Aufgabe⟩.\n\nAblauf: ⟨Schritte, wie ich es heute mache⟩\nRegeln: ⟨was immer gilt⟩\nAuslöser: ⟨wann soll er greifen⟩\n\nMach ihn knapp und eindeutig, mit Beispielen für gute und schlechte Ergebnisse. Teste ihn an zwei Fällen und zeig mir das Ergebnis, bevor wir ihn festzurren.",
+        hint: "Der beste Startpunkt: eine Aufgabe, bei der du mich oft gleich korrigierst."
+      },
+      {
+        title: "MCP-Server bauen",
+        desc: "Eine eigene Schnittstelle, über die ich mit deinen Systemen arbeiten kann.",
+        tags: ["MCP", "API", "Integration"],
+        examples: [
+          ["Internes Tool anbinden", "Ticketsystem, CRM, Datenbank"],
+          ["API verpacken", "als saubere Werkzeuge statt roher Endpunkte"],
+          ["Nur lesend", "Auswertung ohne Schreibrechte"]
+        ],
+        prompt: "Bau mir einen MCP-Server für ⟨System / API⟩.\n\nDokumentation: ⟨Link oder Beschreibung⟩\nAuthentifizierung: ⟨Token, OAuth, keine⟩\nWerkzeuge: ⟨welche Aktionen ich brauche⟩\nRechte: ⟨nur lesen / auch schreiben⟩\n\nSprache: ⟨Python / TypeScript⟩. Schneid die Werkzeuge nach Aufgaben zu, nicht nach Endpunkten. Mit Fehlerbehandlung, Beispielaufrufen und Einrichtungsanleitung.",
+        hint: "Nach Aufgaben geschnitten heißt: „offene Tickets holen“ statt „GET /issues?state=open“."
+      },
+      {
+        title: "Parallel arbeiten lassen",
+        desc: "Mehrere Arbeitsstränge gleichzeitig, danach ein zusammengeführtes Ergebnis.",
+        tags: ["Subagenten", "Parallel", "Recherche"],
+        examples: [
+          ["Breite Recherche", "mehrere Quellen gleichzeitig"],
+          ["Große Umbauten", "Module parallel bearbeiten"],
+          ["Varianten", "drei Entwürfe im Vergleich"]
+        ],
+        prompt: "Teil ⟨Aufgabe⟩ auf mehrere parallel arbeitende Agenten auf.\n\nStränge: ⟨A⟩, ⟨B⟩, ⟨C⟩\nGemeinsamer Kontext: ⟨was alle wissen müssen⟩\nErgebnisform: ⟨wie du zusammenführen sollst⟩\n\nAm Ende ein zusammengeführtes Ergebnis mit den Stellen, an denen sich die Stränge widersprechen — die will ich ausdrücklich sehen.",
+        hint: "Lohnt sich bei echter Breite; bei zusammenhängenden Aufgaben bin ich allein schneller."
+      },
+      {
+        title: "GitHub-Automatisierung",
+        desc: "Pull Requests, Reviews, CI — von der Änderung bis zum grünen Build.",
+        tags: ["GitHub", "PR", "CI"],
+        examples: [
+          ["PR begleiten", "CI-Fehler beheben, Kommentare beantworten"],
+          ["Issues aufbereiten", "sortieren, einordnen, reproduzieren"],
+          ["Release-Notizen", "aus Commits und PRs erzeugt"]
+        ],
+        prompt: "Übernimm ⟨Issue-Nummer / Aufgabe⟩ im Repo ⟨Name⟩.\n\nUmsetzen, Tests schreiben, auf einen eigenen Branch pushen.\nDanach: den Pull Request beobachten, CI-Fehler beheben und Review-Kommentare beantworten oder begründet zurückweisen.\n\nBei Entscheidungen, die über die Aufgabe hinausgehen, frag mich vorher.",
+        hint: "Einen Pull Request öffne ich nur, wenn du es ausdrücklich sagst."
+      },
+      {
+        title: "Verbundene Dienste nutzen",
+        desc: "Arbeit direkt in deinen Werkzeugen: Kalender, Mail, Ablage, Haustechnik.",
+        tags: ["Connectors", "Kalender", "Mail"],
+        examples: [
+          ["Woche vorbereiten", "Termine sichten, Vorbereitung bündeln"],
+          ["Postfach ordnen", "sortieren, Entwürfe vorbereiten"],
+          ["Ablage auswerten", "Dokumente finden und zusammenfassen"]
+        ],
+        prompt: "Nutz meine verbundenen Dienste für ⟨Aufgabe⟩.\n\nQuellen: ⟨Kalender / Mail / Ablage / Haustechnik⟩\nZeitraum: ⟨z. B. diese Woche⟩\nErgebnis: ⟨Übersicht, Entwürfe, Zusammenfassung⟩\n\nLesen darfst du direkt. Alles, was nach außen geht oder etwas verändert, legst du mir vorher zur Freigabe vor.",
+        hint: "Diese Grenze gilt bei mir grundsätzlich — versendet oder geändert wird nur auf dein Wort."
+      },
+      {
+        title: "Arbeitsumgebung einrichten",
+        desc: "Projektregeln, automatische Prüfungen und Befehle, damit ich in deinem Repo sofort richtig arbeite.",
+        tags: ["Setup", "Hooks", "CLAUDE.md"],
+        examples: [
+          ["Projektregeln", "CLAUDE.md mit Konventionen und Befehlen"],
+          ["Automatische Prüfung", "Formatierung und Linter nach jeder Änderung"],
+          ["Eigene Befehle", "wiederkehrende Abläufe als Kurzbefehl"]
+        ],
+        prompt: "Richte mein Repo ⟨Name⟩ für die Zusammenarbeit mit dir ein.\n\nSchau dir Struktur, Tests und Werkzeuge an und leg an:\n- CLAUDE.md mit Konventionen, Befehlen und Fallstricken\n- automatische Formatierung/Prüfung nach jeder Dateiänderung\n- Kurzbefehle für ⟨häufige Abläufe⟩\n\nErklär mir kurz, was du eingerichtet hast und wie ich es wieder abschalte.",
+        hint: "Einmal eingerichtet, gilt es in jeder künftigen Sitzung in diesem Projekt."
+      }
+    ]
+  }
+];
+
+/* ---------- Aufbau ---------- */
+
+const groupsEl = document.getElementById("groups");
+const railEl = document.getElementById("rail");
+const statsEl = document.getElementById("stats");
+const countEl = document.getElementById("count");
+const emptyEl = document.getElementById("empty");
+const input = document.getElementById("q");
+const clearBtn = document.getElementById("clear");
+const dlg = document.getElementById("sheet");
+
+const flat = [];
+CATEGORIES.forEach((cat) => {
+  cat.items.forEach((item, i) => {
+    item.cat = cat;
+    item.code = cat.code + "-" + String(i + 1).padStart(2, "0");
+    item.haystack = [
+      item.title, item.desc, item.tags.join(" "), item.prompt, cat.name,
+      item.examples.map((e) => e[0] + " " + e[1]).join(" ")
+    ].join(" ").toLowerCase();
+    flat.push(item);
+  });
+});
+
+const stats = [
+  [flat.length, "Fähigkeiten"],
+  [CATEGORIES.length, "Kategorien"],
+  [flat.length, "Fertige Prompts"],
+  ["0", "Zeilen Einrichtung"]
+];
+statsEl.innerHTML = stats.map(([n, l]) =>
+  '<div class="stat"><div class="stat-num">' + n + '</div><div class="stat-label">' + l + "</div></div>"
+).join("");
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+railEl.innerHTML =
+  '<button class="rail-item" data-cat="all" aria-pressed="true"><span class="dot" style="--dot:var(--muted)"></span>Alle<span class="n">' +
+  flat.length + "</span></button>" +
+  CATEGORIES.map((c) =>
+    '<button class="rail-item" data-cat="' + c.id + '" aria-pressed="false">' +
+    '<span class="dot" style="--dot:' + c.hue + '"></span>' + esc(c.name) +
+    '<span class="n">' + c.items.length + "</span></button>"
+  ).join("");
+
+groupsEl.innerHTML = CATEGORIES.map((cat) =>
+  '<section class="group" id="grp-' + cat.id + '" style="--hue:' + cat.hue + '">' +
+    '<div class="group-head">' +
+      '<span class="group-code">' + cat.code + "</span>" +
+      "<h2>" + esc(cat.name) + "</h2>" +
+      '<p class="group-note">' + esc(cat.note) + "</p>" +
+    "</div>" +
+    '<div class="cards">' +
+      cat.items.map((item) =>
+        '<article class="card" tabindex="0" role="button" data-code="' + item.code + '" aria-label="' + esc(item.title) + ' — Details öffnen">' +
+          '<div class="card-top"><span class="code">' + item.code + "</span></div>" +
+          "<h3>" + esc(item.title) + "</h3>" +
+          "<p>" + esc(item.desc) + "</p>" +
+          '<div class="tags">' + item.tags.map((t) => '<span class="tag">' + esc(t) + "</span>").join("") + "</div>" +
+          '<div class="card-actions">' +
+            '<button class="mini" data-copy="' + item.code + '">Prompt kopieren</button>' +
+            '<span class="open-hint">Details →</span>' +
+          "</div>" +
+        "</article>"
+      ).join("") +
+    "</div>" +
+  "</section>"
+).join("");
+
+const byCode = new Map(flat.map((i) => [i.code, i]));
+
+/* ---------- Filtern ---------- */
+
+let activeCat = "all";
+let query = "";
+
+function applyFilter() {
+  const q = query.trim().toLowerCase();
+  const terms = q ? q.split(/\s+/) : [];
+  let visible = 0;
+
+  CATEGORIES.forEach((cat) => {
+    const section = document.getElementById("grp-" + cat.id);
+    let shown = 0;
+    cat.items.forEach((item) => {
+      const card = section.querySelector('[data-code="' + item.code + '"]');
+      const matchCat = activeCat === "all" || activeCat === cat.id;
+      const matchText = terms.every((t) => item.haystack.includes(t));
+      const show = matchCat && matchText;
+      card.hidden = !show;
+      if (show) shown++;
+    });
+    section.hidden = shown === 0;
+    visible += shown;
+  });
+
+  emptyEl.hidden = visible > 0;
+  countEl.textContent = visible === flat.length
+    ? flat.length + " Fähigkeiten"
+    : visible + " von " + flat.length;
+  clearBtn.hidden = query.length === 0;
+}
+
+input.addEventListener("input", (e) => { query = e.target.value; applyFilter(); });
+
+clearBtn.addEventListener("click", () => {
+  query = "";
+  input.value = "";
+  applyFilter();
+  input.focus();
+});
+
+railEl.addEventListener("click", (e) => {
+  const btn = e.target.closest(".rail-item");
+  if (!btn) return;
+  activeCat = btn.dataset.cat;
+  railEl.querySelectorAll(".rail-item").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b === btn))
+  );
+  applyFilter();
+  if (activeCat !== "all") {
+    const target = document.getElementById("grp-" + activeCat);
+    if (target && !target.hidden) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+});
+
+/* ---------- Kopieren ---------- */
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (err) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+}
+
+function flash(btn, okLabel, failLabel, ok) {
+  const original = btn.dataset.label || btn.textContent;
+  btn.dataset.label = original;
+  btn.textContent = ok ? okLabel : failLabel;
+  btn.classList.toggle("is-done", ok);
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => {
+    btn.textContent = btn.dataset.label;
+    btn.classList.remove("is-done");
+  }, 1800);
+}
+
+groupsEl.addEventListener("click", async (e) => {
+  const copyBtn = e.target.closest("[data-copy]");
+  if (copyBtn) {
+    e.stopPropagation();
+    const item = byCode.get(copyBtn.dataset.copy);
+    const ok = await copyText(item.prompt);
+    flash(copyBtn, "Kopiert", "Bitte manuell markieren", ok);
+    return;
+  }
+  const card = e.target.closest(".card");
+  if (card) openSheet(byCode.get(card.dataset.code));
+});
+
+groupsEl.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const card = e.target.closest(".card");
+  if (!card || e.target.closest("[data-copy]")) return;
+  e.preventDefault();
+  openSheet(byCode.get(card.dataset.code));
+});
+
+/* ---------- Detailansicht ---------- */
+
+let current = null;
+
+function openSheet(item) {
+  current = item;
+  const sheet = dlg.querySelector(".sheet");
+  sheet.style.setProperty("--hue", item.cat.hue);
+  document.getElementById("sheet-meta").textContent = item.code + " · " + item.cat.name;
+  document.getElementById("sheet-title").textContent = item.title;
+  document.getElementById("sheet-desc").textContent = item.desc;
+  document.getElementById("sheet-examples").innerHTML = item.examples
+    .map(([k, v]) => "<tr><th>" + esc(k) + "</th><td>" + esc(v) + "</td></tr>")
+    .join("");
+  document.getElementById("sheet-prompt").textContent = item.prompt;
+  document.getElementById("sheet-hint").textContent = item.hint;
+  const btn = document.getElementById("sheet-copy");
+  btn.textContent = btn.dataset.label || "Kopieren";
+  btn.classList.remove("is-done");
+  dlg.showModal();
+}
+
+document.getElementById("sheet-close").addEventListener("click", () => dlg.close());
+
+document.getElementById("sheet-copy").addEventListener("click", async (e) => {
+  const ok = await copyText(current.prompt);
+  flash(e.currentTarget, "Kopiert", "Bitte manuell markieren", ok);
+});
+
+dlg.addEventListener("click", (e) => {
+  if (e.target === dlg) dlg.close();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "/" && document.activeElement !== input && !dlg.open) {
+    e.preventDefault();
+    input.focus();
+    input.select();
+  }
+});
+
+applyFilter();
+</script>
+
+</body>
+</html>
