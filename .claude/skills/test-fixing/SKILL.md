@@ -20,7 +20,7 @@ Systematically identify and fix all failing tests using smart grouping strategie
 
 ### 1. Initial Test Run
 
-Run `make test` to identify all failing tests.
+Run `npm test` to identify all failing tests.
 
 Analyze output for:
 - Total number of failures
@@ -83,7 +83,7 @@ For each group (starting with highest impact):
 ### 5. Final Verification
 
 After all groups fixed:
-- Run complete test suite: `make test`
+- Run complete test suite: `npm test`
 - Verify no regressions
 - Check test coverage remains intact
 
@@ -100,7 +100,7 @@ After all groups fixed:
 
 User: "The tests are failing after my refactor"
 
-1. Run `make test` → 15 failures identified
+1. Run `npm test` → 15 failures identified
 2. Group errors:
    - 8 ImportErrors (module renamed)
    - 5 AttributeErrors (function signature changed)

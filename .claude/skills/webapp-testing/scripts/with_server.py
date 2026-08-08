@@ -19,6 +19,8 @@ import socket
 import time
 import sys
 import argparse
+import os
+import signal
 
 def is_server_ready(port, timeout=30):
     """Wait for server to be ready by polling the port."""
@@ -65,12 +67,16 @@ def main():
         for i, server in enumerate(servers):
             print(f"Starting server {i+1}/{len(servers)}: {server['cmd']}")
 
-            # Use shell=True to support commands with cd and &&
+            # Use shell=True to support commands with cd and &&.
+            # start_new_session=True puts the process in its own process
+            # group so cleanup can terminate it and any children (e.g. the
+            # node process spawned by `npm run dev`) together.
+            # stdout/stderr are inherited (not piped) so server logs stay
+            # visible and unread pipe buffers can't deadlock the server.
             process = subprocess.Popen(
                 server['cmd'],
                 shell=True,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE
+                start_new_session=True
             )
             server_processes.append(process)
 
@@ -93,11 +99,15 @@ def main():
         print(f"\nStopping {len(server_processes)} server(s)...")
         for i, process in enumerate(server_processes):
             try:
-                process.terminate()
-                process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                process.kill()
-                process.wait()
+                pgid = os.getpgid(process.pid)
+                try:
+                    os.killpg(pgid, signal.SIGTERM)
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    os.killpg(pgid, signal.SIGKILL)
+                    process.wait()
+            except ProcessLookupError:
+                pass  # Process (and its group) already exited
             print(f"Server {i+1} stopped")
         print("All servers stopped")
 
