@@ -10,6 +10,7 @@ import { HermesAgentProvider } from './features/hermes/context/HermesAgentContex
 import GlobalTaskForm from './features/tasks/components/GlobalTaskForm';
 import TaskBoard from './features/lists/components/TaskBoard';
 import HermesAgent from './features/hermes/components/HermesAgent';
+import PdfFiller from './features/pdfFiller/components/PdfFiller';
 
 function App() {
   const [showInput, setShowInput] = useState(false);
@@ -38,6 +39,14 @@ function App() {
                     data-testid="tab-hermes"
                   >
                     Hermes Agent
+                  </button>
+                  <button
+                    type="button"
+                    className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${activeTab === 'pdf' ? 'bg-white shadow-soft text-primary-600' : 'text-neutral-500 hover:text-neutral-700'}`}
+                    onClick={() => setActiveTab('pdf')}
+                    data-testid="tab-pdf"
+                  >
+                    PDF Ausfüllen
                   </button>
                 </div>
 
@@ -85,8 +94,10 @@ function App() {
                     {/* The TaskBoard component now manages all task lists */}
                     <TaskBoard />
                   </>
-                ) : (
+                ) : activeTab === 'hermes' ? (
                   <HermesAgent />
+                ) : (
+                  <PdfFiller />
                 )}
               </div>
             </div>
